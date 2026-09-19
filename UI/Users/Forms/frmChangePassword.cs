@@ -6,10 +6,18 @@ namespace UI.Users.Forms
     public partial class frmChangePassword : Form
     {
 
+        public event EventHandler Update;
+
+        public void OnUpdate(object sender,EventArgs e)
+        {
+            Update?.Invoke(sender, e);
+        }
+
         public frmChangePassword(int userID)
         {
             InitializeComponent();
             ctrlUserCard1.LoadUserData(userID);
+            ctrlUserCard1.Update += OnUpdate;
 
         }
         public bool ValidateFieldsFilled()

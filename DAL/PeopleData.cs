@@ -250,7 +250,7 @@ SELECT SCOPE_IDENTITY();
         #endregion
 
 
-        #region Get All People by All ways
+        #region Get All People 
         public static int GetPeopleCount()
         {
 

@@ -9,7 +9,7 @@ namespace UI
 
         public event EventHandler Update;
 
-        public int PersonID = 0;
+        public int PersonID = -1;
         public ctrlPersonCard()
         {
             InitializeComponent();

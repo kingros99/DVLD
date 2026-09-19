@@ -289,7 +289,10 @@ namespace BL
             if (PeopleData.DoesPersonHaveApplication(id))
             {
                 result.AddError("This Person Has a Applications Data Linked to him");
-
+            }
+            if (PeopleData.IsPersonUser(id))
+            {
+                result.AddError("This Person Is A User.");
             }
             if (!result.IsValid) { return result; }
             var person = GetPersonByID(id);
@@ -339,6 +342,10 @@ namespace BL
             return PeopleData.DoesPersonExistNationalNo(nationalNo);
         }
 
+        public static bool IsPersonAUserByID(int PersonID)
+        {
+            return PeopleData.IsPersonUser(PersonID);
+        }
 
         #region Getters For View
 

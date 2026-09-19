@@ -40,7 +40,7 @@
             toolStripSeparator2 = new ToolStripSeparator();
             cmsUsers = new ContextMenuStrip(components);
             showDetailsToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem1 = new ToolStripMenuItem();
+            AddNewUsertoolStripMenuItem = new ToolStripMenuItem();
             editToolStripMenuItem = new ToolStripMenuItem();
             deleteToolStripMenuItem = new ToolStripMenuItem();
             ChangePasswordtoolStripMenuItem = new ToolStripMenuItem();
@@ -133,7 +133,7 @@
             // cmsUsers
             // 
             cmsUsers.ImageScalingSize = new Size(20, 20);
-            cmsUsers.Items.AddRange(new ToolStripItem[] { showDetailsToolStripMenuItem, toolStripSeparator2, toolStripMenuItem1, editToolStripMenuItem, deleteToolStripMenuItem, ChangePasswordtoolStripMenuItem, toolStripSeparator1, sendEmailToolStripMenuItem, phoneCallToolStripMenuItem });
+            cmsUsers.Items.AddRange(new ToolStripItem[] { showDetailsToolStripMenuItem, toolStripSeparator2, AddNewUsertoolStripMenuItem, editToolStripMenuItem, deleteToolStripMenuItem, ChangePasswordtoolStripMenuItem, toolStripSeparator1, sendEmailToolStripMenuItem, phoneCallToolStripMenuItem });
             cmsUsers.Name = "contextMenuStrip1";
             cmsUsers.Size = new Size(210, 282);
             // 
@@ -146,14 +146,14 @@
             showDetailsToolStripMenuItem.Text = "&Show Details";
             showDetailsToolStripMenuItem.Click += showDetailsToolStripMenuItem_Click;
             // 
-            // toolStripMenuItem1
+            // AddNewUsertoolStripMenuItem
             // 
-            toolStripMenuItem1.Image = Properties.Resources.sign_in_32;
-            toolStripMenuItem1.ImageScaling = ToolStripItemImageScaling.None;
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(209, 38);
-            toolStripMenuItem1.Text = "Add &New User";
-            toolStripMenuItem1.Click += toolStripMenuItem1_Click;
+            AddNewUsertoolStripMenuItem.Image = Properties.Resources.sign_in_32;
+            AddNewUsertoolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
+            AddNewUsertoolStripMenuItem.Name = "AddNewUsertoolStripMenuItem";
+            AddNewUsertoolStripMenuItem.Size = new Size(209, 38);
+            AddNewUsertoolStripMenuItem.Text = "Add &New User";
+            AddNewUsertoolStripMenuItem.Click += AddNewUsertoolStripMenuItem_Click;
             // 
             // editToolStripMenuItem
             // 
@@ -189,6 +189,7 @@
             sendEmailToolStripMenuItem.Name = "sendEmailToolStripMenuItem";
             sendEmailToolStripMenuItem.Size = new Size(209, 38);
             sendEmailToolStripMenuItem.Text = "Send E&mail";
+            sendEmailToolStripMenuItem.Click += sendEmailToolStripMenuItem_Click;
             // 
             // phoneCallToolStripMenuItem
             // 
@@ -197,6 +198,7 @@
             phoneCallToolStripMenuItem.Name = "phoneCallToolStripMenuItem";
             phoneCallToolStripMenuItem.Size = new Size(209, 38);
             phoneCallToolStripMenuItem.Text = "Phone &Call";
+            phoneCallToolStripMenuItem.Click += phoneCallToolStripMenuItem_Click;
             // 
             // dgvUsers
             // 
@@ -261,6 +263,7 @@
             btnAddUser.Size = new Size(88, 69);
             btnAddUser.TabIndex = 101;
             btnAddUser.UseVisualStyleBackColor = true;
+            btnAddUser.Click += btnAddUser_Click;
             // 
             // pbPersonImage
             // 
@@ -329,7 +332,7 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem AddNewUsertoolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
         private System.Windows.Forms.ToolStripMenuItem showDetailsToolStripMenuItem;
         private System.Windows.Forms.ContextMenuStrip cmsUsers;

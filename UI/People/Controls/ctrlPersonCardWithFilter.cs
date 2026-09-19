@@ -9,6 +9,17 @@ namespace UI
 
         public event EventHandler Update;
 
+        public void EnableFilter(bool enable)
+        {
+            if (enable)
+            {
+                gbFilters.Enabled = true;
+            }
+            else
+            {
+                gbFilters.Enabled = false;
+            }
+        }
         private void OnUpdate(object sender, EventArgs e)
         {
             Update?.Invoke(this, e);

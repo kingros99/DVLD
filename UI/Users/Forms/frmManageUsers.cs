@@ -24,6 +24,7 @@ namespace UI.Users.Forms
             users = clsUser.GetAllUsers();
             dgvUsers.DataSource = users;
             users.DefaultView.RowFilter = "";
+            lblRecordsCount.Text = users.Rows.Count.ToString();
         }
 
         public void OnUpdate(object sender, EventArgs e)
@@ -32,12 +33,6 @@ namespace UI.Users.Forms
         }
 
 
-
-        private void frmManageUsers_Load(object sender, EventArgs e)
-        {
-            LoadUsers();
-
-        }
 
         public void AdjustSettingForSelectedSearchItem()
         {
@@ -105,7 +100,7 @@ namespace UI.Users.Forms
                         $"[UserName] LIKE '{textBox.Text}%'";
                     break;
 
-
+           
             }
 
             lblRecordsCount.Text = users.DefaultView.Count.ToString();
@@ -125,12 +120,14 @@ namespace UI.Users.Forms
                     users.DefaultView.RowFilter = "";
                     break;
             }
+            lblRecordsCount.Text = users.DefaultView.Count.ToString();
         }
 
 
         private void cbFilterBy_SelectedIndexChanged(object sender, EventArgs e)
         {
             txtFilterValue.Text = "";
+            lblRecordsCount.Text = users.DefaultView.Count.ToString();
             AdjustSettingForSelectedSearchItem();
         }
 
@@ -150,6 +147,8 @@ namespace UI.Users.Forms
             if (txtFilterValue.Text.Length == 0)
             {
                 users.DefaultView.RowFilter = "";
+                lblRecordsCount.Text = users.DefaultView.Count.ToString();
+
                 return;
             }
             FilterBySelectedSearchItem((TextBox)sender);
@@ -191,29 +190,65 @@ namespace UI.Users.Forms
 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            int userId = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells["User ID"].Value);
+            frmAddUpdateUser frmAddUpdateUser = new frmAddUpdateUser(userId);
+            frmAddUpdateUser.MdiParent = this.MdiParent;
+            frmAddUpdateUser.Update += OnUpdate;
+            frmAddUpdateUser.Show();
         }
 
 
 
         private void ChangePasswordtoolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            int userId = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells["User ID"].Value);
+            frmChangePassword frmChangePassword = new frmChangePassword(userId);
+            frmChangePassword.Update += OnUpdate;
+            frmChangePassword.MdiParent = this.MdiParent;
+            frmChangePassword.Show();
         }
 
-        private void toolStripMenuItem1_Click(object sender, EventArgs e)
-        {
 
-        }
 
         private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            int userId = Convert.ToInt32(
-                dgvUsers.SelectedRows[0].Cells["User ID"].Value
-            );
+            int userId = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells["User ID"].Value);
             frmUserInfo frmUserInfo = new frmUserInfo(userId);
+            frmUserInfo.MdiParent = this.MdiParent;
             frmUserInfo.Update += OnUpdate;
             frmUserInfo.Show();
+        }
+
+        private void btnAddUser_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateUser frmAddUpdateUser = new frmAddUpdateUser();
+            frmAddUpdateUser.MdiParent = this.MdiParent;
+            frmAddUpdateUser.Update += OnUpdate;
+            frmAddUpdateUser.Show();
+        }
+
+        private void AddNewUsertoolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmAddUpdateUser frmAddUpdateUser = new frmAddUpdateUser();
+            frmAddUpdateUser.MdiParent = this.MdiParent;
+            frmAddUpdateUser.Update += OnUpdate;
+            frmAddUpdateUser.Show();
+        }
+
+        private void frmManageUsers_Load(object sender, EventArgs e)
+        {
+            LoadUsers();
+        }
+
+        private void sendEmailToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("This Feature is not Implemented yet ", "Coming Soon", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void phoneCallToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(
+    "This Feature is not Implemented yet ", "Coming Soon", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 }

@@ -70,6 +70,7 @@
             tcUserInfo.SelectedIndex = 0;
             tcUserInfo.Size = new Size(863, 498);
             tcUserInfo.TabIndex = 117;
+            tcUserInfo.Selecting += tcUserInfo_Selecting;
             // 
             // tpPersonalInfo
             // 
@@ -93,6 +94,7 @@
             ctrlPersonCardWithFilter1.Name = "ctrlPersonCardWithFilter1";
             ctrlPersonCardWithFilter1.Size = new Size(837, 399);
             ctrlPersonCardWithFilter1.TabIndex = 121;
+            ctrlPersonCardWithFilter1.Update += ctrlPersonCardWithFilter1_Update;
             // 
             // btnPersonInfoNext
             // 
@@ -123,10 +125,10 @@
             tpLoginInfo.Controls.Add(pictureBox1);
             tpLoginInfo.Controls.Add(pictureBox8);
             tpLoginInfo.Controls.Add(pictureBox3);
-            tpLoginInfo.Location = new Point(4, 34);
+            tpLoginInfo.Location = new Point(4, 29);
             tpLoginInfo.Name = "tpLoginInfo";
             tpLoginInfo.Padding = new Padding(3);
-            tpLoginInfo.Size = new Size(855, 460);
+            tpLoginInfo.Size = new Size(855, 465);
             tpLoginInfo.TabIndex = 1;
             tpLoginInfo.Text = "LoginInfo";
             tpLoginInfo.UseVisualStyleBackColor = true;
@@ -183,6 +185,7 @@
             txtUserName.Name = "txtUserName";
             txtUserName.Size = new Size(167, 30);
             txtUserName.TabIndex = 118;
+            txtUserName.TextChanged += txtUserName_TextChanged;
             // 
             // txtConfirmPassword
             // 
@@ -295,6 +298,7 @@
             btnClose.TabIndex = 113;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = true;
+            btnClose.Click += btnClose_Click;
             // 
             // btnSave
             // 
@@ -308,6 +312,7 @@
             btnSave.TabIndex = 112;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // frmAddUpdateUser
             // 
