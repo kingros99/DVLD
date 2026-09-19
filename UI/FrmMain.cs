@@ -1,0 +1,60 @@
+using System.Runtime.CompilerServices;
+using UI.Users.Forms;
+
+namespace UI
+{
+    public partial class FrmMain : Form
+    {
+
+        public event EventHandler SignOut;
+
+        public void OnSignOut()
+        {
+            SignOut?.Invoke(this, EventArgs.Empty);
+        }
+        public FrmMain()
+        {
+            InitializeComponent();
+        }
+
+        private void peopleToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmManagePeople frmManagePeople = new FrmManagePeople();
+            frmManagePeople.MdiParent = this;
+            frmManagePeople.Show();
+        }
+
+        private void usersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageUsers frmManageUsers= new frmManageUsers();
+            frmManageUsers.MdiParent = this;
+            frmManageUsers.Show();
+        }
+
+        private void signOutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OnSignOut();
+        }
+
+
+
+        private void FrmMain_FormClosing_1(object sender, FormClosingEventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void currentUserInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmUserInfo frmUserInfo = new frmUserInfo(clsGlobal.CurrentUser.UserID);
+            frmUserInfo.MdiParent = this;
+            frmUserInfo.Show();
+        }
+
+        private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmChangePassword frmChangePassword = new frmChangePassword(clsGlobal.CurrentUser.UserID);
+            frmChangePassword.MdiParent = this;
+            frmChangePassword.Show();
+        }
+    }
+}

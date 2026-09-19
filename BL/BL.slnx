@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../../../source/repos/MyLib/MyLib/MyLib.csproj" />
+  <Project Path="../DAL/DAL.csproj" />
+  <Project Path="../UI/UI.csproj" />
+  <Project Path="BL/BL.csproj" />
+</Solution>
