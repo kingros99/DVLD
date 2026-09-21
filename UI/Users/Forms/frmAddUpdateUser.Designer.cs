@@ -125,10 +125,10 @@
             tpLoginInfo.Controls.Add(pictureBox1);
             tpLoginInfo.Controls.Add(pictureBox8);
             tpLoginInfo.Controls.Add(pictureBox3);
-            tpLoginInfo.Location = new Point(4, 29);
+            tpLoginInfo.Location = new Point(4, 34);
             tpLoginInfo.Name = "tpLoginInfo";
             tpLoginInfo.Padding = new Padding(3);
-            tpLoginInfo.Size = new Size(855, 465);
+            tpLoginInfo.Size = new Size(855, 460);
             tpLoginInfo.TabIndex = 1;
             tpLoginInfo.Text = "LoginInfo";
             tpLoginInfo.UseVisualStyleBackColor = true;
@@ -186,6 +186,7 @@
             txtUserName.Size = new Size(167, 30);
             txtUserName.TabIndex = 118;
             txtUserName.TextChanged += txtUserName_TextChanged;
+            txtUserName.Validating += txtUserName_Validating;
             // 
             // txtConfirmPassword
             // 
@@ -197,6 +198,7 @@
             txtConfirmPassword.Size = new Size(167, 30);
             txtConfirmPassword.TabIndex = 124;
             txtConfirmPassword.TextChanged += txtConfirmPassword_TextChanged;
+            txtConfirmPassword.Validating += txtConfirmPassword_Validating;
             // 
             // label1
             // 
@@ -241,6 +243,7 @@
             txtPassword.Size = new Size(167, 30);
             txtPassword.TabIndex = 119;
             txtPassword.TextChanged += txtPassword_TextChanged;
+            txtPassword.Validating += txtPassword_Validating;
             // 
             // pictureBox1
             // 
