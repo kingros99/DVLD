@@ -56,49 +56,7 @@ namespace UI
                 usernameAndPassword[1]);
         }
 
-        #region Enable / Disable Numbers and Letters
-
-        private static void Numbers_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (char.IsDigit(e.KeyChar))
-            {
-                e.Handled = true;
-            }
-        }
-
-        private static void Letters_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (char.IsLetter(e.KeyChar))
-            {
-                e.Handled = true;
-            }
-        }
-
-
-        public static void DisableNumbers(TextBox textBox)
-        {
-            textBox.KeyPress -= Numbers_KeyPress;
-            textBox.KeyPress += Numbers_KeyPress;
-        }
-
-        public static void EnableNumbers(TextBox textBox)
-        {
-            textBox.KeyPress -= Numbers_KeyPress;
-        }
-
-
-        public static void DisableLetters(TextBox textBox)
-        {
-            textBox.KeyPress -= Letters_KeyPress;
-            textBox.KeyPress += Letters_KeyPress;
-        }
-
-        public static void EnableLetters(TextBox textBox)
-        {
-            textBox.KeyPress -= Letters_KeyPress;
-        }
-
-        #endregion
+   
 
    
         public static class clsFileManager

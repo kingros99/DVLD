@@ -144,8 +144,6 @@ namespace UI.Users.Forms
         }
 
 
-
-
         public bool ValidateAllFiealdsFilled()
         {
             return txtPassword.Text != "" && txtConfirmPassword.Text != "" && txtUserName.Text != "";

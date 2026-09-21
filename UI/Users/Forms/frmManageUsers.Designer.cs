@@ -52,10 +52,12 @@
             btnAddUser = new Button();
             pbPersonImage = new PictureBox();
             errorProviderForfiltering = new ErrorProvider(components);
+            errorProvider1 = new ErrorProvider(components);
             cmsUsers.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvUsers).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbPersonImage).BeginInit();
             ((System.ComponentModel.ISupportInitialize)errorProviderForfiltering).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
@@ -109,6 +111,7 @@
             txtFilterValue.TabIndex = 95;
             txtFilterValue.Visible = false;
             txtFilterValue.TextChanged += txtFilterValue_TextChanged;
+            txtFilterValue.KeyPress += txtFilterValue_KeyPress;
             // 
             // label1
             // 
@@ -282,6 +285,10 @@
             // 
             errorProviderForfiltering.ContainerControl = this;
             // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
+            // 
             // frmManageUsers
             // 
             AcceptButton = btnAddUser;
@@ -312,6 +319,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvUsers).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbPersonImage).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProviderForfiltering).EndInit();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -341,5 +349,6 @@
         private System.Windows.Forms.ToolStripMenuItem ChangePasswordtoolStripMenuItem;
         private System.Windows.Forms.ComboBox cbIsActive;
         private ErrorProvider errorProviderForfiltering;
+        private ErrorProvider errorProvider1;
     }
 }

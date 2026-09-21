@@ -169,6 +169,12 @@ namespace UI
         #region Query Searching
         private void tbFilterPeople_TextChanged(object sender, EventArgs e)
         {
+            if (txtFilterPeopleValue.Text.Length == 0)
+            {
+                people.DefaultView.RowFilter = "";
+                lblRecordsNumber.Text = people.DefaultView.Count.ToString();
+                return;
+            }
             FilterBySelectedColumn();
         }
 
@@ -180,8 +186,8 @@ namespace UI
             {
                 case "Person ID":
 
-                    string rowFilter = txtFilterPeopleValue.Text == "" ? $"" : $"[Person ID] = {txtFilterPeopleValue.Text}";
-                    people.DefaultView.RowFilter = rowFilter;
+
+                    people.DefaultView.RowFilter = $"[Person ID] = {txtFilterPeopleValue.Text}";
                     break;
 
                 case "National No.":
@@ -283,7 +289,7 @@ namespace UI
 
             errorProviderForFilter.SetError(txtFilterPeopleValue, "");
         }
-        
+
         #endregion
     }
 }
