@@ -57,7 +57,7 @@
             txtConfirmPassword.PasswordChar = '*';
             txtConfirmPassword.Size = new Size(167, 30);
             txtConfirmPassword.TabIndex = 3;
-            txtConfirmPassword.TextChanged += txtConfirmPassword_TextChanged;
+            txtConfirmPassword.Validating += txtConfirmPassword_Validating;
             // 
             // label3
             // 
@@ -90,7 +90,7 @@
             txtNewPassword.PasswordChar = '*';
             txtNewPassword.Size = new Size(167, 30);
             txtNewPassword.TabIndex = 2;
-            txtNewPassword.TextChanged += txtNewPassword_TextChanged;
+            txtNewPassword.Validating += txtNewPassword_Validating;
             // 
             // pictureBox1
             // 
@@ -161,7 +161,7 @@
             txtCurrentPassword.PasswordChar = '*';
             txtCurrentPassword.Size = new Size(167, 30);
             txtCurrentPassword.TabIndex = 1;
-            txtCurrentPassword.TextChanged += txtCurrentPassword_TextChanged;
+            txtCurrentPassword.Validating += txtCurrentPassword_Validating;
             // 
             // pictureBox2
             // 
