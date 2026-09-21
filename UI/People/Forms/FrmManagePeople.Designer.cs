@@ -209,6 +209,7 @@
             txtFilterPeopleValue.Size = new Size(201, 27);
             txtFilterPeopleValue.TabIndex = 10;
             txtFilterPeopleValue.TextChanged += tbFilterPeople_TextChanged;
+            txtFilterPeopleValue.KeyPress += txtFilterPeopleValue_Keypress;
             // 
             // errorProviderForFilter
             // 

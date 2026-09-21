@@ -8,6 +8,8 @@ namespace UI
     public partial class FrmManagePeople : Form
     {
         DataTable people = clsPerson.GetAllPeople();
+
+        bool allowLetters = false;
         public FrmManagePeople()
         {
             InitializeComponent();
@@ -167,69 +169,59 @@ namespace UI
         #region Query Searching
         private void tbFilterPeople_TextChanged(object sender, EventArgs e)
         {
-            FilterBySelectedColumn((TextBox)sender);
+            FilterBySelectedColumn();
         }
 
-        private void FilterBySelectedColumn(TextBox textBox)
+        private void FilterBySelectedColumn()
         {
-            string selectedColumn =
-                cbFilterPeople.SelectedItem!.ToString()!;
+            string selectedColumn = cbFilterPeople.SelectedItem!.ToString()!;
 
             switch (selectedColumn)
             {
                 case "Person ID":
-                    people.DefaultView.RowFilter =
-                        $"[Person ID] = {textBox.Text}";
+
+                    string rowFilter = txtFilterPeopleValue.Text == "" ? $"" : $"[Person ID] = {txtFilterPeopleValue.Text}";
+                    people.DefaultView.RowFilter = rowFilter;
                     break;
 
                 case "National No.":
-                    people.DefaultView.RowFilter =
-                        $"[National No.] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[National No.] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
 
                 case "First Name":
-                    people.DefaultView.RowFilter =
-                        $"[First Name] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[First Name] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
 
                 case "Second Name":
-                    people.DefaultView.RowFilter =
-                        $"[Second Name] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[Second Name] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
 
                 case "Third Name":
-                    people.DefaultView.RowFilter =
-                        $"[Third Name] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[Third Name] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
 
                 case "Last Name":
-                    people.DefaultView.RowFilter =
-                        $"[Last Name] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[Last Name] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
 
                 case "Gender":
-                    people.DefaultView.RowFilter =
-                        $"[Gender] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[Gender] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
 
                 case "Date Of Birth":
-                    people.DefaultView.RowFilter =
-                        $"[Date Of Birth] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[Date Of Birth] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
 
                 case "Nationality":
-                    people.DefaultView.RowFilter =
-                        $"[Nationality] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[Nationality] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
 
                 case "Phone":
-                    people.DefaultView.RowFilter =
-                        $"[Phone] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[Phone] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
 
                 case "Email":
-                    people.DefaultView.RowFilter =
-                        $"[Email] LIKE '{textBox.Text}%'";
+                    people.DefaultView.RowFilter = $"[Email] LIKE '{txtFilterPeopleValue.Text}%'";
                     break;
             }
 
@@ -242,84 +234,56 @@ namespace UI
 
         private void ShowOrHideAndAdjustSettings()
         {
-            string selectedColumn =
-                cbFilterPeople.SelectedItem!.ToString()!;
+            string selectedColumn = cbFilterPeople.SelectedItem!.ToString()!;
 
-            if (selectedColumn != "None")
-            {
-                txtFilterPeopleValue.Visible = true;
-
-                switch (selectedColumn)
-                {
-                    case "Person ID":
-                        clsGlobal.DisableLetters(txtFilterPeopleValue);
-                        clsGlobal.EnableNumbers(txtFilterPeopleValue);
-                        break;
-
-                    case "National No.":
-                        clsGlobal.EnableNumbers(txtFilterPeopleValue);
-                        clsGlobal.EnableLetters(txtFilterPeopleValue);
-                        break;
-
-                    case "First Name":
-                        clsGlobal.DisableNumbers(txtFilterPeopleValue);
-                        clsGlobal.EnableLetters(txtFilterPeopleValue);
-                        break;
-
-                    case "Second Name":
-                        clsGlobal.DisableNumbers(txtFilterPeopleValue);
-                        clsGlobal.EnableLetters(txtFilterPeopleValue);
-                        break;
-
-                    case "Third Name":
-                        clsGlobal.DisableNumbers(txtFilterPeopleValue);
-                        clsGlobal.EnableLetters(txtFilterPeopleValue);
-                        break;
-
-                    case "Last Name":
-                        clsGlobal.DisableNumbers(txtFilterPeopleValue);
-                        clsGlobal.EnableLetters(txtFilterPeopleValue);
-                        break;
-
-                    case "Gender":
-                        clsGlobal.DisableNumbers(txtFilterPeopleValue);
-                        clsGlobal.EnableLetters(txtFilterPeopleValue);
-                        break;
-
-                    case "Date Of Birth":
-                        clsGlobal.DisableLetters(txtFilterPeopleValue);
-                        clsGlobal.EnableNumbers(txtFilterPeopleValue);
-                        break;
-
-                    case "Nationality":
-                        clsGlobal.DisableNumbers(txtFilterPeopleValue);
-                        clsGlobal.EnableNumbers(txtFilterPeopleValue);
-                        break;
-
-                    case "Phone":
-                        clsGlobal.EnableNumbers(txtFilterPeopleValue);
-                        clsGlobal.DisableLetters(txtFilterPeopleValue);
-                        break;
-
-                    case "Email":
-                        clsGlobal.EnableNumbers(txtFilterPeopleValue);
-                        clsGlobal.EnableLetters(txtFilterPeopleValue);
-                        break;
-                }
-            }
-            else
+            if (selectedColumn == "None")
             {
                 txtFilterPeopleValue.Visible = false;
                 dgvPeople.DataSource = people;
+                return;
+            }
+
+            txtFilterPeopleValue.Visible = true;
+
+            switch (selectedColumn)
+            {
+                case "Person ID":
+                case "Phone":
+                case "Date Of Birth":
+                    allowLetters = false;
+                    break;
+                case "National No.":
+                case "First Name":
+                case "Second Name":
+                case "Third Name":
+                case "Last Name":
+                case "Gender":
+                case "Nationality":
+                case "Email":
+                    allowLetters = true;
+                    break;
             }
         }
-
 
         private void cbFilterPeople_SelectedIndexChanged(object sender, EventArgs e)
         {
             ShowOrHideAndAdjustSettings();
         }
 
+        public void txtFilterPeopleValue_Keypress(object sender, KeyPressEventArgs e)
+        {
+            if (!allowLetters && char.IsLetter(e.KeyChar))
+            {
+                e.Handled = true;
+
+                errorProviderForFilter.SetError(txtFilterPeopleValue, "Only Nums Are Allowed.");
+
+                return;
+            }
+
+            errorProviderForFilter.SetError(txtFilterPeopleValue, "");
+        }
+        
         #endregion
     }
 }
