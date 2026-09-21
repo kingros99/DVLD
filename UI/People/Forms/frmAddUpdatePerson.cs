@@ -17,26 +17,23 @@ namespace UI
         {
             SendDataBack?.Invoke(personId);
         }
+
         public event EventHandler Update;
 
-        protected virtual void OnUpdate()
+        public void OnUpdate()
         {
             Update?.Invoke(this, EventArgs.Empty);
         }
 
+
+
         #region Fields
 
-        string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
         string picPath = string.Empty;
         int gender = 0;
-
         bool removeImage = false;
-
         clsPerson? PersonToUpdate = null;
-
         enMode frmMode;
-
-        bool isValid;
 
 
         #endregion
@@ -48,23 +45,33 @@ namespace UI
         {
             InitializeComponent();
 
-            RegisterInputRules();
-
-            lblTitle.Text = "Update Person";
-            PersonToUpdate = clsPerson.GetPersonByID(personID);
             frmMode = enMode.Update;
-            _LoadPersonData();
-            dtpDateOfBirth.MaxDate = DateTime.Today.AddYears(-18);
+            PersonToUpdate = clsPerson.GetPersonByID(personID);
+            InitializeForm();
         }
 
         public frmAddUpdatePerson()
         {
             InitializeComponent();
-
-            RegisterInputRules();
-
             frmMode = enMode.New;
-            llRemoveImage.Visible = false;
+            InitializeForm();
+        }
+
+        // Initialize form settings based on the current mode.
+        private void InitializeForm()
+        {
+            switch (frmMode)
+            {
+                case enMode.Update:
+                    lblTitle.Text = "Update Person";
+                    _LoadPersonData();
+                    break;
+
+                case enMode.New:
+                    llRemoveImage.Visible = false;
+                    break;
+            }
+
             dtpDateOfBirth.MaxDate = DateTime.Today.AddYears(-18);
         }
 
@@ -78,6 +85,7 @@ namespace UI
             LoadCountryData();
         }
 
+        // Load all countries into the combo box and select the appropriate country.
         private void LoadCountryData()
         {
             DataTable dtCountries = clsCountry.GetAllCountries();
@@ -89,6 +97,8 @@ namespace UI
             ChooseProperCountry();
         }
 
+        // Select the current person's country when updating,
+        // or set the default country when adding a new person.
         private void ChooseProperCountry()
         {
             switch (frmMode)
@@ -109,6 +119,7 @@ namespace UI
 
         #region Person Data
 
+        // Load the existing person's data into the form controls.
         private void _LoadPersonData()
         {
             lblPersonID.Text = PersonToUpdate!.ID.ToString();
@@ -127,6 +138,7 @@ namespace UI
             HandleUpdatePersonImage();
         }
 
+        // Load the saved image if available; otherwise use the default gender image.
         private void HandleUpdatePersonImage()
         {
             llRemoveImage.Visible =
@@ -157,6 +169,7 @@ namespace UI
             }
         }
 
+        // Update the displayed image and gender value based on the selected gender.
         private void CheckTheRightImage()
         {
             if (rbMale.Checked)
@@ -176,98 +189,142 @@ namespace UI
 
         #region Validation
 
-        private void ValidateEmail(TextBox textBox, string pattern)
+        // Validate email format when an email is provided.
+        private void txtEmail_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            if (!Regex.IsMatch(textBox.Text, pattern))
+            if (!String.IsNullOrEmpty(txtEmail.Text) &&
+                !Regex.IsMatch(txtEmail.Text, clsPerson.emailPattern))
+            {
+                errorProvider1.SetError(txtEmail, "Enter a Valid Email");
+                e.Cancel = true;
+                return;
+            }
+
+            errorProvider1.SetError(txtEmail, "");
+
+        }
+
+        // Validate that the national number is provided and unique.
+        private void txtNationalNo_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+
+            if (String.IsNullOrEmpty(txtNationalNo.Text))
             {
                 errorProvider1.SetError(
-                    textBox,
-                    "Enter a Valid Email");
+                    txtNationalNo,
+                    "National No. Is Required Field");
+
+                e.Cancel = true;
+                return;
             }
-            else
+
+            // Exclude the current person when checking uniqueness during an update.
+            int personId = PersonToUpdate?.ID ?? -1;
+
+            if (clsPerson.DoesPersonExistWithNationalNo(
+                txtNationalNo.Text,
+                personId))
             {
-                errorProvider1.SetError(textBox, "");
-                isValid = true;
+                errorProvider1.SetError(
+                    txtNationalNo,
+                    "National No. Already Exists");
+
+                e.Cancel = true;
+                return;
             }
+
+            errorProvider1.SetError(txtNationalNo, "");
+
         }
 
-        private void ValidateAllFieldsAreFilled()
+        private void txtFirstName_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            if (isValid)
+            if (string.IsNullOrWhiteSpace(txtFirstName.Text))
             {
-                isValid =
-                    !string.IsNullOrEmpty(txtNationalNo.Text) &&
-                    !string.IsNullOrWhiteSpace(txtFirstName.Text) &&
-                    !string.IsNullOrWhiteSpace(txtSecondName.Text) &&
-                    !string.IsNullOrWhiteSpace(txtLastName.Text) &&
-                    !string.IsNullOrWhiteSpace(txtPhone.Text) &&
-                    !string.IsNullOrWhiteSpace(txtAddress.Text);
+                e.Cancel = true;
+                errorProvider1.SetError(
+                    txtFirstName,
+                    "First name cannot be empty.");
+
+                return;
             }
+
+            errorProvider1.SetError(txtFirstName, "");
         }
 
-        #endregion
-
-
-        #region Input Rules
-
-        private void RegisterInputRules()
+        private void txtSecondName_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            txtNationalNo.KeyPress += Input_KeyPress;
+            if (string.IsNullOrWhiteSpace(txtSecondName.Text))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(
+                    txtSecondName,
+                    "Second name cannot be empty.");
 
-            txtFirstName.KeyPress += Input_KeyPress;
-            txtSecondName.KeyPress += Input_KeyPress;
-            txtThirdName.KeyPress += Input_KeyPress;
-            txtLastName.KeyPress += Input_KeyPress;
+                return;
+            }
 
-            txtPhone.KeyPress += Input_KeyPress;
+            errorProvider1.SetError(txtSecondName, "");
         }
 
-        private void Input_KeyPress(object sender, KeyPressEventArgs e)
+        private void txtLastName_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            TextBox textBox = (TextBox)sender;
-
-
-            
-
-            // Names
-             if (textBox == txtFirstName ||
-                     textBox == txtSecondName ||
-                     textBox == txtThirdName ||
-                     textBox == txtLastName)
+            if (string.IsNullOrWhiteSpace(txtLastName.Text))
             {
-                if (!char.IsLetter(e.KeyChar) &&
-                    !char.IsControl(e.KeyChar) &&
-                    e.KeyChar != ' ')
-                {
-                    e.Handled = true;
+                e.Cancel = true;
+                errorProvider1.SetError(
+                    txtLastName,
+                    "Last name cannot be empty.");
 
-                    errorProvider1.SetError(
-                        textBox,
-                        "Letters only.");
-                }
-                else
-                {
-                    errorProvider1.SetError(textBox, "");
-                }
+                return;
             }
 
-            // Phone
-            else if (textBox == txtPhone)
-            {
-                if (!char.IsDigit(e.KeyChar) &&
-                    !char.IsControl(e.KeyChar))
-                {
-                    e.Handled = true;
+            errorProvider1.SetError(txtLastName, "");
+        }
 
-                    errorProvider1.SetError(
-                        textBox,
-                        "Numbers only.");
-                }
-                else
-                {
-                    errorProvider1.SetError(textBox, "");
-                }
+        private void txtPhone_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtPhone.Text))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(
+                    txtPhone,
+                    "Phone cannot be empty.");
+
+                return;
             }
+
+            errorProvider1.SetError(txtPhone, "");
+        }
+
+        private void txtAddress_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtAddress.Text))
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(
+                    txtAddress,
+                    "Address cannot be empty.");
+
+                return;
+            }
+
+            errorProvider1.SetError(txtAddress, "");
+        }
+
+        private void cmbCountry_Validating(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            if (cmbCountry.SelectedIndex == -1)
+            {
+                e.Cancel = true;
+                errorProvider1.SetError(
+                    cmbCountry,
+                    "Please select a country.");
+
+                return;
+            }
+
+            errorProvider1.SetError(cmbCountry, "");
         }
 
         #endregion
@@ -275,6 +332,7 @@ namespace UI
 
         #region Image
 
+        // Open an image file and display it as the person's selected image.
         private void llSetImage_LinkClicked(
             object sender,
             LinkLabelLinkClickedEventArgs e)
@@ -293,9 +351,6 @@ namespace UI
                         pbPersonImage.Image =
                             new Bitmap(image);
                     }
-
-                    pbPersonImage.SizeMode =
-                        PictureBoxSizeMode.Zoom;
                 }
             }
 
@@ -305,79 +360,44 @@ namespace UI
                 llRemoveImage.Visible = true;
             }
         }
-
-        private void llRemoveImage_LinkClicked(
-            object sender,
-            LinkLabelLinkClickedEventArgs e)
+        // Remove the current image and restore the default gender image.
+        private void llRemoveImage_LinkClicked(object sender,LinkLabelLinkClickedEventArgs e)
         {
             picPath = "";
             removeImage = true;
-
             CheckTheRightImage();
-
-            pbPersonImage.SizeMode =
-                PictureBoxSizeMode.Zoom;
-
             llRemoveImage.Visible = false;
         }
 
         #endregion
 
 
-        #region Event Handlers
+        #region Changing Default Image and Keypress events
 
-        private void rbFemale_CheckedChanged(
-            object sender,
-            EventArgs e)
+        private void rbFemale_CheckedChanged(object sender, EventArgs e)
         {
             CheckTheRightImage();
         }
 
-        private void rbMale_CheckedChanged(
-            object sender,
-            EventArgs e)
+        private void rbMale_CheckedChanged(object sender, EventArgs e)
         {
             CheckTheRightImage();
         }
 
-        private void txtNationalNo_TextChanged(
-            object sender,
-            EventArgs e)
+        // Prevent non-numeric characters from being entered into the phone field.
+        private void txtPhone_KeyPress(object sender, KeyPressEventArgs e)
         {
-            bool exists =
-                clsPerson.DoesPersonExistWithNationalNo(
-                    txtNationalNo.Text);
-
-            if (exists &&
-                (PersonToUpdate is null ||
-                 PersonToUpdate.NationalNo != txtNationalNo.Text))
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
             {
-                isValid = false;
-
+                e.Handled = true;
                 errorProvider1.SetError(
-                    txtNationalNo,
-                    "Already Exists");
-            }
-            else
-            {
-                isValid = true;
+                    txtPhone,
+                    "Phone can contain numbers only.");
 
-                errorProvider1.SetError(
-                    txtNationalNo,
-                    "");
+                return;
             }
-        }
 
-        private void txtEmail_TextChanged(
-            object sender,
-            EventArgs e)
-        {
-            if (txtEmail.Text.Length > 0)
-            {
-                ValidateEmail(
-                    (TextBox)sender,
-                    emailPattern);
-            }
+            errorProvider1.SetError(txtPhone, "");
         }
 
         #endregion
@@ -385,6 +405,7 @@ namespace UI
 
         #region Save
 
+        // Copy the form values into the person being updated.
         private void _fillPersonToUpdate()
         {
             PersonToUpdate!.NationalNo =
@@ -430,6 +451,7 @@ namespace UI
             }
         }
 
+        // Save the person and display the result to the user.
         private bool _SavePerson(clsPerson person)
         {
             var result = person.Save();
@@ -441,36 +463,28 @@ namespace UI
                     "Success",
                     MessageBoxButtons.OK);
 
-                lblPersonID.Text =
-                    person.ID.ToString();
+                lblPersonID.Text = person.ID.ToString();
                 return true;
             }
             else
             {
                 MessageBox.Show(
-                    string.Join(
-                        Environment.NewLine,
-                        result.Errors),
+                    string.Join(Environment.NewLine, result.Errors),
                     "Failed To Save Person Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+
                 return false;
             }
         }
 
-        private void btnSave_Click(
-            object sender,
-            EventArgs e)
+        // Validate all fields before attempting to save.
+        private void btnSave_Click(object sender, EventArgs e)
         {
-            ValidateAllFieldsAreFilled();
-
-            if (!isValid)
+            if (!this.ValidateChildren())
             {
                 MessageBox.Show(
-                    "Failed To Save, Check Fields Again",
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                    "Please fix the flashing errors before saving.");
 
                 return;
             }
@@ -481,6 +495,7 @@ namespace UI
             SavePersonCaseHandler(countryID);
         }
 
+        // Handle saving differently depending on whether the form is in New or Update mode.
         private void SavePersonCaseHandler(int countryID)
         {
             switch (frmMode)
@@ -508,7 +523,6 @@ namespace UI
                         OnSendDataBack(person.ID);
                     }
 
-
                     break;
 
                 case enMode.Update:
@@ -525,5 +539,7 @@ namespace UI
         }
 
         #endregion
+
+
     }
 }

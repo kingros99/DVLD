@@ -211,6 +211,7 @@
             cmbCountry.Name = "cmbCountry";
             cmbCountry.Size = new Size(167, 33);
             cmbCountry.TabIndex = 11;
+            cmbCountry.Validating += cmbCountry_Validating;
             // 
             // pictureBox8
             // 
@@ -382,6 +383,7 @@
             txtAddress.Name = "txtAddress";
             txtAddress.Size = new Size(539, 94);
             txtAddress.TabIndex = 12;
+            txtAddress.Validating += txtAddress_Validating;
             // 
             // label12
             // 
@@ -402,7 +404,7 @@
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(167, 30);
             txtEmail.TabIndex = 10;
-            txtEmail.TextChanged += txtEmail_TextChanged;
+            txtEmail.Validating += txtEmail_Validating;
             // 
             // label6
             // 
@@ -423,6 +425,8 @@
             txtPhone.Name = "txtPhone";
             txtPhone.Size = new Size(167, 30);
             txtPhone.TabIndex = 9;
+            txtPhone.KeyPress += txtPhone_KeyPress;
+            txtPhone.Validating += txtPhone_Validating;
             // 
             // label4
             // 
@@ -454,7 +458,7 @@
             txtNationalNo.Name = "txtNationalNo";
             txtNationalNo.Size = new Size(167, 30);
             txtNationalNo.TabIndex = 5;
-            txtNationalNo.TextChanged += txtNationalNo_TextChanged;
+            txtNationalNo.Validating += txtNationalNo_Validating;
             // 
             // label2
             // 
@@ -475,6 +479,7 @@
             txtLastName.Name = "txtLastName";
             txtLastName.Size = new Size(167, 30);
             txtLastName.TabIndex = 4;
+            txtLastName.Validating += txtLastName_Validating;
             // 
             // txtThirdName
             // 
@@ -493,6 +498,7 @@
             txtSecondName.Name = "txtSecondName";
             txtSecondName.Size = new Size(167, 30);
             txtSecondName.TabIndex = 2;
+            txtSecondName.Validating += txtSecondName_Validating;
             // 
             // label1
             // 
@@ -513,6 +519,7 @@
             txtFirstName.Name = "txtFirstName";
             txtFirstName.Size = new Size(167, 30);
             txtFirstName.TabIndex = 1;
+            txtFirstName.Validating += txtFirstName_Validating;
             // 
             // pbPersonImage
             // 

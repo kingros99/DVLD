@@ -15,7 +15,7 @@ namespace BL
     {
 
         #region Fields
-        string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+      public static readonly string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
 
 
         private string PeopleImagesFolderPath = @"C:\Dvld-People-Pics";
@@ -337,9 +337,9 @@ namespace BL
             return PeopleData.DoesPersonExist(id);
         }
 
-        public static bool DoesPersonExistWithNationalNo(string nationalNo)
+        public static bool DoesPersonExistWithNationalNo(string nationalNo,int personID=-1)
         {
-            return PeopleData.DoesPersonExistNationalNo(nationalNo);
+            return PeopleData.DoesPersonExistNationalNo(nationalNo,personID);
         }
 
         public static bool IsPersonAUserByID(int PersonID)

@@ -21,6 +21,8 @@ namespace UI.Applications
 
 
         }
+      
+        
         private void frmEditApplicationType_Load(object sender, EventArgs e)
         {
             applicationType = clsApplicationType.GetApplicationTypeByID(this.ApplicationID);
@@ -46,6 +48,7 @@ namespace UI.Applications
             applicationType.Title = txtTitle.Text;
             applicationType.Fees = Int32.Parse(txtFees.Text);
         }
+       
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
