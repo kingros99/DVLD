@@ -31,13 +31,13 @@ namespace UI.Applications
             txtFees.Text = applicationType.Fees.ToString();
         }
 
-        public bool ValidateTitleUnique()
+        public bool IsTitleUnique()
         {
 
             return BL.clsApplicationType.DoesApplicationTypeTitleExists(txtTitle.Text, ApplicationID);
         }
 
-        public bool ValidateFeesRight()
+        public bool AreFeesRight()
         {
             int fees = txtFees.Text != "" ? Convert.ToInt32(txtFees.Text) : 0;
             return fees >= 5;
@@ -104,7 +104,7 @@ namespace UI.Applications
             }
 
             // 2. Check for uniqueness (only runs if the string is NOT empty)
-            if (ValidateTitleUnique())
+            if (IsTitleUnique())
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtTitle, "Please enter a unique title.");
@@ -124,7 +124,7 @@ namespace UI.Applications
                 errorProvider1.SetError(txtFees, "Fees Can't Be Empty!");
                 return; // Exits the method immediately! Database is safe.
             }
-            if (!ValidateFeesRight())
+            if (!AreFeesRight())
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtFees, "Fees Must Be at least 5$");
