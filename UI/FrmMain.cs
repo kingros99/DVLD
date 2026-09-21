@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using UI.Applications;
 using UI.Users.Forms;
 
 namespace UI
@@ -26,7 +27,7 @@ namespace UI
 
         private void usersToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmManageUsers frmManageUsers= new frmManageUsers();
+            frmManageUsers frmManageUsers = new frmManageUsers();
             frmManageUsers.MdiParent = this;
             frmManageUsers.Show();
         }
@@ -55,6 +56,19 @@ namespace UI
             frmChangePassword frmChangePassword = new frmChangePassword(clsGlobal.CurrentUser.UserID);
             frmChangePassword.MdiParent = this;
             frmChangePassword.Show();
+        }
+
+        private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+
+        }
+
+        private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageApplicationTypes frmManageApplicationTypes = new frmManageApplicationTypes();
+            frmManageApplicationTypes.MdiParent = this;
+            frmManageApplicationTypes.Show();
         }
     }
 }
