@@ -185,7 +185,6 @@
             txtUserName.Name = "txtUserName";
             txtUserName.Size = new Size(167, 30);
             txtUserName.TabIndex = 118;
-            txtUserName.TextChanged += txtUserName_TextChanged;
             txtUserName.Validating += txtUserName_Validating;
             // 
             // txtConfirmPassword
@@ -197,7 +196,6 @@
             txtConfirmPassword.PasswordChar = '*';
             txtConfirmPassword.Size = new Size(167, 30);
             txtConfirmPassword.TabIndex = 124;
-            txtConfirmPassword.TextChanged += txtConfirmPassword_TextChanged;
             txtConfirmPassword.Validating += txtConfirmPassword_Validating;
             // 
             // label1
@@ -242,7 +240,6 @@
             txtPassword.PasswordChar = '*';
             txtPassword.Size = new Size(167, 30);
             txtPassword.TabIndex = 119;
-            txtPassword.TextChanged += txtPassword_TextChanged;
             txtPassword.Validating += txtPassword_Validating;
             // 
             // pictureBox1
