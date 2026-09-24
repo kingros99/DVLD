@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using UI.Applications;
+using UI.Tests;
 using UI.Users.Forms;
 
 namespace UI
@@ -60,8 +61,9 @@ namespace UI
 
         private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
-
+            frmManageTestTypes frmManageTestTypes=new frmManageTestTypes();
+            frmManageTestTypes.MdiParent = this;
+            frmManageTestTypes.Show();
         }
 
         private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
