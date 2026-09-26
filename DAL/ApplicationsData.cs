@@ -1,5 +1,4 @@
 ﻿using Microsoft.Data.SqlClient;
-using System;
 using System.Data;
 
 namespace DAL
@@ -226,7 +225,38 @@ namespace DAL
             return updated;
         }
 
+        public static bool UpdateApplicationStatus(int ApplicationID, byte ApplicationStatus, DateTime LastStatusDate)
+        {
+            bool updated = false;
+
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(@"UPDATE Applications
+            SET ApplicationStatus = @ApplicationStatus,
+                LastStatusDate = @LastStatusDate
+            WHERE ApplicationID = @ApplicationID;");
+
+            command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+            command.Parameters.AddWithValue("@ApplicationStatus", ApplicationStatus);
+            command.Parameters.AddWithValue("@LastStatusDate", LastStatusDate);
+
+            try
+            {
+                connection.Open();
+                updated = command.ExecuteNonQuery() > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return updated;
+        }
         #endregion
+
 
 
         #region Delete
@@ -263,7 +293,37 @@ namespace DAL
         #endregion
 
 
-        #region Get All
+        #region Getters
+
+
+        public static byte GetApplicationStatus(int ApplicationID)
+        {
+            byte applicationStatus = 0;
+
+            var (connection, command) =clsDataAcessSettings.CreateCommand("SELECT ApplicationStatus FROM Applications WHERE ApplicationID = @ApplicationID");
+
+            command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null)
+                    applicationStatus = Convert.ToByte(result);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return applicationStatus;
+        }
 
         public static DataTable GetAllApplications()
         {

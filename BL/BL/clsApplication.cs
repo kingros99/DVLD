@@ -1,18 +1,16 @@
 ﻿using DAL;
-using System.ComponentModel;
 using System.Data;
+using System.Net.NetworkInformation;
 
 namespace BL
 {
     public enum enApplicationStatus
     {
-        [Description("New")]
         New = 1,
 
-        [Description("Cancelled")]
+
         Cancelled = 2,
 
-        [Description("Completed")]
         Completed = 3
     }
 
@@ -189,6 +187,73 @@ namespace BL
             return result;
         }
 
+
+        public static clsValidationResult ChangeStatus(int applicationID, enApplicationStatus newStatus)
+        {
+            clsValidationResult result = new clsValidationResult();
+
+            enApplicationStatus currentStatus = GetApplicationStatus(applicationID);
+
+            if (currentStatus == 0) //making it safe more here :)
+            {
+                result.AddError($"The Application with ID= {applicationID} Doesn't Exist");
+                return result;
+            }
+              
+
+            result =ValidateUpdatingApplicationStatus(currentStatus,newStatus);
+            if (!result.IsValid)
+            {
+                return result;
+            }
+
+            if (!ApplicationsData.UpdateApplicationStatus(applicationID, (byte)newStatus, DateTime.Now))
+            {
+                result.AddError("Failed To Update Stauts");
+            }
+            return result;
+        }
+
+
+        public static clsValidationResult ValidateUpdatingApplicationStatus(enApplicationStatus currentStatus, enApplicationStatus newStatus)
+        {
+            clsValidationResult result = new clsValidationResult();
+            switch (currentStatus)
+            {
+                case enApplicationStatus.New:
+                    if (newStatus == enApplicationStatus.New)
+                    {
+                        result.AddError("The application is already new.");
+                    }
+                    break;
+
+                case enApplicationStatus.Cancelled:
+                    if (newStatus == enApplicationStatus.Cancelled)
+                    {
+                        result.AddError("The application is already cancelled.");
+                    }
+
+                    if (newStatus == enApplicationStatus.Completed)
+                    {
+                        result.AddError("A cancelled application cannot be completed.");
+                    }
+                    break;
+
+                case enApplicationStatus.Completed:
+                    if (newStatus == enApplicationStatus.Completed)
+                    {
+                        result.AddError("The application is already completed.");
+                    }
+
+                    if (newStatus == enApplicationStatus.Cancelled)
+                    {
+                        result.AddError("A completed application cannot be cancelled.");
+                    }
+                    break;
+            }
+            return result;
+        }
+
         #endregion
 
 
@@ -215,6 +280,11 @@ namespace BL
 
         #region Get
 
+        public static enApplicationStatus GetApplicationStatus(int applicationID)
+        {
+            
+            return (enApplicationStatus)ApplicationsData.GetApplicationStatus(applicationID);
+        }
         public static clsApplication? GetApplicationByID(int id)
         {
             int applicantPersonID = -1;

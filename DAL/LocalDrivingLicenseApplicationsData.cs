@@ -262,6 +262,39 @@ namespace DAL
         }
 
 
+        public static bool DoesHaveTestAppointment(int localDrivingLicenseApplicationID)
+        {
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(
+                    "SELECT * FROM LocalDrivingLicenseApplications " +
+                    "INNER JOIN TestAppointments ON " +
+                    "TestAppointments.LocalDrivingLicenseApplicationID = " +
+                    "LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID " +
+                    "WHERE LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID = " +
+                    "@LocalDrivingLicenseApplicationID");
+
+            command.Parameters.AddWithValue(
+                "@LocalDrivingLicenseApplicationID",
+                localDrivingLicenseApplicationID);
+
+            try
+            {
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    return reader.HasRows;
+                }
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Close();
+            }
+        }
         public static bool DoesPersonHaveNonClosedLocalApplicationOnSameLicenseClass(
             int personID,
             int licenseClassID,
@@ -370,6 +403,45 @@ namespace DAL
             return found;
         }
 
+        public static bool GetApplicationIDByLocalApplicationID(
+    int localDrivingLicenseApplicationID,
+    ref int applicationID)
+        {
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(
+                    "SELECT ApplicationID " +
+                    "FROM LocalDrivingLicenseApplications " +
+                    "WHERE LocalDrivingLicenseApplicationID = " +
+                    "@LocalDrivingLicenseApplicationID");
+
+            command.Parameters.AddWithValue(
+                "@LocalDrivingLicenseApplicationID",
+                localDrivingLicenseApplicationID);
+
+            try
+            {
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        applicationID = (int)reader["ApplicationID"];
+                        return true;
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return false;
+        }
 
         public static DataTable GetAllLocalDrivingLicenseApplications()
         {

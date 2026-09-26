@@ -49,7 +49,7 @@ namespace UI.Applications.Local_Driving_License
             if (passedTests == 3)
             {
                 llShowLicenceInfo.Enabled = true;
-                lblAppliedFor.Text = "Handle later";
+                lblAppliedFor.Text = localDrivingLicenseApplication.LicenseClass.Name;
             }
             else
             {

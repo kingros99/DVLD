@@ -128,7 +128,7 @@
             cmsApplications.ImageScalingSize = new Size(64, 64);
             cmsApplications.Items.AddRange(new ToolStripItem[] { showDetailsToolStripMenuItem, toolStripSeparator2, editToolStripMenuItem, DeleteApplicationToolStripMenuItem, toolStripSeparator5, CancelApplicaitonToolStripMenuItem, toolStripSeparator1, ScheduleTestsMenue, toolStripSeparator3, issueDrivingLicenseFirstTimeToolStripMenuItem, toolStripSeparator4, showLicenseToolStripMenuItem, toolStripSeparator6, showPersonLicenseHistoryToolStripMenuItem });
             cmsApplications.Name = "contextMenuStrip1";
-            cmsApplications.Size = new Size(309, 344);
+            cmsApplications.Size = new Size(309, 372);
             // 
             // showDetailsToolStripMenuItem
             // 
@@ -154,11 +154,12 @@
             // 
             // DeleteApplicationToolStripMenuItem
             // 
-            DeleteApplicationToolStripMenuItem.Image = Properties.Resources.Delete_32;
+            DeleteApplicationToolStripMenuItem.Image = Properties.Resources.Delete_32_2;
             DeleteApplicationToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             DeleteApplicationToolStripMenuItem.Name = "DeleteApplicationToolStripMenuItem";
             DeleteApplicationToolStripMenuItem.Size = new Size(308, 38);
             DeleteApplicationToolStripMenuItem.Text = "&Delete Application";
+            DeleteApplicationToolStripMenuItem.Click += DeleteApplicationToolStripMenuItem_Click;
             // 
             // toolStripSeparator5
             // 
@@ -172,6 +173,7 @@
             CancelApplicaitonToolStripMenuItem.Name = "CancelApplicaitonToolStripMenuItem";
             CancelApplicaitonToolStripMenuItem.Size = new Size(308, 38);
             CancelApplicaitonToolStripMenuItem.Text = "&Cancel Application";
+            CancelApplicaitonToolStripMenuItem.Click += CancelApplicaitonToolStripMenuItem_Click;
             // 
             // toolStripSeparator1
             // 
@@ -332,6 +334,7 @@
             btnClose.TabIndex = 118;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = true;
+            btnClose.Click += btnClose_Click;
             // 
             // frmManageLocalDrivingLicenseApplications
             // 

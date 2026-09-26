@@ -137,5 +137,47 @@ namespace UI.Applications.Local_Driving_License
             frm.MdiParent = this.MdiParent;
             frm.Show();
         }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void CancelApplicaitonToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int id = Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value);
+
+            var result = clsLocalDrivingLicenseApplications.UpdateLocalApplicationStatus(id,enApplicationStatus.Cancelled);
+
+            if (result.IsValid)
+            {
+                MessageBox.Show("Application cancelled successfully.","Success",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                Load();
+                return;
+            }
+
+            MessageBox.Show(String.Join(Environment.NewLine, result.Errors),"Cancellation Failed",MessageBoxButtons.OK,MessageBoxIcon.Error);
+        }
+
+        private void DeleteApplicationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int id = Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value);
+
+            DialogResult confirm = MessageBox.Show("Are you sure you want to delete this application?\n\nThis action cannot be undone.","Confirm Delete",MessageBoxButtons.YesNo,MessageBoxIcon.Warning);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            var result = clsLocalDrivingLicenseApplications.DeleteLocalApplicationByID(id);
+
+            if (result.IsValid)
+            {
+                MessageBox.Show("Application deleted successfully.","Success",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                Load();
+                return;
+            }
+
+            MessageBox.Show(String.Join(Environment.NewLine, result.Errors),"Deletion Failed",MessageBoxButtons.OK,MessageBoxIcon.Error);
+        }
     }
 }
