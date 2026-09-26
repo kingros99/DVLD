@@ -77,13 +77,6 @@ namespace BL
         }
 
 
-        public static byte GetMinumumAgeOfLicenseClassByID(int LicenseClassID)
-        {
-            return LicenseClassesData.GetMinumumAgeOfLicenseClassByID(
-                LicenseClassID);
-        }
-
-
         public static decimal GetPriceOfLicenseClassByID(int LicenseClassID)
         {
             return LicenseClassesData.GetFeesOfLicenseClassByID(

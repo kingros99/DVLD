@@ -87,8 +87,7 @@ namespace UI
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            int selectedPersonID =
-                Convert.ToInt32(dgvPeople.CurrentRow.Cells["Person ID"].Value);
+            int selectedPersonID =Convert.ToInt32(dgvPeople.CurrentRow.Cells["Person ID"].Value);
 
             DialogResult msgResult = MessageBox.Show(
                 "Are you sure you want to delete this person?",
@@ -140,8 +139,7 @@ namespace UI
 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            int selectedPersonID =
-                Convert.ToInt32(dgvPeople.CurrentRow.Cells["Person ID"].Value);
+            int selectedPersonID =Convert.ToInt32(dgvPeople.CurrentRow.Cells["Person ID"].Value);
 
             frmAddUpdatePerson frmManagePeople = new frmAddUpdatePerson(selectedPersonID);
             frmManagePeople.Update += OnUpdate;

@@ -78,7 +78,7 @@ namespace UI.Applications.Controls
         {
             Form parentForm = this.FindForm();
 
-            FrmPersonInfo frmPersonInfo =new FrmPersonInfo(application.ApplicantPersonID);
+            FrmPersonInfo frmPersonInfo =new FrmPersonInfo(application.Person);
 
             frmPersonInfo.Update += OnUpdate;
             frmPersonInfo.Show(parentForm);

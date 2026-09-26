@@ -36,7 +36,7 @@ namespace UI
             // 
             ctrlPersonCard1.BackColor = Color.White;
             ctrlPersonCard1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            ctrlPersonCard1.Location = new Point(47, 39);
+            ctrlPersonCard1.Location = new Point(-3, 14);
             ctrlPersonCard1.Margin = new Padding(4, 5, 4, 5);
             ctrlPersonCard1.Name = "ctrlPersonCard1";
             ctrlPersonCard1.Size = new Size(865, 321);
@@ -47,11 +47,10 @@ namespace UI
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonHighlight;
-            ClientSize = new Size(949, 404);
+            ClientSize = new Size(859, 338);
             Controls.Add(ctrlPersonCard1);
             Name = "FrmPersonInfo";
             Text = "PersonInfo";
-
             ResumeLayout(false);
         }
 

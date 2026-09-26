@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BL;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -24,7 +25,15 @@ namespace UI
             ctrlPersonCard1.Update += CtrlPersonCard1_Update;
 
             ctrlPersonCard1.LoadPersonInfo(personId);
-        }         
         }
+        public FrmPersonInfo(clsPerson person)
+        {
+            InitializeComponent();
+
+            ctrlPersonCard1.Update += CtrlPersonCard1_Update;
+
+            ctrlPersonCard1.LoadPersonInfo(person);
+        }
+    }
     }
 

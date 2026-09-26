@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using BL;
+using System.ComponentModel;
 
 namespace UI.People.Controls
 {
@@ -147,7 +148,7 @@ namespace UI.People.Controls
             OnPersonSelected(PersonID);
         }
 
-        // Load a person directly by ID and update the filter controls.
+        // Load a person directly by ID or Object To avoid db queries and update the filter controls.
         public void LoadPersonData(int PersonID)
         {
             cbFilterBy.SelectedIndex = 1;
@@ -155,6 +156,14 @@ namespace UI.People.Controls
             txtFilterValue.Text = PersonID.ToString();
 
             ctrlPersonCard1.LoadPersonInfo(PersonID);
+        }
+        public void LoadPersonData(clsPerson person)
+        {
+            cbFilterBy.SelectedIndex = 1;
+            txtFilterValue.Focus();
+            txtFilterValue.Text = person.ID.ToString();
+
+            ctrlPersonCard1.LoadPersonInfo(person);
         }
 
         private void btnAddNewPerson_Click(object sender, EventArgs e)

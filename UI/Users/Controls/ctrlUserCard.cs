@@ -28,10 +28,9 @@ namespace UI.Users.Controls
                 MessageBox.Show($"No user Found With ID {UserID} ", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            int personID = _user.PersonID;
-            ctrlPersonCard2.LoadPersonInfo(personID);
+
+            ctrlPersonCard2.LoadPersonInfo(_user.Person);
             ctrlPersonCard2.Update += CtrlPersonCard2_Update;
-           
             lblUserID.Text = UserID.ToString();
             lblUserName.Text = _user.UserName.ToString();
             lblIsActive.Text = _user.IsActive ? "Yes" : "No";

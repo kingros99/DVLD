@@ -37,6 +37,11 @@ namespace BL
 
         public DateTime DateOfBirth { get; set; }
 
+        public int Age
+        {
+            get { return CalculateAge(DateOfBirth);}
+        }
+
         public int Gender { get; set; }
 
         public string Address { get; set; }
@@ -342,21 +347,22 @@ namespace BL
         }
 
 
-        public static int GetPersonAgeByID(int id)
-        {
-            int age = 0;
-            if (PeopleData.GetPersonAgeByID(id, ref age))
-            {
-                return age;
-            }
-            return -1; //Return -1 as age if the perosn Not Found
-
-        }
-
         public static bool IsPersonAUserByID(int PersonID)
         {
             return PeopleData.IsPersonUser(PersonID);
         }
+
+        public static int CalculateAge(DateTime dateOfBirth)
+        {
+            int age = DateTime.Today.Year - dateOfBirth.Year;
+
+            if (dateOfBirth.Date > DateTime.Today.AddYears(-age))
+                age--;
+
+            return age;
+        }
+
+
 
         #region Getters For View
 

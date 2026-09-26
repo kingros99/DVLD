@@ -163,13 +163,10 @@ Main Application ID: {existingApplication.MainApplicationID}");
             }
 
             //if the aplicant age is less than the required age for this class Done...
-            // Using short because ages are small values and don't require the range of int.
-            short applicantAge = (short)clsPerson.GetPersonAgeByID(ApplicantPersonID);
-            short minimumRequiredAge = (short)clsLicenseClass.GetMinumumAgeOfLicenseClassByID((int)LicenseClassID);
-            if (applicantAge < minimumRequiredAge)
+
+            if (this.Person.Age< this.LicenseClass.MinAge)
             {
-                result.AddError(
-                    $"The applicant is {applicantAge} years old, but the minimum required age for this license class is {minimumRequiredAge}.");
+                result.AddError($"The applicant is {this.Person.Age} years old, but the minimum required age for this license class is {this.LicenseClass.MinAge}.");
             }
 
             return result;

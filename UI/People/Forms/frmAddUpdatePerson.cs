@@ -50,6 +50,15 @@ namespace UI
             InitializeForm();
         }
 
+        public frmAddUpdatePerson(clsPerson person)
+        {
+            InitializeComponent();
+
+            frmMode = enMode.Update;
+            PersonToUpdate = person;
+            InitializeForm();
+        }
+
         public frmAddUpdatePerson()
         {
             InitializeComponent();

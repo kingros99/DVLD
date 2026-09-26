@@ -44,7 +44,7 @@ namespace UI.Users.Forms
                     _User = clsUser.GetUserByID(ID);
 
                     lblTitle.Text = "Update User";
-                    ctrlPersonCardWithFilter1.LoadPersonData(_User.PersonID);
+                    ctrlPersonCardWithFilter1.LoadPersonData(_User.Person);
                     ctrlPersonCardWithFilter1.EnableFilter(false);
                     lblUserID.Text = _UserID.ToString();
                     chkIsActive.Checked = _User.IsActive;

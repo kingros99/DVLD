@@ -42,6 +42,17 @@ namespace UI.People.Controls
             _FillPersonInfo();
         }
 
+        public void LoadPersonInfo(clsPerson person)
+        {
+            _Person = person;
+            if (_Person is null)
+            {
+                ResetPersonInfo();
+                MessageBox.Show("No Person", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            _FillPersonInfo();
+        }
 
         private void ResetPersonInfo()
         {
@@ -96,13 +107,13 @@ namespace UI.People.Controls
 
         private void llEditPersonInfo_LinkClicked_1(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmAddUpdatePerson frmAddUpdatePerson = new frmAddUpdatePerson(_Person.ID);
+            frmAddUpdatePerson frmAddUpdatePerson = new frmAddUpdatePerson(_Person);
             frmAddUpdatePerson.Update += OnUpdate;
             frmAddUpdatePerson.ShowDialog();
 
         }
-        
-        private void OnUpdate(object sender,EventArgs e)
+
+        private void OnUpdate(object sender, EventArgs e)
         {
             LoadPersonInfo(_Person.ID);
             Update?.Invoke(this, new EventArgs());
