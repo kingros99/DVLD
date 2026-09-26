@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using UI.Applications;
+using UI.Applications.Local_Driving_License;
 using UI.Tests;
 using UI.Users.Forms;
 
@@ -61,7 +62,7 @@ namespace UI
 
         private void manageTestTypesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmManageTestTypes frmManageTestTypes=new frmManageTestTypes();
+            frmManageTestTypes frmManageTestTypes = new frmManageTestTypes();
             frmManageTestTypes.MdiParent = this;
             frmManageTestTypes.Show();
         }
@@ -71,6 +72,18 @@ namespace UI
             frmManageApplicationTypes frmManageApplicationTypes = new frmManageApplicationTypes();
             frmManageApplicationTypes.MdiParent = this;
             frmManageApplicationTypes.Show();
+        }
+
+        private void localDrivingLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageLocalDrivingLicenseApplications frmManageLocalDrivingLicenseApplications = new frmManageLocalDrivingLicenseApplications();
+            frmManageLocalDrivingLicenseApplications.MdiParent = this;
+            frmManageLocalDrivingLicenseApplications.Show();
+        }
+
+        private void localLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

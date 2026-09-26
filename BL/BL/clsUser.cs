@@ -264,7 +264,12 @@ namespace BL
             return null;
         }
 
-
+        public static  string GetUserNameByUserID(int userID)
+        {
+            string username = "";
+            UsersData.GetUserNameByUserId(userID, ref username);
+            return username;
+        }
         public static DataTable GetAllUsers()
         {
             return UsersData.GetAllUsers();

@@ -1,4 +1,5 @@
-﻿namespace UI
+﻿using UI.People.Controls;
+namespace UI
 {
     partial class FrmPersonInfo
     {

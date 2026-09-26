@@ -1,5 +1,5 @@
 ﻿using UI;
-
+using UI.People.Controls;
 namespace UI.Users.Controls
 {
     partial class ctrlUserCard

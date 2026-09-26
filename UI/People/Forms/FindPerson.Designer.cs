@@ -1,4 +1,5 @@
-﻿namespace UI.People.Forms
+﻿using UI.People.Controls;
+namespace UI.People.Forms
 {
     partial class FindPerson
     {

@@ -2,6 +2,7 @@
 using BL;
 
 using System;
+using System.ComponentModel;
 using System.IO;
 using System.Security.Policy;
 using System.Text;
@@ -56,9 +57,18 @@ namespace UI
                 usernameAndPassword[1]);
         }
 
-   
 
-   
+
+        public static string GetEnumDescription(Enum value) //works for all enums not a specfic type
+        {
+            var field = value.GetType().GetField(value.ToString()); //this gets the type name for EX: enType and then gets the Field for Ex:New so this gets the field info with the descreption
+
+            var attribute = (DescriptionAttribute)
+                Attribute.GetCustomAttribute(field, typeof(DescriptionAttribute)); //get the custom Descreption 
+
+            return attribute?.Description ?? value.ToString(); // return if got
+        }
+
         public static class clsFileManager
         {
             private static readonly Encoding Utf8NoBom =

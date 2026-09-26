@@ -90,12 +90,14 @@ namespace DAL
                     SecondName = (string)reader["SecondName"];
                     ThirdName = reader["ThirdName"] == DBNull.Value ? "" : (string)reader["ThirdName"];
                     LastName = (string)reader["LastName"];
-                    Email = reader["Email"] == DBNull.Value ? "" : (string)reader["Email"];
-                    Phone = (string)reader["Phone"];
-                    Address = (string)reader["Address"];
                     DateOfBirth = (DateTime)reader["DateOfBirth"];
-                    Gender = (int)reader["Gender"];
-                    NationalityCountryId = (int)reader["CountryID"];
+                    Gender = Convert.ToInt32(reader["Gender"]);
+                    Address = (string)reader["Address"];
+                    Phone = (string)reader["Phone"];
+                    Email = reader["Email"] == DBNull.Value ? "" : (string)reader["Email"];
+
+
+                    NationalityCountryId = Convert.ToInt32(reader["NationalityCountryID"]);
                     ImagePath = reader["ImagePath"] == DBNull.Value ? "" : (string)reader["ImagePath"];
                 }
             }
@@ -109,6 +111,42 @@ namespace DAL
             }
 
             return isFound;
+        }
+
+        public static bool GetPersonAgeByID(int personID,ref int age)
+        {
+            bool found = false;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT DateOfBirth FROM People Where personID = @PersonId");
+            command.Parameters.AddWithValue("@PersonId", personID);
+
+
+            try
+            {
+                connection.Open();
+                var reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    found = true;
+
+                    DateTime dateOfBirth = (DateTime)reader["DateOfBirth"];
+
+                    age = DateTime.Now.Year - dateOfBirth.Year;
+
+                    if (dateOfBirth.Date > DateTime.Now.AddYears(-age))
+                    { age--; }
+
+                }
+            }
+            catch (Exception ex) 
+            {
+                Console.WriteLine($"Error {ex}");
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return found;
         }
 
         #endregion

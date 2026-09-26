@@ -1,4 +1,4 @@
-﻿namespace UI
+﻿namespace UI.People.Controls
 {
     partial class ctrlPersonCard
     {

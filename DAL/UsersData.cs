@@ -133,6 +133,32 @@ namespace DAL
             return isFound;
         }
 
+        
+        public static bool GetUserNameByUserId(int userID,ref string UserName)
+        {
+            bool found = false;
+            var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT UserName FROM Users WHERE UserID = @UserID");
+            command.Parameters.AddWithValue("@UserID", userID);
+            try
+            {
+                connection.Open();
+                var excute = command.ExecuteScalar();
+
+                if (excute != null) {
+                    found = true;
+                    UserName = (string)excute;
+                }
+            }catch(Exception ex)
+            {
+                Console.WriteLine($"Error {ex}");
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return found;
+        }
+        
         #endregion
 
 

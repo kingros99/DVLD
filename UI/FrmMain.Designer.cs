@@ -45,6 +45,15 @@
             changePasswordToolStripMenuItem = new ToolStripMenuItem();
             signOutToolStripMenuItem = new ToolStripMenuItem();
             imageList1 = new ImageList(components);
+            newDrivingLicenseToolStripMenuItem = new ToolStripMenuItem();
+            renewDrivingLicenseToolStripMenuItem = new ToolStripMenuItem();
+            replacementForLostOrDamagedLicenseToolStripMenuItem = new ToolStripMenuItem();
+            releasDetainedDrivingLicenseToolStripMenuItem = new ToolStripMenuItem();
+            retakeTestToolStripMenuItem = new ToolStripMenuItem();
+            localLicenseToolStripMenuItem = new ToolStripMenuItem();
+            internationalLicenseToolStripMenuItem = new ToolStripMenuItem();
+            localDrivingLicenseApplicationsToolStripMenuItem = new ToolStripMenuItem();
+            internationalLicenseApplicationsToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -69,6 +78,7 @@
             // 
             // drivingLicensesServicesToolStripMenuItem
             // 
+            drivingLicensesServicesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { newDrivingLicenseToolStripMenuItem, renewDrivingLicenseToolStripMenuItem, replacementForLostOrDamagedLicenseToolStripMenuItem, releasDetainedDrivingLicenseToolStripMenuItem, retakeTestToolStripMenuItem });
             drivingLicensesServicesToolStripMenuItem.Image = Properties.Resources.Driver_License_48;
             drivingLicensesServicesToolStripMenuItem.Name = "drivingLicensesServicesToolStripMenuItem";
             drivingLicensesServicesToolStripMenuItem.Size = new Size(350, 70);
@@ -76,6 +86,7 @@
             // 
             // manageApplicationsToolStripMenuItem
             // 
+            manageApplicationsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { localDrivingLicenseApplicationsToolStripMenuItem, internationalLicenseApplicationsToolStripMenuItem });
             manageApplicationsToolStripMenuItem.Image = Properties.Resources.Applications;
             manageApplicationsToolStripMenuItem.Name = "manageApplicationsToolStripMenuItem";
             manageApplicationsToolStripMenuItem.Size = new Size(350, 70);
@@ -280,6 +291,72 @@
             imageList1.Images.SetKeyName(113, "Written Test 32.png");
             imageList1.Images.SetKeyName(114, "Written Test 512.png");
             // 
+            // newDrivingLicenseToolStripMenuItem
+            // 
+            newDrivingLicenseToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { localLicenseToolStripMenuItem, internationalLicenseToolStripMenuItem });
+            newDrivingLicenseToolStripMenuItem.Image = Properties.Resources.New_Driving_License_321;
+            newDrivingLicenseToolStripMenuItem.Name = "newDrivingLicenseToolStripMenuItem";
+            newDrivingLicenseToolStripMenuItem.Size = new Size(476, 70);
+            newDrivingLicenseToolStripMenuItem.Text = "New Driving License";
+            // 
+            // renewDrivingLicenseToolStripMenuItem
+            // 
+            renewDrivingLicenseToolStripMenuItem.Image = Properties.Resources.Renew_Driving_License_32;
+            renewDrivingLicenseToolStripMenuItem.Name = "renewDrivingLicenseToolStripMenuItem";
+            renewDrivingLicenseToolStripMenuItem.Size = new Size(476, 70);
+            renewDrivingLicenseToolStripMenuItem.Text = "Renew Driving License";
+            // 
+            // replacementForLostOrDamagedLicenseToolStripMenuItem
+            // 
+            replacementForLostOrDamagedLicenseToolStripMenuItem.Image = Properties.Resources.Damaged_Driving_License_32;
+            replacementForLostOrDamagedLicenseToolStripMenuItem.Name = "replacementForLostOrDamagedLicenseToolStripMenuItem";
+            replacementForLostOrDamagedLicenseToolStripMenuItem.Size = new Size(476, 70);
+            replacementForLostOrDamagedLicenseToolStripMenuItem.Text = "Replacement for Lost or Damaged License";
+            // 
+            // releasDetainedDrivingLicenseToolStripMenuItem
+            // 
+            releasDetainedDrivingLicenseToolStripMenuItem.Image = Properties.Resources.Detained_Driving_License_32;
+            releasDetainedDrivingLicenseToolStripMenuItem.Name = "releasDetainedDrivingLicenseToolStripMenuItem";
+            releasDetainedDrivingLicenseToolStripMenuItem.Size = new Size(476, 70);
+            releasDetainedDrivingLicenseToolStripMenuItem.Text = "Release Detained Driving License";
+            // 
+            // retakeTestToolStripMenuItem
+            // 
+            retakeTestToolStripMenuItem.Image = Properties.Resources.Retake_Test_32;
+            retakeTestToolStripMenuItem.Name = "retakeTestToolStripMenuItem";
+            retakeTestToolStripMenuItem.Size = new Size(476, 70);
+            retakeTestToolStripMenuItem.Text = "Retake Test";
+            // 
+            // localLicenseToolStripMenuItem
+            // 
+            localLicenseToolStripMenuItem.Image = Properties.Resources.Local_321;
+            localLicenseToolStripMenuItem.Name = "localLicenseToolStripMenuItem";
+            localLicenseToolStripMenuItem.Size = new Size(303, 70);
+            localLicenseToolStripMenuItem.Text = "Local License";
+            localLicenseToolStripMenuItem.Click += localLicenseToolStripMenuItem_Click;
+            // 
+            // internationalLicenseToolStripMenuItem
+            // 
+            internationalLicenseToolStripMenuItem.Image = Properties.Resources.International_32;
+            internationalLicenseToolStripMenuItem.Name = "internationalLicenseToolStripMenuItem";
+            internationalLicenseToolStripMenuItem.Size = new Size(303, 70);
+            internationalLicenseToolStripMenuItem.Text = "International License";
+            // 
+            // localDrivingLicenseApplicationsToolStripMenuItem
+            // 
+            localDrivingLicenseApplicationsToolStripMenuItem.Image = Properties.Resources.LocalDriving_License1;
+            localDrivingLicenseApplicationsToolStripMenuItem.Name = "localDrivingLicenseApplicationsToolStripMenuItem";
+            localDrivingLicenseApplicationsToolStripMenuItem.Size = new Size(411, 70);
+            localDrivingLicenseApplicationsToolStripMenuItem.Text = "Local Driving License Applications";
+            localDrivingLicenseApplicationsToolStripMenuItem.Click += localDrivingLicenseApplicationsToolStripMenuItem_Click;
+            // 
+            // internationalLicenseApplicationsToolStripMenuItem
+            // 
+            internationalLicenseApplicationsToolStripMenuItem.Image = Properties.Resources.International_321;
+            internationalLicenseApplicationsToolStripMenuItem.Name = "internationalLicenseApplicationsToolStripMenuItem";
+            internationalLicenseApplicationsToolStripMenuItem.Size = new Size(411, 70);
+            internationalLicenseApplicationsToolStripMenuItem.Text = "International License Applications";
+            // 
             // FrmMain
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -314,5 +391,14 @@
         private ToolStripMenuItem detainLicenseToolStripMenuItem;
         private ToolStripMenuItem manageApplicationTypesToolStripMenuItem;
         private ToolStripMenuItem manageTestTypesToolStripMenuItem;
+        private ToolStripMenuItem newDrivingLicenseToolStripMenuItem;
+        private ToolStripMenuItem renewDrivingLicenseToolStripMenuItem;
+        private ToolStripMenuItem replacementForLostOrDamagedLicenseToolStripMenuItem;
+        private ToolStripMenuItem releasDetainedDrivingLicenseToolStripMenuItem;
+        private ToolStripMenuItem localLicenseToolStripMenuItem;
+        private ToolStripMenuItem internationalLicenseToolStripMenuItem;
+        private ToolStripMenuItem retakeTestToolStripMenuItem;
+        private ToolStripMenuItem localDrivingLicenseApplicationsToolStripMenuItem;
+        private ToolStripMenuItem internationalLicenseApplicationsToolStripMenuItem;
     }
 }

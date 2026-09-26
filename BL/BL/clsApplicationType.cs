@@ -1,23 +1,46 @@
 ﻿using DAL;
+using System.ComponentModel;
 using System.Data;
 
 namespace BL
 {
+    public enum enApplicationType
+    {
+        [Description("New Local Driving License")]
+        NewLocalDrivingLicenseService = 1,
+
+        [Description("Renew Driving License")]
+        RenewDrivingLicenseService = 2,
+
+        [Description("Replacement For Lost Driving License")]
+        ReplacementForLostDrivingLicense = 3,
+
+        [Description("Replacement For Damaged Driving License")]
+        ReplacementForDamagedDrivingLicense = 4,
+
+        [Description("Release Detained Driving License")]
+        ReleaseDetainedDrivingLicense = 5,
+
+        [Description("New International License")]
+        NewInternationalLicense = 6,
+
+        [Description("Retake Test")]
+        RetakeTest = 7
+    }
     public class clsApplicationType
     {
         public int ID;
         public string Title;
-        public int Fees;
-
+        public decimal Fees;
         public enMode mode;
 
-        private clsApplicationType(int ID, string Title, int Fees)
+        private clsApplicationType(int ID, string Title, decimal Fees)
         {
             this.ID = ID;
             this.Title = Title;
             this.Fees = Fees;
         }
-        public clsApplicationType(string Title, int Fees)
+        public clsApplicationType(string Title, decimal Fees)
         {
             this.Title = Title;
             this.Fees = Fees;
@@ -46,7 +69,7 @@ namespace BL
         public static clsApplicationType GetApplicationTypeByID(int ID)
         {
             string title = "";
-            int fees = 0;
+            decimal fees = 0;
             if(ApplicationsTypesData.GetApplicationTypeInfoByID(ID,ref title,ref fees))
             {
                 return new clsApplicationType(ID,title, fees);
@@ -55,6 +78,13 @@ namespace BL
 
         }
 
+        public static decimal GetApplicationTypeFeesByApplicationType(enApplicationType ApplicationType)
+        { //this uses enum that assures the id crocctness
+            decimal fees = 0;
+            ApplicationsTypesData.GetApplicationFeesByID((int)ApplicationType, ref fees);
+            return fees;
+
+        }
 
         public static bool DoesApplicationTypeTitleExists(string applicationTitle, int applicationTypeID = -1)
         {

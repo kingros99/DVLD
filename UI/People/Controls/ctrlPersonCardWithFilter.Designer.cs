@@ -1,6 +1,6 @@
 ﻿using UI;
 
-namespace UI
+namespace UI.People.Controls
 {
     partial class ctrlPersonCardWithFilter
     {
