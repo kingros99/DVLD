@@ -27,6 +27,14 @@ namespace UI.Users.Forms
             IntializeForm(UserID);
         }
 
+        // Reuse the existing user object to avoid another database query.
+        public frmAddUpdateUser(clsUser user)
+        {
+            InitializeComponent();
+            mode = enMode.Update;
+            IntializeForm(user);
+        }
+
         #region Form Initialization
 
         // Initialize the form according to the current mode
@@ -42,20 +50,30 @@ namespace UI.Users.Forms
                 case enMode.Update:
                     _UserID = ID;
                     _User = clsUser.GetUserByID(ID);
-
-                    lblTitle.Text = "Update User";
-                    ctrlPersonCardWithFilter1.LoadPersonData(_User.Person);
-                    ctrlPersonCardWithFilter1.EnableFilter(false);
-                    lblUserID.Text = _UserID.ToString();
-                    chkIsActive.Checked = _User.IsActive;
-                    txtUserName.Text = _User.UserName;
-                    btnSave.Enabled = true;
+                    LoadUserData();
                     break;
             }
         }
 
-       
-        
+        private void IntializeForm(clsUser user)
+        {
+            _User = user;
+            _UserID = user.UserID;
+            LoadUserData();
+        }
+
+        private void LoadUserData()
+        {
+            lblTitle.Text = "Update User";
+            ctrlPersonCardWithFilter1.LoadPersonData(_User.Person);
+            ctrlPersonCardWithFilter1.EnableFilter(false);
+            lblUserID.Text = _UserID.ToString();
+            chkIsActive.Checked = _User.IsActive;
+            txtUserName.Text = _User.UserName;
+            btnSave.Enabled = true;
+        }
+
+
         #endregion
 
         #region Save User
@@ -80,7 +98,7 @@ namespace UI.Users.Forms
                     "Success",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
-
+                UpdateCurrentUserIfNeeded(user);
                 return true;
             }
 
@@ -91,6 +109,15 @@ namespace UI.Users.Forms
                 MessageBoxIcon.Error);
 
             return false;
+        }
+
+        private void UpdateCurrentUserIfNeeded(clsUser user)
+        {
+            if (user.UserID != clsGlobal.CurrentUser.UserID)
+                return;
+
+            clsGlobal.CurrentUser.UserName = user.UserName;
+            clsGlobal.CurrentUser.IsActive = user.IsActive;
         }
 
         // Handle saving for both new and existing users
@@ -183,9 +210,9 @@ namespace UI.Users.Forms
             }
         }
 
-      
-       
-        
+
+
+
         #endregion
 
         #region Validation

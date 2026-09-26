@@ -16,6 +16,14 @@ namespace UI.Users.Forms
             ctrlUserCard1.LoadUserData(userID);
             ctrlUserCard1.Update += OnUpdate;
         }
+        // to use it in main for optmization of the db rounds
+        public frmChangePassword(clsUser user)
+        {
+            InitializeComponent();
+            ctrlUserCard1.LoadUserData(user);
+            ctrlUserCard1.Update += OnUpdate;
+        }
+
 
         #endregion
 

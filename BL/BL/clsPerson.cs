@@ -39,7 +39,22 @@ namespace BL
 
         public int Age
         {
-            get { return CalculateAge(DateOfBirth);}
+            get { return CalculateAge(DateOfBirth); }
+        }
+        // Lazy-load and cache the country to avoid repeated database queries.
+
+        private clsCountry _country;
+        public clsCountry Country
+        {
+            get
+            {
+                if (_country == null)
+                {
+
+                    _country = clsCountry.FindByID(NationalityCountryID);
+                }
+                return _country;
+            }
         }
 
         public int Gender { get; set; }

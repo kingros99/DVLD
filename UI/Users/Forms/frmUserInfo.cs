@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BL;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -23,9 +24,18 @@ namespace UI.Users.Forms
             ctrlUserCard1.LoadUserData(userID);
 
         }
+        // to work with main form without a database round
+        // i need to check the updating to keep it optmized
+        public frmUserInfo(clsUser user)
+        {
+            InitializeComponent();
+            ctrlUserCard1.Update += CtrlUserCard1_Update;
+            ctrlUserCard1.LoadUserData(user);
+
+        }
 
 
 
-       
+
     }
 }

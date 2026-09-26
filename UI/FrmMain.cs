@@ -48,14 +48,14 @@ namespace UI
 
         private void currentUserInfoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmUserInfo frmUserInfo = new frmUserInfo(clsGlobal.CurrentUser.UserID);
+            frmUserInfo frmUserInfo = new frmUserInfo(clsGlobal.CurrentUser);
             frmUserInfo.MdiParent = this;
             frmUserInfo.Show();
         }
 
         private void changePasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmChangePassword frmChangePassword = new frmChangePassword(clsGlobal.CurrentUser.UserID);
+            frmChangePassword frmChangePassword = new frmChangePassword(clsGlobal.CurrentUser);
             frmChangePassword.MdiParent = this;
             frmChangePassword.Show();
         }

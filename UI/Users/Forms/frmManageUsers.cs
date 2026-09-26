@@ -6,7 +6,7 @@ namespace UI.Users.Forms
 {
     public partial class frmManageUsers : Form
     {
-        public DataTable users = clsUser.GetAllUsers();
+        public DataTable users;
         bool allowLetters;
 
         #region Constructor

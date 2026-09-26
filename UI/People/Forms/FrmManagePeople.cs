@@ -7,7 +7,7 @@ namespace UI
 
     public partial class FrmManagePeople : Form
     {
-        DataTable people = clsPerson.GetAllPeople();
+        DataTable people;
 
         bool allowLetters = false;
         public FrmManagePeople()

@@ -81,10 +81,9 @@ namespace UI.People.Controls
             lblAddress.Text = _Person.Address;
             lblDateOfBirth.Text = _Person.DateOfBirth.ToShortDateString();
             lblPhone.Text = _Person.Phone;
-            var country = clsCountry.FindByID(_Person.NationalityCountryID);
-            if (country != null)
+            if (_Person.Country != null)
             {
-                lblCountry.Text = country.CountryName;
+                lblCountry.Text = _Person.Country.CountryName;
             }
             if (File.Exists(_Person.ImagePath))
             {
@@ -115,7 +114,7 @@ namespace UI.People.Controls
 
         private void OnUpdate(object sender, EventArgs e)
         {
-            LoadPersonInfo(_Person.ID);
+            LoadPersonInfo(_Person);
             Update?.Invoke(this, new EventArgs());
 
         }
