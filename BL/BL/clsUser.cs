@@ -21,6 +21,18 @@ namespace BL
         public bool IsActive { get; set; }
         public enMode enMode { get; set; }
 
+        private clsPerson _person;
+        public clsPerson Person
+        {
+            get
+            {
+                if (_person == null)
+                {
+                    _person = clsPerson.GetPersonByID(PersonID)!;
+                }
+                return _person;
+            }
+        }
         #endregion
 
 
@@ -164,7 +176,7 @@ namespace BL
         {
             var ValidationResult = ValidatePassword();
 
-            if (UsersData.DoUserExistsByUserName(this.UserName,this.UserID))
+            if (UsersData.DoUserExistsByUserName(this.UserName, this.UserID))
             {
                 ValidationResult.AddError("Username Is Taken, Please Change It");
             }
@@ -264,7 +276,7 @@ namespace BL
             return null;
         }
 
-        public static  string GetUserNameByUserID(int userID)
+        public static string GetUserNameByUserID(int userID)
         {
             string username = "";
             UsersData.GetUserNameByUserId(userID, ref username);

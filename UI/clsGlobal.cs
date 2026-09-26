@@ -15,9 +15,7 @@ namespace UI
     {
         public static clsUser CurrentUser { get; set; } = null;
 
-        public static string filePath = Path.Combine(
-            Environment.GetFolderPath(
-                Environment.SpecialFolder.LocalApplicationData),
+        public static string filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "DVLD",
             "TempLoginInfo.txt");
 

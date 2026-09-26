@@ -16,7 +16,7 @@ namespace BL
         Completed = 3
     }
 
-   
+
 
 
     public class clsApplication
@@ -40,6 +40,43 @@ namespace BL
         public int CreatedByUserID { get; set; }
 
         public enMode mode { get; set; }
+
+        private clsPerson _person;
+        public clsPerson Person
+        {
+            get
+            {
+                if (_person == null)
+                    _person = clsPerson.GetPersonByID(ApplicantPersonID)!;
+
+                return _person;
+            }
+        }
+        private clsUser _user;
+        public clsUser User
+        {
+            get
+            {
+                if (_user == null)
+                {
+                    _user = clsUser.GetUserByID(CreatedByUserID);
+                }
+                return _user;
+            }
+        }
+
+        private clsApplicationType _applicationType;
+
+        public clsApplicationType ApplicationType
+        {
+            get
+            {
+                if (_applicationType == null)
+                    _applicationType = clsApplicationType.GetApplicationTypeByID((int)ApplicationTypeID)!;
+
+                return _applicationType;
+            }
+        }
 
         #endregion
 

@@ -21,6 +21,21 @@ namespace BL
         public int LocaldrivingLicenseApplicationsID;
         public enLicenseClass LicenseClassID;
 
+        private clsLicenseClass _LicenseClass;
+
+        public clsLicenseClass LicenseClass
+        {
+            get
+            {
+                if (_LicenseClass == null)
+                {
+                    _LicenseClass = clsLicenseClass.GetLicenseClassByID((int)LicenseClassID);
+                }
+                return _LicenseClass;
+            }
+        }
+
+
         public clsLocalDrivingLicenseApplications(int ApplicantPersonID, DateTime ApplicationDate, enApplicationType ApplicationTypeID,decimal PaidFees, int CreatedByUserID, enLicenseClass licenseClassID)
             : base(ApplicantPersonID, ApplicationDate, ApplicationTypeID, PaidFees, CreatedByUserID)
         {
@@ -129,7 +144,7 @@ namespace BL
 
             // if the applicant has a already non closed application on the same license Done..
 
-            var existingApplication = FindNonClosedLocalApplicationForPersonAndLicenseClass(ApplicantPersonID, (int)LicenseClassID);
+            var existingApplication = DoesAPersonHasActiveLocalApplicationForThisLicenseClass(ApplicantPersonID, (int)LicenseClassID);
 
 
             if (existingApplication.IsFound)
@@ -162,7 +177,7 @@ Main Application ID: {existingApplication.MainApplicationID}");
 
       
         public (bool IsFound, int LocalDrivingApplicationID, int MainApplicationID)   
-        FindNonClosedLocalApplicationForPersonAndLicenseClass(int personID, int licenseClass)
+        DoesAPersonHasActiveLocalApplicationForThisLicenseClass(int personID, int licenseClass)
         {
             int localDrivingApplicationID = -1;
             int mainApplicationID = -1;

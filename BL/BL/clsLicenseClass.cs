@@ -47,7 +47,7 @@ namespace BL
         }
 
 
-        public static clsLicenseClass Find(int ID)
+        public static clsLicenseClass GetLicenseClassByID(int ID)
         {
             string ClassName = "";
             string ClassDescription = "";
