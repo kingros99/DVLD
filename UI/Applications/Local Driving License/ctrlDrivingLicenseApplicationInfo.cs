@@ -1,19 +1,11 @@
 ﻿using BL;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
-using UI.Applications.Controls;
 
 namespace UI.Applications.Local_Driving_License
 {
     public partial class ctrlDrivingLicenseApplicationInfo : UserControl
     {
-        int localDrivingApplicationID;
-
         clsLocalDrivingLicenseApplications localDrivingLicenseApplication;
 
         public event EventHandler Update;
@@ -21,36 +13,43 @@ namespace UI.Applications.Local_Driving_License
         public ctrlDrivingLicenseApplicationInfo()
         {
             InitializeComponent();
+            ctrlApplicationBasicInfo1.Update += OnUpdate;
+        }
+
+        // Load an existing local driving license application to avoid another database query.
+        public void LoadData(clsLocalDrivingLicenseApplications localDrivingLicenseApplication)
+        {
+            this.localDrivingLicenseApplication = localDrivingLicenseApplication;
+
+            if (this.localDrivingLicenseApplication == null)
+                return;
+
+            FillData();
         }
 
         public void LoadData(int localDrivingApplicationID)
         {
-            this.localDrivingApplicationID = localDrivingApplicationID;
-            localDrivingLicenseApplication =
-                clsLocalDrivingLicenseApplications.GetLocaldrivingLicenseApplicationByID(
-                    localDrivingApplicationID);
-
-            if (localDrivingLicenseApplication != null)
-            {
-                FillData();
-                return;
-            }
+            LoadData(
+                clsLocalDrivingLicenseApplications
+                .GetLocaldrivingLicenseApplicationByID(localDrivingApplicationID));
         }
 
         private void FillData()
         {
             lblLocalDrivingLicenseApplicationID.Text =
-                localDrivingApplicationID.ToString();
+                localDrivingLicenseApplication.LocaldrivingLicenseApplicationsID.ToString();
 
-            lblPassedTests.Text =
+            int passedTests =
                 clsLocalDrivingLicenseApplications
-                .GetPassedTestsPerLocalApplicationByAppID(localDrivingApplicationID)
-                .ToString();
+                .GetPassedTestsPerLocalApplicationByAppID(
+                    localDrivingLicenseApplication.LocaldrivingLicenseApplicationsID);
 
-            if (lblPassedTests.Text == "3")
+            lblPassedTests.Text = passedTests.ToString();
+
+            if (passedTests == 3)
             {
                 llShowLicenceInfo.Enabled = true;
-                lblAppliedFor.Text = "Hanle later";
+                lblAppliedFor.Text = "Handle later";
             }
             else
             {
@@ -58,8 +57,7 @@ namespace UI.Applications.Local_Driving_License
                 lblAppliedFor.Text = "???";
             }
 
-            ctrlApplicationBasicInfo1.LoadData(localDrivingLicenseApplication!);
-            ctrlApplicationBasicInfo1.Update += OnUpdate;
+            ctrlApplicationBasicInfo1.LoadData(localDrivingLicenseApplication);
         }
 
         public void OnUpdate(object sender, EventArgs e)
@@ -71,7 +69,7 @@ namespace UI.Applications.Local_Driving_License
             object sender,
             LinkLabelLinkClickedEventArgs e)
         {
-            //later
+            // later
         }
 
         private void ctrlApplicationBasicInfo1_Load(

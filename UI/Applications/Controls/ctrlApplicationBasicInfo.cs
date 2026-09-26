@@ -14,12 +14,8 @@ namespace UI.Applications.Controls
         }
 
         clsApplication application;
-        //public ctrlApplicationBasicInfo(int ApplicationID)
-        //    : this(clsApplication.GetApplicationByID(ApplicationID))
-        //{
-        //    //very clever move to avoid making the same logic twice 
-        //    //we delegate the first constructor to the socend one
-        //}
+ 
+
         public ctrlApplicationBasicInfo()
         {
             InitializeComponent();
@@ -66,10 +62,10 @@ namespace UI.Applications.Controls
             lblDate.Text = application.ApplicationDate.ToShortDateString();
             lblStatus.Text = application.ApplicationStatus.ToString();
             lblFees.Text = application.PaidFees.ToString();
-            lblCreatedByUser.Text = clsUser.GetUserNameByUserID(application.CreatedByUserID);
+            lblCreatedByUser.Text = application.User.UserName;
             lblType.Text = clsGlobal.GetEnumDescription(application.ApplicationTypeID);
             lblStatusDate.Text = application.LastStatusDate.ToShortDateString();
-            lblApplicant.Text = application.ApplicantPersonID.ToString();
+            lblApplicant.Text = application.Person.FullName.ToString();
             llViewPersonInfo.Enabled = true;
 
         }
@@ -77,7 +73,7 @@ namespace UI.Applications.Controls
         private void llViewPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             Form parentForm = this.FindForm();
-
+            // before this used to make a query to get the person and then another one inside to get the person again.. now it's better
             FrmPersonInfo frmPersonInfo =new FrmPersonInfo(application.Person);
 
             frmPersonInfo.Update += OnUpdate;

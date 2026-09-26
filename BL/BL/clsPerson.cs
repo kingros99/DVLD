@@ -37,6 +37,11 @@ namespace BL
 
         public DateTime DateOfBirth { get; set; }
 
+        public string FullName { get
+            {
+                return FirstName + " "+ SecondName + " "+ ThirdName + " "+ LastName;
+            } }
+
         public int Age
         {
             get { return CalculateAge(DateOfBirth); }

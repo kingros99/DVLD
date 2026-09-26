@@ -135,7 +135,7 @@
             // 
             label12.AutoSize = true;
             label12.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.Location = new Point(606, 69);
+            label12.Location = new Point(594, 69);
             label12.Margin = new Padding(4, 0, 4, 0);
             label12.Name = "label12";
             label12.Size = new Size(132, 25);
@@ -145,7 +145,7 @@
             // pictureBox7
             // 
             pictureBox7.Image = Properties.Resources.Application_Types_641;
-            pictureBox7.Location = new Point(109, 132);
+            pictureBox7.Location = new Point(120, 132);
             pictureBox7.Name = "pictureBox7";
             pictureBox7.Size = new Size(31, 26);
             pictureBox7.SizeMode = PictureBoxSizeMode.Zoom;
@@ -156,7 +156,7 @@
             // 
             lblType.AutoSize = true;
             lblType.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblType.Location = new Point(148, 132);
+            lblType.Location = new Point(159, 132);
             lblType.Margin = new Padding(4, 0, 4, 0);
             lblType.Name = "lblType";
             lblType.Size = new Size(62, 25);
@@ -177,7 +177,7 @@
             // pictureBox6
             // 
             pictureBox6.Image = Properties.Resources.Person_32;
-            pictureBox6.Location = new Point(109, 165);
+            pictureBox6.Location = new Point(120, 165);
             pictureBox6.Name = "pictureBox6";
             pictureBox6.Size = new Size(31, 26);
             pictureBox6.SizeMode = PictureBoxSizeMode.Zoom;
@@ -188,7 +188,7 @@
             // 
             lblApplicant.AutoSize = true;
             lblApplicant.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblApplicant.Location = new Point(148, 165);
+            lblApplicant.Location = new Point(159, 165);
             lblApplicant.Margin = new Padding(4, 0, 4, 0);
             lblApplicant.Name = "lblApplicant";
             lblApplicant.Size = new Size(74, 25);
@@ -209,7 +209,7 @@
             // pictureBox5
             // 
             pictureBox5.Image = Properties.Resources.Number_32;
-            pictureBox5.Location = new Point(109, 69);
+            pictureBox5.Location = new Point(120, 69);
             pictureBox5.Name = "pictureBox5";
             pictureBox5.Size = new Size(31, 26);
             pictureBox5.SizeMode = PictureBoxSizeMode.Zoom;
@@ -220,7 +220,7 @@
             // 
             lblStatus.AutoSize = true;
             lblStatus.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblStatus.Location = new Point(147, 69);
+            lblStatus.Location = new Point(158, 69);
             lblStatus.Margin = new Padding(4, 0, 4, 0);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(62, 25);
@@ -241,7 +241,7 @@
             // pictureBox2
             // 
             pictureBox2.Image = Properties.Resources.Number_32;
-            pictureBox2.Location = new Point(109, 37);
+            pictureBox2.Location = new Point(120, 37);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(31, 26);
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
@@ -262,7 +262,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(614, 101);
+            label1.Location = new Point(602, 101);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new Size(127, 25);
@@ -284,7 +284,7 @@
             // 
             lblFees.AutoSize = true;
             lblFees.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFees.Location = new Point(148, 102);
+            lblFees.Location = new Point(159, 102);
             lblFees.Margin = new Padding(4, 0, 4, 0);
             lblFees.Name = "lblFees";
             lblFees.Size = new Size(62, 25);
@@ -305,7 +305,7 @@
             // pictureBox3
             // 
             pictureBox3.Image = Properties.Resources.money_32;
-            pictureBox3.Location = new Point(109, 101);
+            pictureBox3.Location = new Point(120, 101);
             pictureBox3.Name = "pictureBox3";
             pictureBox3.Size = new Size(31, 26);
             pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
@@ -337,7 +337,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(664, 37);
+            label5.Location = new Point(652, 37);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(64, 25);
@@ -348,7 +348,7 @@
             // 
             lblApplicationID.AutoSize = true;
             lblApplicationID.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblApplicationID.Location = new Point(147, 37);
+            lblApplicationID.Location = new Point(158, 37);
             lblApplicationID.Margin = new Padding(4, 0, 4, 0);
             lblApplicationID.Name = "lblApplicationID";
             lblApplicationID.Size = new Size(62, 25);
