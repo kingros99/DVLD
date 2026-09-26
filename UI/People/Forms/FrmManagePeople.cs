@@ -158,7 +158,8 @@ namespace UI
 
             FrmPersonInfo frmPersonInfo = new FrmPersonInfo(selectedPersonID);
             frmPersonInfo.Update += OnUpdate;
-            frmPersonInfo.ShowDialog();
+            frmPersonInfo.MdiParent = this.MdiParent;
+            frmPersonInfo.Show();
 
 
 

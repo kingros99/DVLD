@@ -1,7 +1,7 @@
 ﻿using BL;
 using UI.Properties;
 
-namespace UI
+namespace UI.People.Controls
 {
     public partial class ctrlPersonCard : UserControl
     {

@@ -155,7 +155,6 @@ namespace UI.Users.Forms
         {
             int userId = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells["User ID"].Value);
             frmAddUpdateUser frmAddUpdateUser = new frmAddUpdateUser(userId);
-
             frmAddUpdateUser.MdiParent = this.MdiParent;
             frmAddUpdateUser.Update += OnUpdate;
             frmAddUpdateUser.Show();

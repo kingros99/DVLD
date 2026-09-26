@@ -15,7 +15,7 @@ namespace BL
     {
 
         #region Fields
-      public static readonly string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+        public static readonly string emailPattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
 
 
         private string PeopleImagesFolderPath = @"C:\Dvld-People-Pics";
@@ -102,7 +102,7 @@ namespace BL
         private clsValidationResult ValidateProperties(clsValidationResult result)
         {
 
-            if (DAL.PeopleData.DoesPersonExistNationalNo(this.NationalNo,this.ID))
+            if (DAL.PeopleData.DoesPersonExistNationalNo(this.NationalNo, this.ID))
             {
                 result.AddError("a person Already Exist With This NationalNo");
             }
@@ -113,10 +113,10 @@ namespace BL
             }
             else
             {
-            if (DAL.PeopleData.DoesPersonExistEmail(this.Email, this.ID))
-            {
-                result.AddError("a person Already Exist With This Email");
-            }
+                if (DAL.PeopleData.DoesPersonExistEmail(this.Email, this.ID))
+                {
+                    result.AddError("a person Already Exist With This Email");
+                }
             }
 
             if (DateOfBirth > DateTime.Today.AddYears(-18))
@@ -280,7 +280,7 @@ namespace BL
         public static clsValidationResult DeletePersonByID(int id)
         {
             var result = new clsValidationResult();
-           
+
             if (PeopleData.IsPersonDriver(id))
             {
                 result.AddError("This Person Has a driver Entity");
@@ -327,7 +327,6 @@ namespace BL
             {
                 return new clsPerson(personId, nationalNo, firstName, secondName, thirdName, lastName, dateOfBirth, gender, address, phone, email, countryId, imagePath);
 
-
             }
             return null;
         }
@@ -337,9 +336,21 @@ namespace BL
             return PeopleData.DoesPersonExist(id);
         }
 
-        public static bool DoesPersonExistWithNationalNo(string nationalNo,int personID=-1)
+        public static bool DoesPersonExistWithNationalNo(string nationalNo, int personID = -1)
         {
-            return PeopleData.DoesPersonExistNationalNo(nationalNo,personID);
+            return PeopleData.DoesPersonExistNationalNo(nationalNo, personID);
+        }
+
+
+        public static int GetPersonAgeByID(int id)
+        {
+            int age = 0;
+            if (PeopleData.GetPersonAgeByID(id, ref age))
+            {
+                return age;
+            }
+            return -1; //Return -1 as age if the perosn Not Found
+
         }
 
         public static bool IsPersonAUserByID(int PersonID)
@@ -357,7 +368,7 @@ namespace BL
         {
             return PeopleData.GetAllPeople();
         }
-       
+
         #endregion
 
 

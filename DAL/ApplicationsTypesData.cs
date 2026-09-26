@@ -5,7 +5,7 @@ namespace DAL
 {
     public class ApplicationsTypesData
     {
-        public static bool UpdateApplicationTypeById(int applicationTypeID, string applicationTypeTitle, int applicationFees)
+        public static bool UpdateApplicationTypeById(int applicationTypeID, string applicationTypeTitle, decimal applicationFees)
         {
             bool updated = false; 
             var (connection, command) = clsDataAcessSettings.CreateCommand(@"UPDATE ApplicationTypes SET ApplicationTypeTitle = @title,ApplicationFees = @fees WHERE ApplicationTypeID = @id");
@@ -31,7 +31,7 @@ namespace DAL
             return updated;
         }
 
-        public static bool GetApplicationTypeInfoByID(int ID,ref string applicationTypeTitle,ref int applicationFees)
+        public static bool GetApplicationTypeInfoByID(int ID,ref string applicationTypeTitle,ref decimal applicationFees)
         {
 
             bool found=false;
@@ -48,7 +48,7 @@ namespace DAL
                     if (reader.Read())
                     {
                         applicationTypeTitle = (string)reader["ApplicationTypeTitle"];
-                        applicationFees = Convert.ToInt32(reader["ApplicationFees"]);
+                        applicationFees = (decimal)reader["ApplicationFees"];
 
                         found =true;
                     }
@@ -91,7 +91,38 @@ namespace DAL
             return found;
         }
 
+        public static bool GetApplicationFeesByID(int applicationTypeID,ref decimal applicationFees)
+        {
+            bool found = false;
 
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand("SELECT ApplicationFees FROM ApplicationTypes WHERE ApplicationTypeID = @ApplicationTypeID");
+
+            command.Parameters.AddWithValue("@ApplicationTypeID",applicationTypeID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                {
+                    applicationFees = (decimal)result;
+                    found = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return found;
+        }
         public static DataTable GetAllApplicationsType()
         {
             DataTable dtApplicationTypes = new DataTable();

@@ -1,4 +1,5 @@
-﻿namespace UI.Users.Forms
+﻿using UI.People.Controls;
+namespace UI.Users.Forms
 {
     partial class frmAddUpdateUser
     {
@@ -368,6 +369,6 @@
         private System.Windows.Forms.ErrorProvider errorProvider1;
         private System.Windows.Forms.Button btnPersonInfoNext;
         private System.Windows.Forms.PictureBox pictureBox2;
-        private UI.ctrlPersonCardWithFilter ctrlPersonCardWithFilter1;
+        private UI.People.Controls.ctrlPersonCardWithFilter ctrlPersonCardWithFilter1;
     }
 }

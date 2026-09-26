@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace UI
+namespace UI.People.Controls
 {
     public partial class ctrlPersonCardWithFilter : UserControl
     {
