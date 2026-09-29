@@ -122,13 +122,14 @@
             dgvLocalDrivingLicenseApplications.Size = new Size(1405, 353);
             dgvLocalDrivingLicenseApplications.TabIndex = 119;
             dgvLocalDrivingLicenseApplications.TabStop = false;
+            dgvLocalDrivingLicenseApplications.CellMouseDown += dgvLocalDrivingLicenseApplications_CellMouseDown;
             // 
             // cmsApplications
             // 
             cmsApplications.ImageScalingSize = new Size(64, 64);
             cmsApplications.Items.AddRange(new ToolStripItem[] { showDetailsToolStripMenuItem, toolStripSeparator2, editToolStripMenuItem, DeleteApplicationToolStripMenuItem, toolStripSeparator5, CancelApplicaitonToolStripMenuItem, toolStripSeparator1, ScheduleTestsMenue, toolStripSeparator3, issueDrivingLicenseFirstTimeToolStripMenuItem, toolStripSeparator4, showLicenseToolStripMenuItem, toolStripSeparator6, showPersonLicenseHistoryToolStripMenuItem });
             cmsApplications.Name = "contextMenuStrip1";
-            cmsApplications.Size = new Size(309, 372);
+            cmsApplications.Size = new Size(309, 344);
             // 
             // showDetailsToolStripMenuItem
             // 

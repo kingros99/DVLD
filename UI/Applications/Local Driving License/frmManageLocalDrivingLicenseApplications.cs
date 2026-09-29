@@ -1,5 +1,6 @@
 ﻿using BL;
 using System.Data;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace UI.Applications.Local_Driving_License
 {
@@ -147,23 +148,23 @@ namespace UI.Applications.Local_Driving_License
         {
             int id = Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value);
 
-            var result = clsLocalDrivingLicenseApplications.UpdateLocalApplicationStatus(id,enApplicationStatus.Cancelled);
+            var result = clsLocalDrivingLicenseApplications.UpdateLocalApplicationStatus(id, enApplicationStatus.Cancelled);
 
             if (result.IsValid)
             {
-                MessageBox.Show("Application cancelled successfully.","Success",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show("Application cancelled successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Load();
                 return;
             }
 
-            MessageBox.Show(String.Join(Environment.NewLine, result.Errors),"Cancellation Failed",MessageBoxButtons.OK,MessageBoxIcon.Error);
+            MessageBox.Show(String.Join(Environment.NewLine, result.Errors), "Cancellation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         private void DeleteApplicationToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int id = Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value);
 
-            DialogResult confirm = MessageBox.Show("Are you sure you want to delete this application?\n\nThis action cannot be undone.","Confirm Delete",MessageBoxButtons.YesNo,MessageBoxIcon.Warning);
+            DialogResult confirm = MessageBox.Show("Are you sure you want to delete this application?\n\nThis action cannot be undone.", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
             if (confirm != DialogResult.Yes)
                 return;
@@ -172,12 +173,38 @@ namespace UI.Applications.Local_Driving_License
 
             if (result.IsValid)
             {
-                MessageBox.Show("Application deleted successfully.","Success",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show("Application deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Load();
                 return;
             }
 
-            MessageBox.Show(String.Join(Environment.NewLine, result.Errors),"Deletion Failed",MessageBoxButtons.OK,MessageBoxIcon.Error);
+            MessageBox.Show(String.Join(Environment.NewLine, result.Errors), "Deletion Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+
+        private void dgvLocalDrivingLicenseApplications_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            {
+                dgvLocalDrivingLicenseApplications.Rows[e.RowIndex].Selected = true;
+
+                // get data from the row
+                var row = dgvLocalDrivingLicenseApplications.Rows[e.RowIndex];
+
+                int numPassedTests = Convert.ToInt32(row.Cells["Passed Tests"].Value);
+
+                string status = (string)row.Cells["Status"].Value;
+
+                DeleteApplicationToolStripMenuItem.Enabled = numPassedTests == 0;
+                CancelApplicaitonToolStripMenuItem.Enabled = status == "New";
+                showLicenseToolStripMenuItem.Enabled = status == "Completed";
+                issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = numPassedTests==3 && status=="New";
+                ScheduleTestsMenue.Enabled = status == "New";
+                scheduleVisionTestToolStripMenuItem.Enabled = numPassedTests == 0;
+                scheduleWrittenTestToolStripMenuItem.Enabled = numPassedTests == 1;
+                scheduleStreetTestToolStripMenuItem.Enabled= numPassedTests == 2;
+                
+            }
+        }
+
     }
 }
