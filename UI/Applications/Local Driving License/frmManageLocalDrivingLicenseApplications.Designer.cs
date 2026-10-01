@@ -129,7 +129,7 @@
             cmsApplications.ImageScalingSize = new Size(64, 64);
             cmsApplications.Items.AddRange(new ToolStripItem[] { showDetailsToolStripMenuItem, toolStripSeparator2, editToolStripMenuItem, DeleteApplicationToolStripMenuItem, toolStripSeparator5, CancelApplicaitonToolStripMenuItem, toolStripSeparator1, ScheduleTestsMenue, toolStripSeparator3, issueDrivingLicenseFirstTimeToolStripMenuItem, toolStripSeparator4, showLicenseToolStripMenuItem, toolStripSeparator6, showPersonLicenseHistoryToolStripMenuItem });
             cmsApplications.Name = "contextMenuStrip1";
-            cmsApplications.Size = new Size(309, 344);
+            cmsApplications.Size = new Size(309, 372);
             // 
             // showDetailsToolStripMenuItem
             // 
@@ -197,6 +197,7 @@
             scheduleVisionTestToolStripMenuItem.Name = "scheduleVisionTestToolStripMenuItem";
             scheduleVisionTestToolStripMenuItem.Size = new Size(247, 38);
             scheduleVisionTestToolStripMenuItem.Text = "Schedule Vision Test";
+            scheduleVisionTestToolStripMenuItem.Click += scheduleVisionTestToolStripMenuItem_Click;
             // 
             // scheduleWrittenTestToolStripMenuItem
             // 
@@ -205,6 +206,7 @@
             scheduleWrittenTestToolStripMenuItem.Name = "scheduleWrittenTestToolStripMenuItem";
             scheduleWrittenTestToolStripMenuItem.Size = new Size(247, 38);
             scheduleWrittenTestToolStripMenuItem.Text = "Schedule Written Test";
+            scheduleWrittenTestToolStripMenuItem.Click += scheduleWrittenTestToolStripMenuItem_Click;
             // 
             // scheduleStreetTestToolStripMenuItem
             // 
@@ -213,6 +215,7 @@
             scheduleStreetTestToolStripMenuItem.Name = "scheduleStreetTestToolStripMenuItem";
             scheduleStreetTestToolStripMenuItem.Size = new Size(247, 38);
             scheduleStreetTestToolStripMenuItem.Text = "Schedule Street Test";
+            scheduleStreetTestToolStripMenuItem.Click += scheduleStreetTestToolStripMenuItem_Click;
             // 
             // toolStripSeparator3
             // 

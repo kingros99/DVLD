@@ -1,20 +1,36 @@
 ﻿using DAL;
+using System.ComponentModel;
 using System.Data;
 
+public enum enTestType
+{
+    [Description("Vision Test")]
+    VisionTest = 1,
+
+    [Description("Written Theory Test")]
+    WrittenTheoryTest = 2,
+
+    [Description("Practical Street Test")]
+    PracticalStreetTest = 3
+}
+
 namespace BL
+
+
 {
     public class clsTestType
     {
+
         public int ID;
 
         public string Title;
 
         public string Description;
 
-        public double Fees;
+        public decimal Fees;
 
         public enMode mode;
-        private clsTestType(int ID, string Title, string Description, double Fees)
+        private clsTestType(int ID, string Title, string Description, decimal Fees)
         {
             this.ID = ID;
             this.Title = Title;
@@ -22,7 +38,7 @@ namespace BL
             this.Fees = Fees;
             mode = enMode.Update;
         }
-        public clsTestType(string Title, string Description, double Fees)
+        public clsTestType(string Title, string Description, decimal Fees)
         {
             ID = -1;
             this.Title = Title;
@@ -35,7 +51,7 @@ namespace BL
         public static clsTestType GetTestTypeByID(int ID)
         {
             string title = "", Description = "";
-            double fees = 0;
+            decimal fees = 0;
 
             if (TestsTypeData.GetTestTypeByID(ID, ref title, ref Description, ref fees))
             {
@@ -71,7 +87,7 @@ namespace BL
         {
             return TestsTypeData.GetAllTestTypes();
         }
-
+         
 
 
 

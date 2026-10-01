@@ -6,16 +6,24 @@ namespace DAL
     public static class TestsTypeData
     {
 
-        public static bool UpdateTestType(int id, string title, string description, double fees)
+        public static bool UpdateTestType(int id, string title, string description, decimal fees)
         {
             bool found = false;
-            var (connection, command) = clsDataAcessSettings.CreateCommand("UPDATE TestTypes SET TestTypeTitle = @Title, TestTypeDescription = @Description, TestTypeFees = @Fees WHERE TestTypeID = @ID"); try
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                "UPDATE TestTypes SET TestTypeTitle = @Title, " +
+                "TestTypeDescription = @Description, TestTypeFees = @Fees " +
+                "WHERE TestTypeID = @ID");
+
+            try
             {
                 connection.Open();
+
                 command.Parameters.AddWithValue("@ID", id);
                 command.Parameters.AddWithValue("@Title", title);
                 command.Parameters.AddWithValue("@Description", description);
                 command.Parameters.AddWithValue("@Fees", fees);
+
                 found = command.ExecuteNonQuery() > 0;
             }
             catch (Exception ex)
@@ -26,27 +34,36 @@ namespace DAL
             {
                 connection.Close();
             }
+
             return found;
         }
 
-        public static bool GetTestTypeByID(int id, ref string title, ref string description, ref double fees)
+        public static bool GetTestTypeByID(
+            int id,
+            ref string title,
+            ref string description,
+            ref decimal fees)
         {
             bool found = false;
-            var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT TestTypeTitle, TestTypeDescription, TestTypeFees FROM TestTypes WHERE TestTypeID = @ID");
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                "SELECT TestTypeTitle, TestTypeDescription, TestTypeFees " +
+                "FROM TestTypes WHERE TestTypeID = @ID");
 
             try
             {
                 command.Parameters.AddWithValue("@ID", id);
+
                 connection.Open();
 
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
                     if (reader.Read())
                     {
-
                         title = (string)reader["TestTypeTitle"];
                         description = (string)reader["TestTypeDescription"];
-                        fees = Convert.ToDouble(reader["TestTypeFees"]);
+                        fees = Convert.ToDecimal(reader["TestTypeFees"]);
+
                         found = true;
                     }
                 }
@@ -54,43 +71,15 @@ namespace DAL
             catch (Exception ex)
             {
                 Console.WriteLine(ex.Message);
-
             }
             finally
             {
                 connection.Close();
-
             }
+
             return found;
         }
-
-        public static bool DoesTitleExits(string title, int ID = -1)
-        {
-            bool found = false;
-            var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT COUNT(*) FROM TestTypes WHERE TestTypeTitle = @Title AND ID = @ID ");
-
-            try
-            {
-                command.Parameters.AddWithValue("@Title", title);
-                command.Parameters.AddWithValue("@ID", ID);
-
-                connection.Open();
-                found = Convert.ToInt32(command.ExecuteScalar()) > 0;
-
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
-            finally
-            {
-                connection.Close();
-
-            }
-           return found;
-        }
-
-
+        public static bool DoesTitleExits(string title, int ID = -1) { bool found = false; var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT COUNT(*) FROM TestTypes WHERE TestTypeTitle = @Title AND ID = @ID "); try { command.Parameters.AddWithValue("@Title", title); command.Parameters.AddWithValue("@ID", ID); connection.Open(); found = Convert.ToInt32(command.ExecuteScalar()) > 0; } catch (Exception ex) { Console.WriteLine(ex.Message); } finally { connection.Close(); } return found; }
 
         public static DataTable GetAllTestTypes()
         {
@@ -98,22 +87,15 @@ namespace DAL
             var (connection, command) = clsDataAcessSettings.CreateCommand("select TestTypeID as ID,TestTypeTitle as Title, TestTypeDescription as Description, TestTypeFees as Fees from TestTypes");
             try
             {
-                connection.Open();
-                var tests = command.ExecuteReader();
-                if (tests.HasRows)
-                {
-                    dt.Load(tests);
-                }
+                connection.Open(); var tests = command.ExecuteReader(); if (tests.HasRows) { dt.Load(tests); }
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error {ex}");
-            }
+            catch
+            (Exception ex)
+            { Console.WriteLine($"Error {ex}"); }
             finally
-            {
-                connection.Close();
-            }
+            { connection.Close(); }
             return dt;
         }
+
     }
 }

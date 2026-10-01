@@ -1,0 +1,294 @@
+﻿using Microsoft.Data.SqlClient;
+using System.Data;
+
+namespace DAL
+{
+    public class TestData
+    {
+
+
+        #region Add
+
+        public static int AddTest(
+            int testAppointmentID,
+            bool testResult,
+            string? notes,
+            int createdByUserID)
+        {
+            int testID = -1;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"INSERT INTO Tests
+              (
+                  TestAppointmentID,
+                  TestResult,
+                  Notes,
+                  CreatedByUserID
+              )
+              VALUES
+              (
+                  @TestAppointmentID,
+                  @TestResult,
+                  @Notes,
+                  @CreatedByUserID
+              );
+
+              SELECT SCOPE_IDENTITY();");
+
+            command.Parameters.AddWithValue(
+                "@TestAppointmentID", testAppointmentID);
+
+            command.Parameters.AddWithValue(
+                "@TestResult", testResult);
+
+            command.Parameters.AddWithValue(
+                "@Notes", (object?)notes ?? DBNull.Value);
+
+            command.Parameters.AddWithValue(
+                "@CreatedByUserID", createdByUserID);
+
+            try
+            {
+                using (connection)
+                using (command)
+                {
+                    connection.Open();
+
+                    testID = Convert.ToInt32(command.ExecuteScalar());
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return testID;
+        }
+
+        #endregion
+
+        #region Delete
+
+        public static bool DeleteTest(int testID)
+        {
+            bool deleted = false;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"DELETE FROM Tests
+              WHERE TestID = @TestID");
+
+            command.Parameters.AddWithValue("@TestID", testID);
+
+            try
+            {
+                using (connection)
+                using (command)
+                {
+                    connection.Open();
+
+                    deleted = command.ExecuteNonQuery() > 0;
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return deleted;
+        }
+
+        #endregion
+
+        #region Update
+
+        public static bool UpdateTest(
+            int testID,
+            int testAppointmentID,
+            bool testResult,
+            string? notes,
+            int createdByUserID)
+        {
+            bool updated = false;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"UPDATE Tests
+              SET TestAppointmentID = @TestAppointmentID,
+                  TestResult = @TestResult,
+                  Notes = @Notes,
+                  CreatedByUserID = @CreatedByUserID
+              WHERE TestID = @TestID");
+
+            command.Parameters.AddWithValue("@TestID", testID);
+
+            command.Parameters.AddWithValue(
+                "@TestAppointmentID", testAppointmentID);
+
+            command.Parameters.AddWithValue(
+                "@TestResult", testResult);
+
+            command.Parameters.AddWithValue(
+                "@Notes", (object?)notes ?? DBNull.Value);
+
+            command.Parameters.AddWithValue(
+                "@CreatedByUserID", createdByUserID);
+
+            try
+            {
+                using (connection)
+                using (command)
+                {
+                    connection.Open();
+
+                    updated = command.ExecuteNonQuery() > 0;
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return updated;
+        }
+
+        #endregion
+
+        #region Get By ID
+
+        public static bool GetTestByID(
+            int testID,
+            ref int testAppointmentID,
+            ref bool testResult,
+            ref string? notes,
+            ref int createdByUserID)
+        {
+            bool found = false;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"SELECT
+                  TestAppointmentID,
+                  TestResult,
+                  Notes,
+                  CreatedByUserID
+              FROM Tests
+              WHERE TestID = @TestID");
+
+            command.Parameters.AddWithValue("@TestID", testID);
+
+            try
+            {
+                using (connection)
+                using (command)
+                {
+                    connection.Open();
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            testAppointmentID =
+                                Convert.ToInt32(reader["TestAppointmentID"]);
+
+                            testResult =
+                                Convert.ToBoolean(reader["TestResult"]);
+
+                            notes =
+                                reader["Notes"] == DBNull.Value
+                                    ? null
+                                    : reader["Notes"].ToString();
+
+                            createdByUserID =
+                                Convert.ToInt32(reader["CreatedByUserID"]);
+
+                            found = true;
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return found;
+        }
+
+        #endregion
+
+        public static int GetFailedTrialsByLocalDrivingIdAndTypes(
+            int localDrivingID,
+            int testTypeID)
+        {
+            int trials = 0;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"SELECT COUNT(*) AS Trials
+          FROM TestAppointments
+          INNER JOIN Tests
+              ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID
+          WHERE TestAppointments.LocalDrivingLicenseApplicationID = @LocalDrivingID
+            AND TestAppointments.TestTypeID = @TestTypeID
+            AND Tests.TestResult = 0");
+
+            command.Parameters.AddWithValue("@LocalDrivingID", localDrivingID);
+            command.Parameters.AddWithValue("@TestTypeID", testTypeID);
+
+            try
+            {
+
+                connection.Open();
+                trials = Convert.ToInt32(command.ExecuteScalar());
+
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return trials;
+        }
+
+        #region Get All
+
+        public static DataTable GetAllTests()
+        {
+            DataTable dataTable = new DataTable();
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"SELECT
+                  TestID,
+                  TestAppointmentID,
+                  TestResult,
+                  Notes,
+                  CreatedByUserID
+              FROM Tests");
+
+            try
+            {
+                using (connection)
+                using (command)
+                {
+                    connection.Open();
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        dataTable.Load(reader);
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return dataTable;
+        }
+
+        #endregion
+    }
+
+
+}

@@ -128,7 +128,7 @@ namespace BL
 
         #region Add
 
-        protected clsValidationResult _AddNewApplication()
+        public clsValidationResult _AddNewApplication()
         {
             clsValidationResult result = new clsValidationResult();
 

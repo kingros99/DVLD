@@ -1,5 +1,6 @@
 ﻿using BL;
 using System.Data;
+using UI.Appointments;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace UI.Applications.Local_Driving_License
@@ -197,14 +198,43 @@ namespace UI.Applications.Local_Driving_License
                 DeleteApplicationToolStripMenuItem.Enabled = numPassedTests == 0;
                 CancelApplicaitonToolStripMenuItem.Enabled = status == "New";
                 showLicenseToolStripMenuItem.Enabled = status == "Completed";
-                issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = numPassedTests==3 && status=="New";
+                issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = numPassedTests == 3 && status == "New";
                 ScheduleTestsMenue.Enabled = status == "New";
                 scheduleVisionTestToolStripMenuItem.Enabled = numPassedTests == 0;
                 scheduleWrittenTestToolStripMenuItem.Enabled = numPassedTests == 1;
-                scheduleStreetTestToolStripMenuItem.Enabled= numPassedTests == 2;
-                
+                scheduleStreetTestToolStripMenuItem.Enabled = numPassedTests == 2;
+
             }
         }
 
+
+        private void scheduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageTestTypeAppointments frm = new frmManageTestTypeAppointments(Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value), enTestType.VisionTest);
+            frm.Update += OnUpdate;
+
+            frm.MdiParent=this.MdiParent;
+            frm.Show();
+
+        }
+
+        private void scheduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageTestTypeAppointments frm = new frmManageTestTypeAppointments(Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value), enTestType.WrittenTheoryTest);
+            frm.Update += OnUpdate;
+
+            frm.MdiParent = this.MdiParent;
+            frm.Show();
+        }
+
+        private void scheduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageTestTypeAppointments frm = new frmManageTestTypeAppointments(Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value), enTestType.PracticalStreetTest);
+            frm.Update += OnUpdate;
+            frm.MdiParent = this.MdiParent;
+            frm.Show();
+        }
+
+        }
     }
-}
+

@@ -46,7 +46,7 @@ namespace UI.Tests
         {
             testType.Title = txtTitle.Text;
             testType.Description = txtDescription.Text;
-            testType.Fees = Convert.ToDouble(txtFees.Text);
+            testType.Fees = Convert.ToDecimal(txtFees.Text);
         }
 
         private void btnSave_Click(object sender, EventArgs e)
