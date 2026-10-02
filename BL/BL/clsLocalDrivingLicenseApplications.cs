@@ -1,16 +1,30 @@
 ﻿using DAL;
+using System.ComponentModel;
 using System.Data;
 
 namespace BL
 {
     public enum enLicenseClass
     {
+        [Description("Class 1: Small Motorcycle")]
         SmallMotorcycle = 1,
+
+        [Description("Class 2: Heavy Motorcycle")]
         HeavyMotorcycle = 2,
+
+        [Description("Class 3: Ordinary Driving License")]
         OrdinaryDrivingLicense = 3,
+
+        [Description("Class 4: Commercial Driving License")]
         CommercialDrivingLicense = 4,
+
+        [Description("Class 5: Agricultural Vehicle")]
         AgriculturalVehicle = 5,
+
+        [Description("Class 6: Small and Medium Bus")]
         SmallAndMediumBus = 6,
+
+        [Description("Class 7: Truck and Bus")]
         TruckAndBus = 7
     }
 
@@ -198,7 +212,16 @@ namespace BL
             return mainApplicationID;
         }
 
-        public static int GetPassedTestsPerLocalApplicationByAppID(int localDrivingApplicationID)
+        public static int GetLocalApplicationIDByApplicationID(int applicationID)
+        {
+            int LocalApplicationID = -1;
+
+            LocalDrivingLicenseApplicationsData.GetLocalApplicationIDByApplicationID(applicationID, ref LocalApplicationID);
+
+            return LocalApplicationID;
+        }
+
+        public static int GetPassedTestsPerLocalApplicationByLocalApplicationID(int localDrivingApplicationID)
         {
             int passedTests = 0;
 

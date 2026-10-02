@@ -76,7 +76,7 @@ namespace UI.People.Controls
             PersonID = _Person.ID;
             lblFullName.Text = $"{_Person.FirstName} {_Person.SecondName} {_Person.ThirdName} {_Person.LastName}";
             lblNationalNo.Text = _Person.NationalNo;
-            lblGendor.Text = _Person.Gender == 0 ? "Male" : "Female";
+            lblGendor.Text = _Person.Gender;
             lblEmail.Text = _Person.Email;
             lblAddress.Text = _Person.Address;
             lblDateOfBirth.Text = _Person.DateOfBirth.ToShortDateString();
@@ -95,7 +95,7 @@ namespace UI.People.Controls
             }
             else
             {
-                pbPersonImage.Image = _Person.Gender == 0
+                pbPersonImage.Image = _Person.Gender == "Male"
                ? Resources.Male_512
                : Resources.Female_512;
             }

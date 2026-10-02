@@ -66,6 +66,13 @@ namespace UI
 
             return attribute?.Description ?? value.ToString(); // return if got
         }
+        public static List<string> GetEnumDescriptions<T>() where T : Enum
+        {
+            return Enum.GetValues(typeof(T))
+                .Cast<Enum>()
+                .Select(value => GetEnumDescription(value))
+                .ToList();
+        }
 
         public static class clsFileManager
         {

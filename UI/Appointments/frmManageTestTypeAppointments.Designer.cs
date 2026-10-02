@@ -43,6 +43,7 @@
             pbTestTypeImage = new PictureBox();
             btnAddNewAppointment = new Button();
             ctrlDrivingLicenseApplicationInfo1 = new UI.Applications.Local_Driving_License.ctrlDrivingLicenseApplicationInfo();
+            deleteToolStripMenuItem = new ToolStripMenuItem();
             cmsApplications.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLicenseTestAppointments).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbTestTypeImage).BeginInit();
@@ -51,16 +52,16 @@
             // cmsApplications
             // 
             cmsApplications.ImageScalingSize = new Size(20, 20);
-            cmsApplications.Items.AddRange(new ToolStripItem[] { editToolStripMenuItem, takeTestToolStripMenuItem });
+            cmsApplications.Items.AddRange(new ToolStripItem[] { editToolStripMenuItem, takeTestToolStripMenuItem, deleteToolStripMenuItem });
             cmsApplications.Name = "contextMenuStrip1";
-            cmsApplications.Size = new Size(154, 80);
+            cmsApplications.Size = new Size(227, 146);
             // 
             // editToolStripMenuItem
             // 
             editToolStripMenuItem.Image = Properties.Resources.edit_32;
             editToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             editToolStripMenuItem.Name = "editToolStripMenuItem";
-            editToolStripMenuItem.Size = new Size(153, 38);
+            editToolStripMenuItem.Size = new Size(226, 38);
             editToolStripMenuItem.Text = "&Edit";
             editToolStripMenuItem.Click += editToolStripMenuItem_Click;
             // 
@@ -69,7 +70,7 @@
             takeTestToolStripMenuItem.Image = Properties.Resources.Test_32;
             takeTestToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             takeTestToolStripMenuItem.Name = "takeTestToolStripMenuItem";
-            takeTestToolStripMenuItem.Size = new Size(153, 38);
+            takeTestToolStripMenuItem.Size = new Size(226, 38);
             takeTestToolStripMenuItem.Text = "Take Test";
             takeTestToolStripMenuItem.Click += takeTestToolStripMenuItem_Click;
             // 
@@ -190,6 +191,14 @@
             ctrlDrivingLicenseApplicationInfo1.Size = new Size(913, 361);
             ctrlDrivingLicenseApplicationInfo1.TabIndex = 139;
             // 
+            // deleteToolStripMenuItem
+            // 
+            deleteToolStripMenuItem.Image = Properties.Resources.Delete_32_21;
+            deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
+            deleteToolStripMenuItem.Size = new Size(226, 38);
+            deleteToolStripMenuItem.Text = "Delete";
+            deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
+            // 
             // frmManageTestTypeAppointments
             // 
             AutoScaleDimensions = new SizeF(12F, 25F);
@@ -232,5 +241,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnAddNewAppointment;
         private Applications.Local_Driving_License.ctrlDrivingLicenseApplicationInfo ctrlDrivingLicenseApplicationInfo1;
+        private ToolStripMenuItem deleteToolStripMenuItem;
     }
 }

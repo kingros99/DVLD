@@ -153,13 +153,13 @@ namespace UI
             llRemoveImage.Visible =
                 PersonToUpdate!.ImagePath == "" ? false : true;
 
-            if (PersonToUpdate.Gender == 0)
+            if (PersonToUpdate.Gender == "Male")
                 rbMale.Checked = true;
             else
                 rbFemale.Checked = true;
 
             Image defaultImage =
-                PersonToUpdate.Gender == 0
+                PersonToUpdate.Gender == "Male"
                     ? Resources.Male_512
                     : Resources.Female_512;
 
@@ -435,7 +435,7 @@ namespace UI
             PersonToUpdate.DateOfBirth =
                 dtpDateOfBirth.Value.Date;
 
-            PersonToUpdate.Gender =
+            PersonToUpdate._Gender =
                 gender;
 
             PersonToUpdate.Address =

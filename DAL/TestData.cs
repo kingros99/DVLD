@@ -154,7 +154,7 @@ namespace DAL
 
         #region Get By ID
 
-        public static bool GetTestByID(
+        public static bool GetTestByTestID(
             int testID,
             ref int testAppointmentID,
             ref bool testResult,
@@ -210,6 +210,97 @@ namespace DAL
             }
 
             return found;
+        }
+
+        public static bool GetTestByAppointmentID(
+      int testAppointmentID,
+      ref int testID,
+      ref bool testResult,
+      ref string? notes,
+      ref int createdByUserID)
+        {
+            bool found = false;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"SELECT *
+          FROM Tests
+          WHERE TestAppointmentID = @TestAppointmentID");
+
+            command.Parameters.AddWithValue(
+                "@TestAppointmentID",
+                testAppointmentID);
+
+            try
+            {
+                using (connection)
+                using (command)
+                {
+                    connection.Open();
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            found = true;
+
+                            testID = (int)reader["TestID"];
+                            testResult = (bool)reader["TestResult"];
+                            notes = reader["Notes"] == DBNull.Value
+                                ? null
+                                : (string)reader["Notes"];
+                            createdByUserID = (int)reader["CreatedByUserID"];
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Dispose();
+            }
+
+            return found;
+        }
+
+        public static (bool found, int testID) GetTestIDByAppointmentID(int testAppointmentID)
+        {
+            bool found = false;
+            int testID = -1;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"SELECT TestID
+          FROM Tests
+          WHERE TestAppointmentID = @TestAppointmentID");
+
+            command.Parameters.AddWithValue("@TestAppointmentID", testAppointmentID);
+
+            try
+            {
+                using (connection)
+                using (command)
+                {
+                    connection.Open();
+
+                    var reader = command.ExecuteReader();
+
+                    if (reader.Read())
+                    {
+                        found = true;
+                        testID = (int)reader["TestID"];
+                    }
+
+                    reader.Close();
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return (found, testID);
         }
 
         #endregion

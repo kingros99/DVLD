@@ -28,7 +28,7 @@ namespace UI.Tests
         private void btnSave_Click(object sender, EventArgs e)
         {
 
-            clsTest test = new clsTest(appointmentID, rbPass.Checked, txtNotes.Text, clsGlobal.CurrentUser.UserID);
+            clsTest test = new clsTest(appointmentID, rbPass.Checked, txtNotes.Text==""? null:txtNotes.Text , clsGlobal.CurrentUser.UserID);
 
             var saveResult = test.Save();
             if (saveResult.IsValid)
@@ -36,7 +36,10 @@ namespace UI.Tests
                 MessageBox.Show("Test saved successfully.");
                 ctrlSecheduledTest1.SetTestID(test.TestID);
                 clsTestAppointment.LockAppointment(appointmentID);
-                OnUpdate(this, EventArgs.Empty);
+                if (rbPass.Checked)
+                {
+                    OnUpdate(this, EventArgs.Empty);
+                }
 
 
             }

@@ -5,17 +5,9 @@ namespace DAL
 {
     public class LicensesData
     {
-        public static int AddNewLicense(
-            int applicationID,
-            int driverID,
-            int licenseClassID,
-            DateTime issueDate,
-            DateTime expirationDate,
-            string notes,
-            decimal paidFees,
-            bool isActive,
-            byte issueReason,
-            int createdByUserID)
+        #region Add
+
+        public static int AddNewLicense(int applicationID, int driverID, int licenseClassID, DateTime issueDate, DateTime expirationDate, string notes, decimal paidFees, bool isActive, byte issueReason, int createdByUserID)
         {
             var (connection, command) =
                 clsDataAcessSettings.CreateCommand(
@@ -32,7 +24,7 @@ namespace DAL
             command.Parameters.AddWithValue("@LicenseClassID", licenseClassID);
             command.Parameters.AddWithValue("@IssueDate", issueDate);
             command.Parameters.AddWithValue("@ExpirationDate", expirationDate);
-            command.Parameters.AddWithValue("@Notes", (object)notes ?? DBNull.Value);
+            command.Parameters.AddWithValue("@Notes", (object?)notes ?? DBNull.Value); //convert to object while allowing it to be null by object?
             command.Parameters.AddWithValue("@PaidFees", paidFees);
             command.Parameters.AddWithValue("@IsActive", isActive);
             command.Parameters.AddWithValue("@IssueReason", issueReason);
@@ -59,11 +51,12 @@ namespace DAL
             return -1;
         }
 
+        #endregion
 
-        public static bool DoesAPersonHasAcitveLicenseOnThisClass(
-            int PersonID,
-            int LicenseClassiD,
-            ref int LicenseID)
+
+        #region Check
+
+        public static bool DoesAPersonHasAcitveLicenseOnThisClass(int PersonID, int LicenseClassiD, ref int LicenseID)
         {
             var (connection, command) =
                 clsDataAcessSettings.CreateCommand(
@@ -106,19 +99,14 @@ namespace DAL
             return found;
         }
 
+       
 
-        public static bool UpdateLicense(
-            int licenseID,
-            int applicationID,
-            int driverID,
-            int licenseClassID,
-            DateTime issueDate,
-            DateTime expirationDate,
-            string notes,
-            decimal paidFees,
-            bool isActive,
-            byte issueReason,
-            int createdByUserID)
+        #endregion
+
+
+        #region Update
+
+        public static bool UpdateLicense(int licenseID, int applicationID, int driverID, int licenseClassID, DateTime issueDate, DateTime expirationDate, string notes, decimal paidFees, bool isActive, byte issueReason, int createdByUserID)
         {
             var (connection, command) =
                 clsDataAcessSettings.CreateCommand(
@@ -163,19 +151,12 @@ namespace DAL
             }
         }
 
+        #endregion
 
-        public static bool GetLicenseByID(
-            int licenseID,
-            ref int applicationID,
-            ref int driverID,
-            ref int licenseClassID,
-            ref DateTime issueDate,
-            ref DateTime expirationDate,
-            ref string notes,
-            ref decimal paidFees,
-            ref bool isActive,
-            ref byte issueReason,
-            ref int createdByUserID)
+
+        #region Get
+
+        public static bool GetLicenseByLicenseID(int licenseID, ref int applicationID, ref int driverID, ref int licenseClassID, ref DateTime issueDate, ref DateTime expirationDate, ref string notes, ref decimal paidFees, ref bool isActive, ref byte issueReason, ref int createdByUserID)
         {
             var (connection, command) =
                 clsDataAcessSettings.CreateCommand(
@@ -197,14 +178,11 @@ namespace DAL
                     issueDate = (DateTime)reader["IssueDate"];
                     expirationDate = (DateTime)reader["ExpirationDate"];
 
-                    notes = reader["Notes"] == DBNull.Value? null: (string)reader["Notes"];
+                    notes = reader["Notes"] == DBNull.Value? null : (string)reader["Notes"];
 
                     paidFees = (decimal)reader["PaidFees"];
-
                     isActive = (bool)reader["IsActive"];
-
                     issueReason = (byte)reader["IssueReason"];
-
                     createdByUserID = (int)reader["CreatedByUserID"];
 
                     return true;
@@ -221,6 +199,162 @@ namespace DAL
             return false;
         }
 
+        public static bool GetLicenseByApplicationID(int applicationID, ref int licenseID, ref int driverID, ref int licenseClassID, ref DateTime issueDate, ref DateTime expirationDate, ref string notes, ref decimal paidFees, ref bool isActive, ref byte issueReason, ref int createdByUserID)
+        {
+            var (connection, command) =clsDataAcessSettings.CreateCommand("SELECT * FROM Licenses WHERE applicationID = @applicationID");
+
+            command.Parameters.AddWithValue("@applicationID", applicationID);
+
+            try
+            {
+                connection.Open();
+
+                using SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    licenseID = (int)reader["LicenseID"];
+                    driverID = (int)reader["DriverID"];
+                    licenseClassID = (int)reader["LicenseClassID"];
+                    issueDate = (DateTime)reader["IssueDate"];
+                    expirationDate = (DateTime)reader["ExpirationDate"];
+
+                    notes = reader["Notes"] == DBNull.Value ? null : (string)reader["Notes"];
+
+                    paidFees = (decimal)reader["PaidFees"];
+                    isActive = (bool)reader["IsActive"];
+                    issueReason = (byte)reader["IssueReason"];
+                    createdByUserID = (int)reader["CreatedByUserID"];
+
+                    return true;
+                }
+            }
+            catch
+            {
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return false;
+        }
+
+
+        public static bool GetLicenseByLocalApplicationID(
+    int localDrivingLicenseApplicationID,
+    ref int licenseID,
+    ref int applicationID,
+    ref int driverID,
+    ref int licenseClassID,
+    ref DateTime issueDate,
+    ref DateTime expirationDate,
+    ref string? notes,
+    ref decimal paidFees,
+    ref bool isActive,
+    ref byte issueReason,
+    ref int createdByUserID)
+        {
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(@"
+            SELECT
+                Licenses.LicenseID,
+                Licenses.ApplicationID,
+                Licenses.DriverID,
+                Licenses.LicenseClassID,
+                Licenses.IssueDate,
+                Licenses.ExpirationDate,
+                Licenses.Notes,
+                Licenses.PaidFees,
+                Licenses.IsActive,
+                Licenses.IssueReason,
+                Licenses.CreatedByUserID
+            FROM Applications
+            INNER JOIN Licenses
+                ON Licenses.ApplicationID = Applications.ApplicationID
+            INNER JOIN LocalDrivingLicenseApplications
+                ON LocalDrivingLicenseApplications.ApplicationID =
+                   Applications.ApplicationID
+            WHERE LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID =
+                  @LocalDrivingLicenseApplicationID");
+
+            command.Parameters.AddWithValue(
+                "@LocalDrivingLicenseApplicationID",
+                localDrivingLicenseApplicationID);
+
+            try
+            {
+                connection.Open();
+
+                using SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    licenseID = (int)reader["LicenseID"];
+                    applicationID = (int)reader["ApplicationID"];
+                    driverID = (int)reader["DriverID"];
+                    licenseClassID = (int)reader["LicenseClassID"];
+                    issueDate = (DateTime)reader["IssueDate"];
+                    expirationDate = (DateTime)reader["ExpirationDate"];
+
+                    notes = reader["Notes"] == DBNull.Value
+                        ? null
+                        : (string)reader["Notes"];
+
+                    paidFees = (decimal)reader["PaidFees"];
+                    isActive = (bool)reader["IsActive"];
+                    issueReason = (byte)reader["IssueReason"];
+                    createdByUserID = (int)reader["CreatedByUserID"];
+
+                    return true;
+                }
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return false;
+        }
+
+
+        public static bool GetLicenseIDByApplicationID(int applicationID,ref int licenseID)
+        {
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(@"
+            SELECT LicenseID
+            FROM Licenses
+            WHERE ApplicationID = @ApplicationID");
+
+            command.Parameters.AddWithValue("@ApplicationID", applicationID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null)
+                {
+                    licenseID = Convert.ToInt32(result);
+                    return true;
+                }
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return false;
+        }
 
         public static DataTable GetAllLicenses()
         {
@@ -250,9 +384,39 @@ namespace DAL
         }
 
 
+        public static DataTable GetAllLicensesByDriverID(int driverID)
+        {
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(
+                    "SELECT * FROM Licenses WHERE DriverID = @DriverID");
+            command.Parameters.AddWithValue("@DriverID", driverID);
+            DataTable dataTable = new DataTable();
+            try
+            {
+                connection.Open();
+                using SqlDataReader reader = command.ExecuteReader();
+                dataTable.Load(reader);
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine($"Error: {ex}");
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return dataTable;
+        }
+        #endregion
+
+
+        #region Delete
+
         public static bool DeleteLicense(int licenseID)
         {
-            var (connection, command) =clsDataAcessSettings.CreateCommand("DELETE FROM Licenses WHERE LicenseID = @LicenseID");
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(
+                    "DELETE FROM Licenses WHERE LicenseID = @LicenseID");
 
             command.Parameters.AddWithValue("@LicenseID", licenseID);
 
@@ -271,5 +435,7 @@ namespace DAL
                 connection.Close();
             }
         }
+
+        #endregion
     }
 }

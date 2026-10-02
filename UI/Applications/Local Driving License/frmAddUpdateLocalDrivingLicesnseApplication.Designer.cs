@@ -138,10 +138,10 @@ namespace UI.Applications.Local_Driving_License
             tpApplicationInfo.Controls.Add(label5);
             tpApplicationInfo.Controls.Add(lblLocalDrivingLicebseApplicationID);
             tpApplicationInfo.Controls.Add(label4);
-            tpApplicationInfo.Location = new Point(4, 29);
+            tpApplicationInfo.Location = new Point(4, 34);
             tpApplicationInfo.Name = "tpApplicationInfo";
             tpApplicationInfo.Padding = new Padding(3);
-            tpApplicationInfo.Size = new Size(848, 465);
+            tpApplicationInfo.Size = new Size(848, 460);
             tpApplicationInfo.TabIndex = 1;
             tpApplicationInfo.Text = "Application Info.";
             tpApplicationInfo.UseVisualStyleBackColor = true;
@@ -226,7 +226,7 @@ namespace UI.Applications.Local_Driving_License
             cbLicenseClass.FormattingEnabled = true;
             cbLicenseClass.Location = new Point(278, 136);
             cbLicenseClass.Name = "cbLicenseClass";
-            cbLicenseClass.Size = new Size(270, 33);
+            cbLicenseClass.Size = new Size(367, 33);
             cbLicenseClass.TabIndex = 134;
             // 
             // pictureBox6

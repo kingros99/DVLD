@@ -62,7 +62,24 @@ namespace BL
             }
         }
 
-        public int Gender { get; set; }
+        public int _Gender { get; set; }
+
+        public string Gender
+        {
+            get
+            {
+                if (_Gender == 0)
+                {
+                    return "Male";
+                }
+                else
+                {
+                    return "Female";
+                }
+            }
+        }
+
+
 
         public string Address { get; set; }
 
@@ -92,7 +109,7 @@ namespace BL
             this.ThirdName = ThirdName;
             this.LastName = LastName;
             this.DateOfBirth = DateOfBirth;
-            this.Gender = Gender;
+            this._Gender = Gender;
             this.Address = Address;
             this.Phone = Phone;
             this.Email = Email;
@@ -113,7 +130,7 @@ namespace BL
             this.ThirdName = ThirdName;
             this.LastName = LastName;
             this.DateOfBirth = DateOfBirth;
-            this.Gender = Gender;
+            this._Gender = Gender;
             this.Address = Address;
             this.Phone = Phone;
             this.Email = Email;
@@ -270,7 +287,7 @@ namespace BL
 
 
             this.ID = PeopleData.AddNewPerson(this.NationalNo, this.FirstName, this.SecondName
-            , this.ThirdName, this.LastName, this.DateOfBirth, this.Gender
+            , this.ThirdName, this.LastName, this.DateOfBirth, this._Gender
             , this.Address, this.Phone, this.Email,
             this.NationalityCountryID, this.ImagePath);
             if (this.ID == -1) { result.AddError("Failed To Add Person To Database"); }
@@ -289,7 +306,7 @@ namespace BL
                 return result;
             }
             bool updatePerson = PeopleData.UpdatePerson(this.ID, this.NationalNo, this.FirstName, this.SecondName
-                , this.ThirdName, this.LastName, this.DateOfBirth, this.Gender
+                , this.ThirdName, this.LastName, this.DateOfBirth, this._Gender
                 , this.Address, this.Phone, this.Email,
                 this.NationalityCountryID, this.ImagePath);
             if (!updatePerson)

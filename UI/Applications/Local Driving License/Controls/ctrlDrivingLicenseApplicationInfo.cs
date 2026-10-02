@@ -6,7 +6,7 @@ namespace UI.Applications.Local_Driving_License
 {
     public partial class ctrlDrivingLicenseApplicationInfo : UserControl
     {
-        clsLocalDrivingLicenseApplications localDrivingLicenseApplication;
+        public clsLocalDrivingLicenseApplications localDrivingLicenseApplication;
 
         public event EventHandler Update;
 
@@ -36,12 +36,11 @@ namespace UI.Applications.Local_Driving_License
 
         private void FillData()
         {
-            lblLocalDrivingLicenseApplicationID.Text =
-                localDrivingLicenseApplication.LocaldrivingLicenseApplicationsID.ToString();
+            lblLocalDrivingLicenseApplicationID.Text = localDrivingLicenseApplication.LocaldrivingLicenseApplicationsID.ToString();
 
             int passedTests =
                 clsLocalDrivingLicenseApplications
-                .GetPassedTestsPerLocalApplicationByAppID(
+                .GetPassedTestsPerLocalApplicationByLocalApplicationID(
                     localDrivingLicenseApplication.LocaldrivingLicenseApplicationsID);
 
             lblPassedTests.Text = passedTests.ToString();

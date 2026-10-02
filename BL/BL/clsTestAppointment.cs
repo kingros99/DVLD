@@ -5,6 +5,8 @@ namespace BL
 {
     public class clsTestAppointment
     {
+        #region Properties
+
         public int ID { get; set; }
 
         public enTestType TestTypeID { get; set; }
@@ -19,6 +21,7 @@ namespace BL
                 {
                     _testType = clsTestType.GetTestTypeByID((int)TestTypeID);
                 }
+
                 return _testType;
             }
         }
@@ -38,6 +41,7 @@ namespace BL
                         .GetLocaldrivingLicenseApplicationByID(
                             LocalDrivingLicenseApplicationID);
                 }
+
                 return _LocalApplication;
             }
         }
@@ -49,13 +53,12 @@ namespace BL
         public int CreatedByUserID { get; set; }
 
         private clsUser? _CreatedByUser;
+
         public clsUser CreatedByUser
         {
-
             get
             {
                 if (_CreatedByUser == null)
-
                 {
                     _CreatedByUser = clsUser.GetUserByID(CreatedByUserID);
                 }
@@ -63,11 +66,18 @@ namespace BL
                 return _CreatedByUser;
             }
         }
+
         public bool IsLocked { get; set; }
 
         public int? RetakeTestApplicationID { get; set; }
 
         public enMode Mode { get; private set; }
+
+        #endregion
+
+
+        #region Constructors
+
         public clsTestAppointment(
             enTestType testTypeID,
             int localDrivingLicenseApplicationID,
@@ -107,7 +117,10 @@ namespace BL
             Mode = enMode.Update;
         }
 
+        #endregion
 
+
+        #region Get By ID
 
         public static clsTestAppointment? GetAppointmentByID(int appointmentID)
         {
@@ -129,46 +142,77 @@ namespace BL
                 ref isLocked,
                 ref retakeTestApplicationID))
             {
-                return new clsTestAppointment(appointmentID, (enTestType)testTypeID, localDrivingLicenseApplicationID, appointmentDate, paidFees, createdByUserID, isLocked, retakeTestApplicationID);
+                return new clsTestAppointment(
+                    appointmentID,
+                    (enTestType)testTypeID,
+                    localDrivingLicenseApplicationID,
+                    appointmentDate,
+                    paidFees,
+                    createdByUserID,
+                    isLocked,
+                    retakeTestApplicationID);
             }
+
             return null;
         }
+
+        #endregion
+
+
+        #region Add
 
         private clsValidationResult _ValidateAdd()
         {
             var result = new clsValidationResult();
+
             if (this.AppointmentDate < DateTime.Now)
             {
                 result.AddError("Appointment date cannot be in the past.");
                 return result;
             }
+
             if (this.PaidFees < 0)
             {
                 result.AddError("Paid fees cannot be negative.");
                 return result;
             }
 
-            if (DoesHaveUnlockedAppointmentOnType(this.LocalDrivingLicenseApplicationID, (int)this.TestTypeID))
+            var checkUnLockedAppointmentOnType =
+                DoesHaveUnlockedAppointmentOnType(
+                    this.LocalDrivingLicenseApplicationID,
+                    (int)this.TestTypeID);
+
+            if (checkUnLockedAppointmentOnType.isFound)
             {
-                result.AddError("You already have an unlocked appointment for this test type with ID{}.");
+                result.AddError(
+                    $"You already have an unlocked appointment for this test type with ID {checkUnLockedAppointmentOnType.AppointmentID}.");
                 return result;
             }
 
-            if (DoesTestTypeHavePassedTest(this.LocalDrivingLicenseApplicationID, (int)this.TestTypeID))
+            var checkIfTestPassed =
+                DoesTestTypeHavePassedTest(
+                    this.LocalDrivingLicenseApplicationID,
+                    (int)this.TestTypeID);
+
+            if (checkIfTestPassed.isFound)
             {
-                result.AddError("You have already passed this test type with a test id{}.");
+                result.AddError(
+                    $"You have already passed this test type with a test id {checkIfTestPassed.TestID}.");
                 return result;
             }
 
-            var sequenceCheckResult = CheckTestSequence(this.LocalDrivingLicenseApplicationID, this.TestTypeID);
+            var sequenceCheckResult =
+                CheckTestSequence(
+                    this.LocalDrivingLicenseApplicationID,
+                    this.TestTypeID);
 
             if (!sequenceCheckResult.IsValid)
             {
                 result.Errors.AddRange(sequenceCheckResult.Errors);
                 return result;
             }
-            return result;
 
+            return result;
         }
 
         private clsValidationResult _AddTestAppointment()
@@ -180,25 +224,38 @@ namespace BL
                 return result;
             }
 
-            if (DoesHaveFailedTest(this.LocalDrivingLicenseApplicationID, (int)this.TestTypeID))
+            if (DoesHaveFailedTest(
+                this.LocalDrivingLicenseApplicationID,
+                (int)this.TestTypeID))
             {
-                // create The Retake Applciation
+                var retakeApplication = new clsApplication(
+                    LocalApplication.ApplicantPersonID,
+                    DateTime.Now,
+                    enApplicationType.RetakeTest,
+                    clsApplicationType.GetApplicationTypeFeesByApplicationType(
+                        enApplicationType.RetakeTest),
+                    CreatedByUserID);
 
-                var retakeApplication = new clsApplication(LocalApplication.ApplicantPersonID, DateTime.Now, enApplicationType.RetakeTest, clsApplicationType.GetApplicationTypeFeesByApplicationType(enApplicationType.RetakeTest), CreatedByUserID);
                 retakeApplication.Save();
 
-                this.RetakeTestApplicationID = retakeApplication.ApplicationID;
+                this.RetakeTestApplicationID =
+                    retakeApplication.ApplicationID;
 
                 if (this.RetakeTestApplicationID == -1)
                 {
                     result.AddError("Failed to add Retake Application.");
                     return result;
                 }
-
-                this.PaidFees += retakeApplication.PaidFees;
             }
 
-            this.ID = TestAppointmentsData.AddTestAppointment((int)TestTypeID, LocalDrivingLicenseApplicationID, PaidFees, AppointmentDate, CreatedByUserID, IsLocked, RetakeTestApplicationID ?? -1);
+            this.ID = TestAppointmentsData.AddTestAppointment(
+                (int)TestTypeID,
+                LocalDrivingLicenseApplicationID,
+                PaidFees,
+                AppointmentDate,
+                CreatedByUserID,
+                IsLocked,
+                RetakeTestApplicationID ?? -1);
 
             if (this.ID == -1)
             {
@@ -208,82 +265,185 @@ namespace BL
             return result;
         }
 
-        public static bool DoesHaveUnlockedAppointmentOnType(int localDrivingLicenseApplicationID, int testTypeID)
+        #endregion
+
+
+        #region Validation Helpers
+
+        public static (bool isFound, int AppointmentID)
+            DoesHaveUnlockedAppointmentOnType(
+                int localDrivingLicenseApplicationID,
+                int testTypeID)
         {
-            return TestAppointmentsData.DoesHaveUnlockedAppointmentOnType(localDrivingLicenseApplicationID, testTypeID);
+            return TestAppointmentsData
+                .DoesHaveUnlockedAppointmentOnType(
+                    localDrivingLicenseApplicationID,
+                    testTypeID);
         }
 
-        public static bool DoesTestTypeHavePassedTest(int localDrivingLicenseApplicationID, int testTypeID)
+        public static (bool isFound, int TestID)
+            DoesTestTypeHavePassedTest(
+                int localDrivingLicenseApplicationID,
+                int testTypeID)
         {
-            return TestAppointmentsData.DoesTestTypeHavePassedTest(localDrivingLicenseApplicationID, testTypeID);
+            return TestAppointmentsData
+                .DoesTestTypeHavePassedTest(
+                    localDrivingLicenseApplicationID,
+                    testTypeID);
         }
 
-        public static bool DoesHaveFailedTest(int localDrivingLicenseApplicationID, int testTypeID)
+        public static bool DoesHaveFailedTest(
+            int localDrivingLicenseApplicationID,
+            int testTypeID)
         {
-            return TestAppointmentsData.DoesHaveFailedTest(localDrivingLicenseApplicationID, testTypeID);
+            return TestAppointmentsData.DoesHaveFailedTest(
+                localDrivingLicenseApplicationID,
+                testTypeID);
         }
 
-        private static clsValidationResult CheckTestSequence(int ApplicantID, enTestType testTypeID) // the test u want to take
+        private static clsValidationResult CheckTestSequence(
+            int ApplicantID,
+            enTestType testTypeID)
         {
             switch (testTypeID)
             {
                 case enTestType.VisionTest:
-                    // no checks needed for vision test, as it is the first test in the sequence
                     break;
+
                 case enTestType.WrittenTheoryTest:
-                    // Check if the applicant has passed the vision test before allowing them to take the written theory test
-                    if (!DoesTestTypeHavePassedTest(ApplicantID, (int)enTestType.VisionTest))
+
+                    if (!DoesTestTypeHavePassedTest(
+                        ApplicantID,
+                        (int)enTestType.VisionTest).isFound)
                     {
-                        return new clsValidationResult { Errors = new List<string> { "You must pass the vision test before taking the written theory test." } };
+                        return new clsValidationResult
+                        {
+                            Errors = new List<string>
+                            {
+                                "You must pass the vision test before taking the written theory test."
+                            }
+                        };
                     }
+
                     break;
+
                 case enTestType.PracticalStreetTest:
-                    // Check if the applicant has passed the Written Theory Test before allowing them to take the practical street test
-                    if (!DoesTestTypeHavePassedTest(ApplicantID, (int)enTestType.WrittenTheoryTest))
+
+                    if (!DoesTestTypeHavePassedTest(
+                        ApplicantID,
+                        (int)enTestType.WrittenTheoryTest).isFound)
                     {
-                        return new clsValidationResult { Errors = new List<string> { "You must pass the written theory test before taking the practical street test." } };
+                        return new clsValidationResult
+                        {
+                            Errors = new List<string>
+                            {
+                                "You must pass the written theory test before taking the practical street test."
+                            }
+                        };
                     }
+
                     break;
             }
+
             return new clsValidationResult();
         }
 
+        #endregion
+
+
+        #region Delete
+
+        public static clsValidationResult DeleteAppointmentById(
+            int appointmentID)
+        {
+            // first check if it is not locked and then ceck for a retake application if there
+
+            var result = new clsValidationResult();
+
+            clsTestAppointment appointmentToDelete = clsTestAppointment.GetAppointmentByID(appointmentID);
+
+            if (appointmentToDelete == null)
+            {
+                result.AddError("appointment not Found");
+                return result;
+            }
+            if (appointmentToDelete.RetakeTestApplicationID != null)//delete it's retake application
+            {
+                clsApplication.DeleteApplicationByID((int)appointmentToDelete.RetakeTestApplicationID);
+            }
+
+            if (TestAppointmentsData.IsTestAppointmentLocked(appointmentID)) //delete its Test
+            {
+                clsTest.DeleteTest(clsTest.GetTestIDByAppointmentID(appointmentID).testID);
+            }
+
+            TestAppointmentsData.DeleteTestAppointment(appointmentID);
+
+
+            return result;
+        }
+
+        #endregion
+
+
+        #region Update
 
         public clsValidationResult ChangeDate(DateTime newDate)
         {
             var result = new clsValidationResult();
 
-
             if (newDate < DateTime.Now)
             {
-                result.AddError("New appointment date cannot be in the past.");
+                result.AddError(
+                    "New appointment date cannot be in the past.");
                 return result;
             }
-            if (!TestAppointmentsData.ChangeTestDate(this.ID, newDate))
+
+            if (!TestAppointmentsData.ChangeTestDate(
+                this.ID,
+                newDate))
             {
-                result.AddError("Failed to change the appointment date.");
+                result.AddError(
+                    "Failed to change the appointment date.");
             }
-            ;
 
             return result;
-
         }
 
-        public static clsValidationResult LockAppointment(int testAppointmentID)
+        public static clsValidationResult LockAppointment(
+            int testAppointmentID)
         {
-
             var result = new clsValidationResult();
-            if (!TestAppointmentsData.LockTestAppointment(testAppointmentID))
+
+            if (!TestAppointmentsData.LockTestAppointment(
+                testAppointmentID))
             {
                 result.AddError("Failed to lock the appointment.");
             }
+
             return result;
         }
 
-        public static DataTable GetAllAppointmentsByLocalDrivingLicenseApplicationIDandType(int localDrivingLicenseApplicationID, enTestType testType)
+        #endregion
+
+
+        #region Get All
+
+        public static DataTable
+            GetAllAppointmentsByLocalDrivingLicenseApplicationIDandType(
+                int localDrivingLicenseApplicationID,
+                enTestType testType)
         {
-            return TestAppointmentsData.GetAllTestsByLocalApplicationIDAndTestTypeID(localDrivingLicenseApplicationID, (int)testType);
+            return TestAppointmentsData
+                .GetAllTestsByLocalApplicationIDAndTestTypeID(
+                    localDrivingLicenseApplicationID,
+                    (int)testType);
         }
+
+        #endregion
+
+
+        #region Save
 
         public clsValidationResult Save()
         {
@@ -298,9 +458,14 @@ namespace BL
                 default:
                     return new clsValidationResult
                     {
-                        Errors = new List<string> { "Invalid mode." }
+                        Errors = new List<string>
+                        {
+                            "Invalid mode."
+                        }
                     };
             }
         }
+
+        #endregion
     }
 }

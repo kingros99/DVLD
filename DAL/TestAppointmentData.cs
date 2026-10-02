@@ -283,6 +283,45 @@ namespace DAL
 
         #endregion
 
+        #region Delete
+
+        public static bool DeleteTestAppointment(int testAppointmentID)
+        {
+            bool deleted = false;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"DELETE FROM TestAppointments
+          WHERE TestAppointmentID = @TestAppointmentID");
+
+            command.Parameters.AddWithValue(
+                "@TestAppointmentID",
+                testAppointmentID);
+
+            try
+            {
+                using (connection)
+                using (command)
+                {
+                    connection.Open();
+
+                    deleted = command.ExecuteNonQuery() > 0;
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Dispose();
+            }
+
+            return deleted;
+        }
+
+        #endregion
+
+
         #region Lock
 
         public static bool LockTestAppointment(int testAppointmentID)
@@ -341,18 +380,17 @@ namespace DAL
                 throw;
             }
         } //check the Appointemnts to refresh the db and lock the time passed ones 
-      
-        
+
+
         #endregion
 
-        public static bool DoesHaveUnlockedAppointmentOnType(
-            int localDrivingLicenseApplicationID,
-            int testTypeID)
+        public static (bool found, int testAppointmentID) DoesHaveUnlockedAppointmentOnType(int localDrivingLicenseApplicationID,int testTypeID)
         {
             bool found = false;
+            int testAppointmentID = -1;
 
             var (connection, command) = clsDataAcessSettings.CreateCommand(
-                @"SELECT COUNT(*)
+                @"SELECT TOP 1 TestAppointmentID
           FROM TestAppointments
           WHERE LocalDrivingLicenseApplicationID =
                 @LocalDrivingLicenseApplicationID
@@ -369,48 +407,12 @@ namespace DAL
             {
                 connection.Open();
 
-                found = Convert.ToInt32(command.ExecuteScalar()) > 0;
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-            finally
-            {
-                connection.Dispose();
-            }
+                object result = command.ExecuteScalar();
 
-            return found;
-        }
-        public static bool DoesTestTypeHavePassedTest(
-    int localDrivingLicenseApplicationID,
-    int testTypeID)
-        {
-            bool found = false;
-
-            var (connection, command) = clsDataAcessSettings.CreateCommand(
-                @"SELECT COUNT(*)
-          FROM Tests
-          INNER JOIN TestAppointments
-              ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID
-          WHERE TestAppointments.TestTypeID = @TestTypeID
-            AND TestAppointments.LocalDrivingLicenseApplicationID =
-                @LocalDrivingLicenseApplicationID
-            AND Tests.TestResult = 1");
-
-            command.Parameters.AddWithValue("@TestTypeID", testTypeID);
-            command.Parameters.AddWithValue(
-                "@LocalDrivingLicenseApplicationID",
-                localDrivingLicenseApplicationID);
-
-            try
-            {
-                using (connection)
-                using (command)
+                if (result != null && result != DBNull.Value)
                 {
-                    connection.Open();
-
-                    found = Convert.ToInt32(command.ExecuteScalar()) > 0;
+                    testAppointmentID = Convert.ToInt32(result);
+                    found = true;
                 }
             }
             catch (Exception)
@@ -422,7 +424,51 @@ namespace DAL
                 connection.Dispose();
             }
 
-            return found;
+            return (found, testAppointmentID);
+        }
+        public static (bool found, int testID) DoesTestTypeHavePassedTest(int localDrivingLicenseApplicationID,int testTypeID)
+        {
+            bool found = false;
+            int testID = -1;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"SELECT TOP 1 Tests.TestID
+          FROM Tests
+          INNER JOIN TestAppointments
+              ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID
+          WHERE TestAppointments.TestTypeID = @TestTypeID
+            AND TestAppointments.LocalDrivingLicenseApplicationID =
+                @LocalDrivingLicenseApplicationID
+            AND Tests.TestResult = 1");
+
+            command.Parameters.AddWithValue("@TestTypeID", testTypeID);
+
+            command.Parameters.AddWithValue(
+                "@LocalDrivingLicenseApplicationID",
+                localDrivingLicenseApplicationID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                {
+                    testID = Convert.ToInt32(result);
+                    found = true;
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Dispose();
+            }
+
+            return (found, testID);
         }
         public static bool DoesHaveFailedTest(
     int localDrivingLicenseApplicationID,
@@ -464,7 +510,41 @@ namespace DAL
             return found;
         }
 
+       public static bool IsTestAppointmentLocked(int testAppointmentID)
+        {
+            bool isLocked = false;
 
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                @"SELECT IsLocked
+          FROM TestAppointments
+          WHERE TestAppointmentID = @TestAppointmentID");
+
+            command.Parameters.AddWithValue("@TestAppointmentID", testAppointmentID);
+
+            try
+            {
+                using (connection)
+                using (command)
+                {
+                    connection.Open();
+
+                    object? result = command.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                        isLocked = Convert.ToBoolean(result);
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Dispose();
+            }
+
+            return isLocked;
+        }
 
     }
 }

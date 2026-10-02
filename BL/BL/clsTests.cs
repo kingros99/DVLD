@@ -64,6 +64,14 @@ namespace BL
         {
             var result = new clsValidationResult();
 
+            var test = clsTest.GetTestIDByAppointmentID(TestAppointmentID);
+
+            if (test.found)
+            {
+                result.AddError("This Test Has Alread Been Taken.");
+                return result;
+            }
+
             return result;
         }
 
@@ -116,14 +124,14 @@ namespace BL
 
         #region Get By ID
 
-        public static clsTest? GetTestByID(int testID)
+        public static clsTest? GetTestByTestID(int testID)
         {
             int testAppointmentID = -1;
             bool testResult = false;
             string? notes = null;
             int createdByUserID = -1;
 
-            if (!TestData.GetTestByID(
+            if (!TestData.GetTestByTestID(
                 testID,
                 ref testAppointmentID,
                 ref testResult,
@@ -141,6 +149,36 @@ namespace BL
                 createdByUserID);
         }
 
+        public static clsTest? GetTestByAppointmentID(int testAppointmentID)
+        {
+            int testID = -1;
+            bool testResult = false;
+            string? notes = null;
+            int createdByUserID = -1;
+
+            if (!TestData.GetTestByAppointmentID(
+                testAppointmentID,
+                ref testID,
+                ref testResult,
+                ref notes,
+                ref createdByUserID))
+            {
+                return null;
+            }
+
+            return new clsTest(
+                testID,
+                testAppointmentID,
+                testResult,
+                notes,
+                createdByUserID);
+        }
+
+        public static (bool found, int testID) GetTestIDByAppointmentID(int testAppointmentID)
+        {
+            return TestData.GetTestIDByAppointmentID(testAppointmentID);
+        }
+        
         #endregion
 
         #region Get All

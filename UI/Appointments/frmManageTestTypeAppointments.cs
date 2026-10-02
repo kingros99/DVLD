@@ -1,12 +1,5 @@
 ﻿using BL;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using UI.Applications;
 using UI.Tests;
 
 namespace UI.Appointments
@@ -21,8 +14,8 @@ namespace UI.Appointments
         }
         private DataTable _dtLicenseTestAppointments;
         private int _LocalDrivingLicenseApplicationID;
-        private enTestType _TestType;   
-        
+        private enTestType _TestType;
+
         public frmManageTestTypeAppointments(int LocalDrivingLicenseApplicationID, enTestType TestType)
         {
             InitializeComponent();
@@ -48,8 +41,8 @@ namespace UI.Appointments
             dgvLicenseTestAppointments.DataSource = _dtLicenseTestAppointments;
             lblRecordsCount.Text = $"Total Records: {_dtLicenseTestAppointments.Rows.Count}";
         }
-      
-       private void HandleMainPhoto()
+
+        private void HandleMainPhoto()
         {
             switch (_TestType)
             {
@@ -92,7 +85,7 @@ namespace UI.Appointments
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int _TestAppointmentID = Convert.ToInt32(dgvLicenseTestAppointments.SelectedRows[0].Cells["TestAppointmentID"].Value);
-            frmScheduleTest frmEditTestAppointment = new frmScheduleTest(_LocalDrivingLicenseApplicationID, _TestType, BL.enMode.Update,_TestAppointmentID);
+            frmScheduleTest frmEditTestAppointment = new frmScheduleTest(_LocalDrivingLicenseApplicationID, _TestType, BL.enMode.Update, _TestAppointmentID);
             frmEditTestAppointment.Update += (s, args) => LoadGridData();
             frmEditTestAppointment.ShowDialog();
         }
@@ -102,11 +95,34 @@ namespace UI.Appointments
             int _TestAppointmentID = Convert.ToInt32(dgvLicenseTestAppointments.SelectedRows[0].Cells["TestAppointmentID"].Value);
             frmTakeTest frm = new frmTakeTest(_TestAppointmentID);
             frm.Update += (s, args) => LoadGridData();
-            frm.Update +=OnUpdate;
+            frm.Update += OnUpdate;
             frm.ShowDialog();
 
         }
 
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // This is a critical operation, so it is disabled in the UI.
+            // The API is kept available in case an unexpected scenario requires it.
 
+
+            int _TestAppointmentID = Convert.ToInt32(dgvLicenseTestAppointments.SelectedRows[0].Cells["TestAppointmentID"].Value);
+
+            if (MessageBox.Show("Are you sure you want to delete this appointment?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+            {
+                return;
+            }
+            var result = clsTestAppointment.DeleteAppointmentById(_TestAppointmentID);
+            if (result.IsValid)
+            {
+                MessageBox.Show("Appointment deleted successfully.", "Delete Appointment", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                OnUpdate(this, e);
+            }
+            else
+            {
+                MessageBox.Show(string.Join(Environment.NewLine, result.Errors), "Failed to Delete Appointment", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        }
     }
 }

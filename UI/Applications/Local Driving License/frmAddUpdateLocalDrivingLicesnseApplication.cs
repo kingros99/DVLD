@@ -31,7 +31,7 @@ namespace UI.Applications.Local_Driving_License
             lblFees.Text = clsApplicationType.GetApplicationTypeFeesByApplicationType(enApplicationType.NewLocalDrivingLicenseService).ToString();
             lblCreatedByUser.Text = clsGlobal.CurrentUser.UserName;
             lblApplicationDate.Text = DateTime.Now.ToShortDateString();
-            cbLicenseClass.DataSource =Enum.GetValues(typeof(enLicenseClass));
+            cbLicenseClass.DataSource =clsGlobal.GetEnumDescriptions<enLicenseClass>();
             cbLicenseClass.SelectedIndex = 0;
            
 

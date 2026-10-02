@@ -1,6 +1,7 @@
 ﻿using BL;
 using System.Data;
 using UI.Appointments;
+using UI.Licenses;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace UI.Applications.Local_Driving_License
@@ -31,7 +32,6 @@ namespace UI.Applications.Local_Driving_License
             Load();
         }
 
-
         private void FilterBySelectedColumn()
         {
             string selectedColumn = cbFilterBy.SelectedItem!.ToString()!;
@@ -58,7 +58,6 @@ namespace UI.Applications.Local_Driving_License
             }
             lblRecordsCount.Text = dtLocalApplications.Rows.Count.ToString();
         }
-
 
         public void AdjustSettingForSelectedSearchType()
         {
@@ -88,8 +87,6 @@ namespace UI.Applications.Local_Driving_License
                     break;
             }
         }
-
-
 
         private void txtFilterValue_KeyPress(object sender, KeyPressEventArgs e)
         {
@@ -184,27 +181,27 @@ namespace UI.Applications.Local_Driving_License
 
         private void dgvLocalDrivingLicenseApplications_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
-            {
-                dgvLocalDrivingLicenseApplications.Rows[e.RowIndex].Selected = true;
+            //if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            //{
+            //    dgvLocalDrivingLicenseApplications.Rows[e.RowIndex].Selected = true;
 
-                // get data from the row
-                var row = dgvLocalDrivingLicenseApplications.Rows[e.RowIndex];
+            //    // get data from the row
+            //    var row = dgvLocalDrivingLicenseApplications.Rows[e.RowIndex];
 
-                int numPassedTests = Convert.ToInt32(row.Cells["Passed Tests"].Value);
+            //    int numPassedTests = Convert.ToInt32(row.Cells["Passed Tests"].Value);
 
-                string status = (string)row.Cells["Status"].Value;
+            //    string status = (string)row.Cells["Status"].Value;
 
-                DeleteApplicationToolStripMenuItem.Enabled = numPassedTests == 0;
-                CancelApplicaitonToolStripMenuItem.Enabled = status == "New";
-                showLicenseToolStripMenuItem.Enabled = status == "Completed";
-                issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = numPassedTests == 3 && status == "New";
-                ScheduleTestsMenue.Enabled = status == "New";
-                scheduleVisionTestToolStripMenuItem.Enabled = numPassedTests == 0;
-                scheduleWrittenTestToolStripMenuItem.Enabled = numPassedTests == 1;
-                scheduleStreetTestToolStripMenuItem.Enabled = numPassedTests == 2;
+            //    DeleteApplicationToolStripMenuItem.Enabled = numPassedTests == 0;
+            //    CancelApplicaitonToolStripMenuItem.Enabled = status == "New";
+            //    showLicenseToolStripMenuItem.Enabled = status == "Completed";
+            //    issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = numPassedTests == 3 && status == "New";
+            //    ScheduleTestsMenue.Enabled = status == "New";
+            //    scheduleVisionTestToolStripMenuItem.Enabled = numPassedTests == 0;
+            //    scheduleWrittenTestToolStripMenuItem.Enabled = numPassedTests == 1;
+            //    scheduleStreetTestToolStripMenuItem.Enabled = numPassedTests == 2;
 
-            }
+            //}
         }
 
 
@@ -213,7 +210,7 @@ namespace UI.Applications.Local_Driving_License
             frmManageTestTypeAppointments frm = new frmManageTestTypeAppointments(Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value), enTestType.VisionTest);
             frm.Update += OnUpdate;
 
-            frm.MdiParent=this.MdiParent;
+            frm.MdiParent = this.MdiParent;
             frm.Show();
 
         }
@@ -235,6 +232,43 @@ namespace UI.Applications.Local_Driving_License
             frm.Show();
         }
 
+        private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int id = Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value);
+            frmIssueDriverLicenseFirstTime frm = new frmIssueDriverLicenseFirstTime(id);
+            frm.Update += OnUpdate;
+            frm.MdiParent = this.MdiParent;
+            frm.Show();
+        }
+
+        private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int localApplicationID =
+                Convert.ToInt32(
+                    dgvLocalDrivingLicenseApplications!
+                    .CurrentRow!
+                    .Cells[0].Value);
+
+            clsLicense? license =
+                clsLicense.GetLicenseByLocalApplicationID(localApplicationID);
+
+            if (license is null)
+            {
+                MessageBox.Show(
+                    "No license has been issued for this application.",
+                    "License Not Found",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return;
+            }
+
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(license);
+            frm.MdiParent = this.MdiParent;
+            frm.Show();
+
+
         }
     }
+}
 

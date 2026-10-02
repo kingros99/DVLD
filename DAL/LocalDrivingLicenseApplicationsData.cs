@@ -1,5 +1,4 @@
 ﻿using Microsoft.Data.SqlClient;
-using System;
 using System.Data;
 
 namespace DAL
@@ -228,8 +227,7 @@ namespace DAL
         }
 
 
-        public static bool DeleteLocalDrivingLicenseApplication(
-            int LocalDrivingLicenseApplicationID)
+        public static bool DeleteLocalDrivingLicenseApplication(int LocalDrivingLicenseApplicationID)
         {
             int rowsAffected = 0;
 
@@ -403,20 +401,12 @@ namespace DAL
             return found;
         }
 
-        public static bool GetApplicationIDByLocalApplicationID(
-    int localDrivingLicenseApplicationID,
-    ref int applicationID)
+        public static bool GetApplicationIDByLocalApplicationID(int localDrivingLicenseApplicationID, ref int applicationID)
         {
             var (connection, command) =
-                clsDataAcessSettings.CreateCommand(
-                    "SELECT ApplicationID " +
-                    "FROM LocalDrivingLicenseApplications " +
-                    "WHERE LocalDrivingLicenseApplicationID = " +
-                    "@LocalDrivingLicenseApplicationID");
+                clsDataAcessSettings.CreateCommand(@"SELECT ApplicationID FROM LocalDrivingLicenseApplications  WHERE LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID");
 
-            command.Parameters.AddWithValue(
-                "@LocalDrivingLicenseApplicationID",
-                localDrivingLicenseApplicationID);
+            command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", localDrivingLicenseApplicationID);
 
             try
             {
@@ -442,6 +432,42 @@ namespace DAL
 
             return false;
         }
+        public static bool GetLocalApplicationIDByApplicationID(int ApplicationID,ref int LocalapplicationID)
+        {
+            var (connection, command) =clsDataAcessSettings.CreateCommand(@"
+            SELECT LocalDrivingLicenseApplicationID
+            FROM Applications
+            INNER JOIN LocalDrivingLicenseApplications
+                ON Applications.ApplicationID =
+                   LocalDrivingLicenseApplications.ApplicationID
+            WHERE Applications.ApplicationID = @ApplicationID");
+
+            command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null)
+                {
+                    LocalapplicationID = Convert.ToInt32(result);
+                    return true;
+                }
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return false;
+        }
+
 
         public static DataTable GetAllLocalDrivingLicenseApplications()
         {
