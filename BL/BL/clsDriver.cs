@@ -1,6 +1,5 @@
 ﻿using DAL;
 using System.Data;
-using System.Xml.Linq;
 
 namespace BL
 {
@@ -18,6 +17,7 @@ namespace BL
             {
                 if (_Person == null)
                     _Person = clsPerson.GetPersonByID(PersonID);
+
                 return _Person;
             }
         }
@@ -32,6 +32,7 @@ namespace BL
             {
                 if (_CreatedByUser == null)
                     _CreatedByUser = clsUser.GetUserByID(CreatedByUserID);
+
                 return _CreatedByUser;
             }
         }
@@ -40,7 +41,11 @@ namespace BL
 
         public enMode mode;
 
-        public clsDriver( int personID, int createdByUserID, DateTime createdTime)
+
+        public clsDriver(
+            int personID,
+            int createdByUserID,
+            DateTime createdTime)
         {
             DriverID = -1;
             PersonID = personID;
@@ -48,7 +53,12 @@ namespace BL
             CreatedTime = createdTime;
             mode = enMode.New;
         }
-        private clsDriver(int driverID, int personID, int createdByUserID, DateTime createdTime)
+
+        private clsDriver(
+            int driverID,
+            int personID,
+            int createdByUserID,
+            DateTime createdTime)
         {
             DriverID = driverID;
             PersonID = personID;
@@ -57,60 +67,154 @@ namespace BL
             mode = enMode.Update;
         }
 
-        private  clsValidationResult _AddDriver(int personID, int createdByUserID, DateTime createdTime)
+
+        #region Add
+
+        private clsValidationResult _AddDriver()
         {
-            var result = new clsValidationResult();
-            this.DriverID = DAL.DriversData.AddNewDriver(personID, createdByUserID, createdTime);
+            var result = ValidateFields();
+
+            if (!result.IsValid)
+                return result;
+
+            result = ValidateBusiness();
+
+            if (!result.IsValid)
+                return result;
+
+            DriverID = DriversData.AddNewDriver(
+                PersonID,
+                CreatedByUserID,
+                CreatedTime);
+
             if (DriverID == -1)
             {
-               result.AddError("Failed to add new driver.");
+                result.AddError("Failed to add new driver.");
             }
+
             return result;
         }
+
+        #endregion
+
+
+        #region Validation
+
+        private clsValidationResult ValidateFields()
+        {
+            var result = new clsValidationResult();
+
+            if (PersonID <= 0)
+            {
+                result.AddError("Person is required.");
+            }
+
+            if (CreatedByUserID <= 0)
+            {
+                result.AddError("Created By User is required.");
+            }
+
+            if (CreatedTime == DateTime.MinValue)
+            {
+                result.AddError("Created Time is required.");
+            }
+            else if (CreatedTime > DateTime.Now)
+            {
+                result.AddError("Created Time cannot be in the future.");
+            }
+
+            return result;
+        }
+
+
+        private clsValidationResult ValidateBusiness()
+        {
+            var result = new clsValidationResult();
+
+            // PersonID and CreatedByUserID are foreign keys.
+            // Their existence is validated by the database.
+            // No separate database trip is needed before adding the driver.
+
+            return result;
+        }
+
+        #endregion
+
+
+        #region Delete
 
         public static clsValidationResult DeleteDriverByID(int driverID)
         {
             var result = new clsValidationResult();
-            if (!DAL.DriversData.DeleteDriver(driverID))
+
+            if (!DriversData.DeleteDriver(driverID))
             {
                 result.AddError("Failed to delete driver.");
             }
+
             return result;
         }
+
+        #endregion
+
+
+        #region Get
 
         public static clsDriver? GetDriverByID(int driverID)
         {
             int personID = -1;
             int createdByUserID = -1;
             DateTime createdTime = DateTime.MinValue;
-            if (DAL.DriversData.GetDriverByID(driverID, ref personID, ref createdByUserID, ref createdTime))
-                return new clsDriver(driverID, personID, createdByUserID, createdTime);
+
+            if (DriversData.GetDriverByID(
+                driverID,
+                ref personID,
+                ref createdByUserID,
+                ref createdTime))
+            {
+                return new clsDriver(
+                    driverID,
+                    personID,
+                    createdByUserID,
+                    createdTime);
+            }
+
             return null;
         }
 
-        public static (bool isFound , int driverID) DoesPersonHasDriver(int personID)
+
+        public static (bool isFound, int driverID) DoesPersonHasDriver(
+            int personID)
         {
-            return DAL.DriversData.GetDriverIDByPersonID(personID);
+            return DriversData.GetDriverIDByPersonID(personID);
         }
+
 
         public static DataTable GetAllDrivers()
         {
             return DriversData.GetAllDrivers();
         }
 
+        #endregion
+
+
+        #region Save
+
         public clsValidationResult Save()
         {
-           switch(mode)
-           {
-               case enMode.New:
-                   return _AddDriver(PersonID, CreatedByUserID, CreatedTime);
-               case enMode.Update:
-                   // Implementation for updating driver
-                   break;
-           }
-           return new clsValidationResult();
+            switch (mode)
+            {
+                case enMode.New:
+                    return _AddDriver();
+
+                case enMode.Update:
+                    // Implementation for updating driver
+                    break;
+            }
+
+            return new clsValidationResult();
         }
 
-
+        #endregion
     }
 }

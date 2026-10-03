@@ -1,21 +1,14 @@
 ﻿using DAL;
 using System.Data;
-using System.Net.NetworkInformation;
 
 namespace BL
 {
     public enum enApplicationStatus
     {
         New = 1,
-
-
         Cancelled = 2,
-
         Completed = 3
     }
-
-
-
 
     public class clsApplication
     {
@@ -50,6 +43,7 @@ namespace BL
                 return _person;
             }
         }
+
         private clsUser _user;
         public clsUser User
         {
@@ -59,6 +53,7 @@ namespace BL
                 {
                     _user = clsUser.GetUserByID(CreatedByUserID);
                 }
+
                 return _user;
             }
         }
@@ -100,7 +95,6 @@ namespace BL
             mode = enMode.New;
         }
 
-
         protected clsApplication(
             int ApplicationID,
             int ApplicantPersonID,
@@ -128,28 +122,23 @@ namespace BL
 
         #region Add
 
-        public clsValidationResult _AddNewApplication()
+        protected clsValidationResult _AddNewApplication()
         {
-            clsValidationResult result = new clsValidationResult();
+            var result = ValidateFields();
 
-            // Validations Local application
-            // if the applicant has a already non closed application on the same license Done..
-            // if the aplicant has a valid date license from the same class Done...
-            // if the aplicant age is less than the required age for this class Done...
-            //
-            ValidationBasedOnType();
+            if (!result.IsValid)
+                return result;
 
-            this.ApplicationID = ApplicationsData.AddNewApplication(
-                this.ApplicantPersonID,
-                this.ApplicationDate,
-                (int)this.ApplicationTypeID,
-                (byte)this.ApplicationStatus,
-                this.LastStatusDate,
-                this.PaidFees,
-                this.CreatedByUserID
-            );
+            ApplicationID = ApplicationsData.AddNewApplication(
+                ApplicantPersonID,
+                ApplicationDate,
+                (int)ApplicationTypeID,
+                (byte)ApplicationStatus,
+                LastStatusDate,
+                PaidFees,
+                CreatedByUserID);
 
-            if (this.ApplicationID == -1)
+            if (ApplicationID == -1)
             {
                 result.AddError("Failed to add application.");
             }
@@ -160,23 +149,84 @@ namespace BL
         #endregion
 
 
+        #region Validation
+
+        private clsValidationResult ValidateFields()
+        {
+            var result = new clsValidationResult();
+
+            if (ApplicantPersonID <= 0)
+            {
+                result.AddError("Applicant Person is required.");
+            }
+
+            if (ApplicationDate == DateTime.MinValue)
+            {
+                result.AddError("Application Date is required.");
+            }
+            else if (ApplicationDate > DateTime.Now)
+            {
+                result.AddError("Application Date cannot be in the future.");
+            }
+
+            if (!Enum.IsDefined(ApplicationTypeID))
+            {
+                result.AddError("Invalid Application Type.");
+            }
+
+            if (PaidFees < 0)
+            {
+                result.AddError("Paid Fees cannot be negative.");
+            }
+
+            if (!Enum.IsDefined(ApplicationStatus))
+            {
+                result.AddError("Invalid Application Status.");
+            }
+
+            if (LastStatusDate == DateTime.MinValue)
+            {
+                result.AddError("Last Status Date is required.");
+            }
+            else if (LastStatusDate > DateTime.Now)
+            {
+                result.AddError("Last Status Date cannot be in the future.");
+            }
+
+            if (CreatedByUserID <= 0)
+            {
+                result.AddError("Created By User is required.");
+            }
+
+            return result;
+        }
+
+
+        #endregion
+
+
         #region Update
 
         private clsValidationResult _UpdateApplication()
         {
-            clsValidationResult result = new clsValidationResult();
+            var result = ValidateFields();
 
-            // Validations
+            if (!result.IsValid)
+                return result;
+
+            result = ValidateBusiness();
+
+            if (!result.IsValid)
+                return result;
 
             bool updated = ApplicationsData.UpdateApplication(
-                this.ApplicationID,
-                this.ApplicantPersonID,
-                this.ApplicationDate,
-                (int)this.ApplicationTypeID,
-                (byte)this.ApplicationStatus,
-                this.LastStatusDate,
-                this.PaidFees,
-                this.CreatedByUserID
+                ApplicationID,
+                ApplicantPersonID,ApplicationDate,
+                (int)ApplicationTypeID,
+                (byte)ApplicationStatus,
+                LastStatusDate,
+                PaidFees,
+                CreatedByUserID
             );
 
             if (!updated)
@@ -188,46 +238,62 @@ namespace BL
         }
 
 
-        public static clsValidationResult ChangeStatus(int applicationID, enApplicationStatus newStatus)
+        public static clsValidationResult ChangeStatus(
+            int applicationID,
+            enApplicationStatus newStatus)
         {
-            clsValidationResult result = new clsValidationResult();
+            var result = new clsValidationResult();
 
-            enApplicationStatus currentStatus = GetApplicationStatus(applicationID);
+            enApplicationStatus currentStatus =
+                GetApplicationStatus(applicationID);
 
-            if (currentStatus == 0) //making it safe more here :)
+            if (!Enum.IsDefined(currentStatus))
             {
-                result.AddError($"The Application with ID= {applicationID} Doesn't Exist");
+                result.AddError(
+                    $"The Application with ID= {applicationID} Doesn't Exist");
+
                 return result;
             }
-              
 
-            result =ValidateUpdatingApplicationStatus(currentStatus,newStatus);
+            result = ValidateUpdatingApplicationStatus(
+                currentStatus,
+                newStatus);
+
             if (!result.IsValid)
-            {
                 return result;
-            }
 
-            if (!ApplicationsData.UpdateApplicationStatus(applicationID, (byte)newStatus, DateTime.Now))
+            if (!ApplicationsData.UpdateApplicationStatus(
+                applicationID,
+                (byte)newStatus,
+                DateTime.Now))
             {
                 result.AddError("Failed To Update Stauts");
             }
+
             return result;
         }
 
 
-        public static clsValidationResult ValidateUpdatingApplicationStatus(enApplicationStatus currentStatus, enApplicationStatus newStatus)
+        public static clsValidationResult ValidateUpdatingApplicationStatus(
+            enApplicationStatus currentStatus,
+            enApplicationStatus newStatus)
         {
-            clsValidationResult result = new clsValidationResult();
+            var result = new clsValidationResult();
+
             switch (currentStatus)
             {
                 case enApplicationStatus.New:
+
                     if (newStatus == enApplicationStatus.New)
                     {
                         result.AddError("The application is already new.");
                     }
+
                     break;
 
+
                 case enApplicationStatus.Cancelled:
+
                     if (newStatus == enApplicationStatus.Cancelled)
                     {
                         result.AddError("The application is already cancelled.");
@@ -235,22 +301,30 @@ namespace BL
 
                     if (newStatus == enApplicationStatus.Completed)
                     {
-                        result.AddError("A cancelled application cannot be completed.");
+                        result.AddError(
+                            "A cancelled application cannot be completed.");
                     }
+
                     break;
 
+
                 case enApplicationStatus.Completed:
+
                     if (newStatus == enApplicationStatus.Completed)
                     {
-                        result.AddError("The application is already completed.");
+                        result.AddError(
+                            "The application is already completed.");
                     }
 
                     if (newStatus == enApplicationStatus.Cancelled)
                     {
-                        result.AddError("A completed application cannot be cancelled.");
+                        result.AddError(
+                            "A completed application cannot be cancelled.");
                     }
+
                     break;
             }
+
             return result;
         }
 
@@ -261,9 +335,7 @@ namespace BL
 
         public static clsValidationResult DeleteApplicationByID(int id)
         {
-            clsValidationResult result = new clsValidationResult();
-
-            // Validations
+            var result = new clsValidationResult();
 
             bool deleted = ApplicationsData.DeleteApplication(id);
 
@@ -282,9 +354,11 @@ namespace BL
 
         public static enApplicationStatus GetApplicationStatus(int applicationID)
         {
-            
-            return (enApplicationStatus)ApplicationsData.GetApplicationStatus(applicationID);
+            return (enApplicationStatus)
+                ApplicationsData.GetApplicationStatus(applicationID);
         }
+
+
         public static clsApplication? GetApplicationByID(int id)
         {
             int applicantPersonID = -1;
@@ -330,37 +404,20 @@ namespace BL
 
         #endregion
 
-
-        #region Checks
-
-        public void ValidationBasedOnType()
-        {
-            // it will have a switch to switch between validations between each type
-            switch (ApplicationTypeID)
-            {
-            }
-        }
-
-        #endregion
-
-
         #region Save
 
         public virtual clsValidationResult Save()
         {
-            switch (this.mode)
+            switch (mode)
             {
                 case enMode.New:
-
                     return _AddNewApplication();
 
                 case enMode.Update:
-
                     return _UpdateApplication();
 
                 default:
-
-                    clsValidationResult result = new clsValidationResult();
+                    var result = new clsValidationResult();
                     result.AddError("Invalid application mode.");
 
                     return result;

@@ -1,5 +1,4 @@
-﻿
-using DAL;
+﻿using DAL;
 using System.Data;
 using System.Text.RegularExpressions;
 
@@ -11,17 +10,22 @@ namespace BL
             @"^(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{8,}$";
 
 
-
         #region Properties
 
         public int UserID { get; set; }
+
         public int PersonID { get; set; }
+
         public string UserName { get; set; }
+
         public string Password { get; set; }
+
         public bool IsActive { get; set; }
+
         public enMode enMode { get; set; }
 
         private clsPerson _person;
+
         public clsPerson Person
         {
             get
@@ -30,9 +34,11 @@ namespace BL
                 {
                     _person = clsPerson.GetPersonByID(PersonID)!;
                 }
+
                 return _person;
             }
         }
+
         #endregion
 
 
@@ -72,15 +78,53 @@ namespace BL
 
         #region Validation
 
-        private clsValidationResult ValidatePassword()
+        private clsValidationResult ValidateFields()
         {
             var result = new clsValidationResult();
 
-            if (!Regex.IsMatch(this.Password, PasswordPattern))
+            if (PersonID <= 0)
+            {
+                result.AddError("Person is required.");
+            }
+
+            if (string.IsNullOrWhiteSpace(UserName))
+            {
+                result.AddError("Username is required.");
+            }
+
+            if (string.IsNullOrWhiteSpace(Password))
+            {
+                result.AddError("Password is required.");
+            }
+            else if (!Regex.IsMatch(Password, PasswordPattern))
             {
                 result.AddError(
                     "Password must be at least 8 characters and contain at least one uppercase letter, number, and symbol.");
             }
+
+            return result;
+        }
+
+        private clsValidationResult ValidateBusiness()
+        {
+            var result = new clsValidationResult();
+
+            // UserName uniqueness is a business rule,
+            // so the database trip stays.
+
+            if (UsersData.DoUserExistsByUserName(
+                UserName,
+                UserID))
+            {
+                result.AddError(
+                    "Username Is Taken, Please Change It");
+
+                return result;
+            }
+
+            // PersonID is a foreign key.
+            // Its existence is validated by the database.
+            // No separate database trip is needed before saving.
 
             return result;
         }
@@ -147,42 +191,50 @@ namespace BL
 
         private clsValidationResult AddUser()
         {
-            var ValidationResult = ValidatePassword();
+            var result = ValidateFields();
 
+            if (!result.IsValid)
+                return result;
 
-            if (UsersData.DoUserExistsByUserName(this.UserName))
-            {
-                ValidationResult.AddError("Username Is Taken, Please Change It");
-            }
+            result = ValidateBusiness();
 
-            if (!ValidationResult.IsValid)
-                return ValidationResult;
+            if (!result.IsValid)
+                return result;
 
-            this.UserID = UsersData.AddNewUser(
+            UserID = UsersData.AddNewUser(
                 PersonID,
                 UserName,
                 Password,
                 IsActive);
 
-            if (this.UserID == -1)
+            if (UserID == -1)
             {
-                ValidationResult.AddError("Problem With Saving In DB.");
+                result.AddError(
+                    "Problem With Saving In DB.");
             }
 
-            return ValidationResult;
+            return result;
         }
 
         private clsValidationResult UpdateUser()
         {
-            var ValidationResult = ValidatePassword();
+            var result = ValidateFields();
 
-            if (UsersData.DoUserExistsByUserName(this.UserName, this.UserID))
+            if (!result.IsValid)
+                return result;
+
+            if (UserID == -1)
             {
-                ValidationResult.AddError("Username Is Taken, Please Change It");
+                result.AddError(
+                    "This user is not found.");
+
+                return result;
             }
 
-            if (!ValidationResult.IsValid)
-                return ValidationResult;
+            result = ValidateBusiness();
+
+            if (!result.IsValid)
+                return result;
 
             if (!UsersData.UpdateUserByID(
                 UserID,
@@ -190,10 +242,11 @@ namespace BL
                 Password,
                 IsActive))
             {
-                ValidationResult.AddError("Problem With Saving In DB.");
+                result.AddError(
+                    "Problem With Saving In DB.");
             }
 
-            return ValidationResult;
+            return result;
         }
 
         #endregion
@@ -203,8 +256,11 @@ namespace BL
 
         public static clsUser GetUserByID(int UserID)
         {
-            string username = "", password = "";
+            string username = "";
+            string password = "";
+
             bool isActive = false;
+
             int PersonID = 0;
 
             if (UsersData.GetUserInfoByID(
@@ -229,8 +285,11 @@ namespace BL
         public static clsUser GetUserByUsername(string username)
         {
             string password = "";
+
             bool isActive = false;
-            int PersonID = 0, UserID = -1;
+
+            int PersonID = 0;
+            int UserID = -1;
 
             if (UsersData.GetUserInfoByUserName(
                 username,
@@ -256,7 +315,9 @@ namespace BL
             string password)
         {
             bool isActive = false;
-            int PersonID = 0, UserID = -1;
+
+            int PersonID = 0;
+            int UserID = -1;
 
             if (UsersData.GetUserInfoByUserNamePassword(
                 username,
@@ -276,12 +337,19 @@ namespace BL
             return null;
         }
 
+
         public static string GetUserNameByUserID(int userID)
         {
             string username = "";
-            UsersData.GetUserNameByUserId(userID, ref username);
+
+            UsersData.GetUserNameByUserId(
+                userID,
+                ref username);
+
             return username;
         }
+
+
         public static DataTable GetAllUsers()
         {
             return UsersData.GetAllUsers();
@@ -338,7 +406,10 @@ namespace BL
 
                 default:
                     var result = new clsValidationResult();
-                    result.AddError("Problem With Saving Internally");
+
+                    result.AddError(
+                        "Problem With Saving Internally");
+
                     return result;
             }
         }

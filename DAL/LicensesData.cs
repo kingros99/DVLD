@@ -387,8 +387,7 @@ namespace DAL
         public static DataTable GetAllLicensesByDriverID(int driverID)
         {
             var (connection, command) =
-                clsDataAcessSettings.CreateCommand(
-                    "SELECT * FROM Licenses WHERE DriverID = @DriverID");
+                clsDataAcessSettings.CreateCommand("SELECT * FROM Licenses WHERE DriverID = @DriverID");
             command.Parameters.AddWithValue("@DriverID", driverID);
             DataTable dataTable = new DataTable();
             try
@@ -407,6 +406,53 @@ namespace DAL
             }
             return dataTable;
         }
+
+
+        public static DataTable GetLicensesByPersonID(int PersonID)
+        {
+            DataTable dt = new DataTable();
+
+            string query = @"
+        SELECT 
+            'Lic.ID' = LicenseID,
+            'App.ID' = Licenses.ApplicationID,
+            'Class Name' = LicenseClasses.ClassName,
+            'Issue Date' = IssueDate,
+            'Is Active' = IsActive
+        FROM Licenses
+        INNER JOIN LicenseClasses 
+            ON LicenseClasses.LicenseClassID = Licenses.LicenseClassID
+        INNER JOIN Applications 
+            ON Applications.ApplicationID = Licenses.ApplicationID
+        INNER JOIN People 
+            ON People.PersonID = Applications.ApplicantPersonID
+        WHERE People.PersonID = @PersonID";
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(query);
+
+            try
+            {
+                command.Parameters.AddWithValue("@PersonID", PersonID);
+
+                connection.Open();
+
+                using SqlDataReader reader = command.ExecuteReader();
+
+                dt.Load(reader);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                connection.Close();
+                connection.Dispose();
+                command.Dispose();
+            }
+
+            return dt;
+        }
+
         #endregion
 
 

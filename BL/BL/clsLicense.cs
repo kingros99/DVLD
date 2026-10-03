@@ -59,17 +59,20 @@ namespace BL
             }
         }
 
+
         private clsLicenseClass? _LicenseClass;
         public clsLicenseClass LicenseClass
         {
             get
             {
                 if (_LicenseClass == null)
-                    _LicenseClass = clsLicenseClass.GetLicenseClassByID((int)LicenseClassID);
+                    _LicenseClass =
+                        clsLicenseClass.GetLicenseClassByID((int)LicenseClassID);
 
                 return _LicenseClass;
             }
         }
+
 
         private clsUser? _CreatedByUser;
         public clsUser CreatedByUser
@@ -82,6 +85,7 @@ namespace BL
                 return _CreatedByUser;
             }
         }
+
 
         public clsLicense(
             int applicationID,
@@ -106,6 +110,7 @@ namespace BL
             CreatedByUserID = createdByUserID;
             mode = enMode.New;
         }
+
 
         private clsLicense(
             int licenseID,
@@ -135,82 +140,30 @@ namespace BL
         }
 
 
-
+        #region Add
 
         private clsValidationResult AddLicense()
         {
-            var result = new clsValidationResult();
+            var result = ValidateFields();
 
-            // Validate application
-            if (Application == null)
-            {
-                result.AddError("Application was not found.");
+            if (!result.IsValid)
                 return result;
-            }
 
+            result = ValidateBusiness();
 
-            if (Application.ApplicationTypeID != enApplicationType.NewLocalDrivingLicenseService)
-            {
-                result.AddError("This application type cannot be used to issue a local driving license.");
+            if (!result.IsValid)
                 return result;
-            }
-
-            // Validate license class
-            if (LicenseClass == null)
-            {
-                result.AddError("License class was not found.");
-                return result;
-            }
-
-            // Validate age
-            if (Application.Person.Age < LicenseClass.MinAge)
-            {
-                result.AddError(
-                    $"The applicant must be at least {LicenseClass.MinAge} years old.");
-                return result;
-            }
-
-            // Validate issue date
-            if (IssueDate < Application.ApplicationDate)
-            {
-                result.AddError("Issue date cannot be before the application date.");
-                return result;
-            }
-
-            if (IssueDate > DateTime.Now)
-            {
-                result.AddError("Issue date cannot be in the future.");
-                return result;
-            }
-
-            // Validate required tests in a dynamic way
-
-            int passedTests =clsLocalDrivingLicenseApplications.GetPassedTestsPerLocalApplicationByLocalApplicationID(clsLocalDrivingLicenseApplications.GetLocalApplicationIDByApplicationID(ApplicationID));
-
-            if (passedTests < Enum.GetValues<enTestType>().Length)
-            {
-                result.AddError("The applicant has not passed all required tests.");
-                return result;
-            }
-
-            // Check existing active license
-            var licenseCheck =clsLicense.DoesAPersonHasAcitveLicenseOnThisLicenseClass(Application.ApplicantPersonID,(int)LicenseClassID);
-
-            if (licenseCheck.IsFound)
-            {
-                result.AddError(
-                    $"This person already has an active license for this license class. " +
-                    $"License ID: {licenseCheck.LicenseID}.");
-
-                return result;
-            }
 
             // Get or create driver
-            var driverCheck =clsDriver.DoesPersonHasDriver(Application.ApplicantPersonID);
+            var driverCheck =
+                clsDriver.DoesPersonHasDriver(Application!.ApplicantPersonID);
 
             if (!driverCheck.isFound)
             {
-                var newDriver = new clsDriver(Application.ApplicantPersonID,CreatedByUserID,DateTime.Now);
+                var newDriver = new clsDriver(
+                    Application.ApplicantPersonID,
+                    CreatedByUserID,
+                    DateTime.Now);
 
                 var driverResult = newDriver.Save();
 
@@ -227,8 +180,7 @@ namespace BL
                 DriverID = driverCheck.driverID;
             }
 
-            // Add license
-            this.LicenseID = LicensesData.AddNewLicense(
+            LicenseID = LicensesData.AddNewLicense(
                 ApplicationID,
                 DriverID,
                 (int)LicenseClassID,
@@ -251,6 +203,156 @@ namespace BL
             return result;
         }
 
+        #endregion
+
+
+        #region Validation
+
+        private clsValidationResult ValidateFields()
+        {
+            var result = new clsValidationResult();
+
+            if (ApplicationID <= 0)
+            {
+                result.AddError("Application is required.");
+            }
+
+            if (!Enum.IsDefined(LicenseClassID))
+            {
+                result.AddError("Invalid license class.");
+            }
+
+            if (IssueDate == DateTime.MinValue)
+            {
+                result.AddError("Issue date is required.");
+            }
+            else if (IssueDate > DateTime.Now)
+            {
+                result.AddError("Issue date cannot be in the future.");
+            }
+
+            if (ExpirationDate == DateTime.MinValue)
+            {
+                result.AddError("Expiration date is required.");
+            }
+            else if (ExpirationDate <= IssueDate)
+            {
+                result.AddError("Expiration date must be after the issue date.");
+            }
+
+            if (PaidFees < 0)
+            {
+                result.AddError("Paid fees cannot be negative.");
+            }
+
+            if (!Enum.IsDefined(IssueReason))
+            {
+                result.AddError("Invalid issue reason.");
+            }
+
+            if (CreatedByUserID <= 0)
+            {
+                result.AddError("Created By User is required.");
+            }
+
+            return result;
+        }
+
+
+        private clsValidationResult ValidateBusiness()
+        {
+            var result = new clsValidationResult();
+
+            if (Application is null)
+            {
+                // ApplicationID is a foreign key, so we do not need
+                // a separate query just to check its existence.
+                // However, Application is loaded here because its data
+                // is required for the business rules below.
+                result.AddError("Application was not found.");
+                return result;
+            }
+
+            if (Application.ApplicationTypeID !=
+                enApplicationType.NewLocalDrivingLicenseService)
+            {
+                result.AddError(
+                    "This application type cannot be used to issue a local driving license.");
+
+                return result;
+            }
+
+            if (Application.ApplicationStatus != enApplicationStatus.Completed)
+            {
+                result.AddError(
+                    "Application must be completed before issuing a license.");
+
+                return result;
+            }
+
+            if (Application.Person is null)
+            {
+                // ApplicantPersonID is a foreign key through the application.
+                // We load Person because we need the applicant's age.
+                result.AddError("Applicant person was not found.");
+                return result;
+            }
+
+            if (LicenseClass is null)
+            {
+                // LicenseClassID is a foreign key.
+                // We load LicenseClass because we need its MinAge.
+                result.AddError("License class was not found.");
+                return result;
+            }
+
+            if (Application.Person.Age < LicenseClass.MinAge)
+            {
+                result.AddError(
+                    $"The applicant must be at least {LicenseClass.MinAge} years old.");
+
+                return result;
+            }
+
+            if (IssueDate < Application.ApplicationDate)
+            {
+                result.AddError(
+                    "Issue date cannot be before the application date.");
+
+                return result;
+            }
+
+            // Required tests are a business rule, so the database trip stays.
+            int localApplicationID = clsLocalDrivingLicenseApplications.GetLocalApplicationIDByApplicationID(ApplicationID);
+
+            int passedTests = clsLocalDrivingLicenseApplications.GetPassedTestsPerLocalApplicationByLocalApplicationID(localApplicationID);
+            int reqTestsToPass = Enum.GetValues<enTestType>().Length;
+            if (passedTests < reqTestsToPass)
+            {
+                result.AddError($"The applicant has not passed all required tests. he only Passed {passedTests} of {reqTestsToPass}");
+
+                return result;
+            }
+
+            // This is a business rule, so the database trip stays.
+            var licenseCheck = clsLicense.DoesAPersonHasAcitveLicenseOnThisLicenseClass(Application.ApplicantPersonID, (int)LicenseClassID);
+
+            if (licenseCheck.IsFound)
+            {
+                result.AddError(
+                    $"This person already has an active license for this license class. " +
+                    $"License ID: {licenseCheck.LicenseID}.");
+
+                return result;
+            }
+
+            return result;
+        }
+
+        #endregion
+
+
+        #region Get By ID
 
         public static clsLicense? GetLicenseByLicenseID(int licenseID)
         {
@@ -285,7 +387,7 @@ namespace BL
                 licenseID,
                 applicationID,
                 driverID,
-               (enLicenseClass)licenseClassID,
+                (enLicenseClass)licenseClassID,
                 issueDate,
                 expirationDate,
                 notes,
@@ -295,11 +397,12 @@ namespace BL
                 createdByUserID);
         }
 
+
         public static clsLicense? GetLicenseByApplicationID(int applicationID)
         {
             int licenseID = -1;
             int driverID = -1;
-            int licenseClassID=-1;
+            int licenseClassID = -1;
             DateTime issueDate = DateTime.MinValue;
             DateTime expirationDate = DateTime.MinValue;
             string? notes = null;
@@ -308,15 +411,39 @@ namespace BL
             byte issueReason = 0;
             int createdByUserID = -1;
 
-            if (!LicensesData.GetLicenseByApplicationID(applicationID,ref licenseID,ref driverID,ref licenseClassID,ref issueDate,ref expirationDate,ref notes,ref paidFees,ref isActive,ref issueReason,ref createdByUserID))
+            if (!LicensesData.GetLicenseByApplicationID(
+                applicationID,
+                ref licenseID,
+                ref driverID,
+                ref licenseClassID,
+                ref issueDate,
+                ref expirationDate,
+                ref notes,
+                ref paidFees,
+                ref isActive,
+                ref issueReason,
+                ref createdByUserID))
             {
                 return null;
             }
 
-            return new clsLicense(licenseID,applicationID,driverID,(enLicenseClass)licenseClassID,issueDate,expirationDate,notes,paidFees,isActive,(enIssueReason)issueReason,createdByUserID);
+            return new clsLicense(
+                licenseID,
+                applicationID,
+                driverID,
+                (enLicenseClass)licenseClassID,
+                issueDate,
+                expirationDate,
+                notes,
+                paidFees,
+                isActive,
+                (enIssueReason)issueReason,
+                createdByUserID);
         }
 
-        public static clsLicense? GetLicenseByLocalApplicationID(int localDrivingLicenseApplicationID)
+
+        public static clsLicense? GetLicenseByLocalApplicationID(
+            int localDrivingLicenseApplicationID)
         {
             int licenseID = -1;
             int applicationID = -1;
@@ -361,7 +488,9 @@ namespace BL
                 createdByUserID);
         }
 
-        public static (bool isFound, int licenseID) GetLicenseIDByApplicationID(int applicationID)
+
+        public static (bool isFound, int licenseID)
+            GetLicenseIDByApplicationID(int applicationID)
         {
             int licenseID = -1;
 
@@ -372,13 +501,28 @@ namespace BL
 
             return (isFound, licenseID);
         }
-        public static (bool IsFound, int LicenseID) DoesAPersonHasAcitveLicenseOnThisLicenseClass(int PersonID, int LicenseClassID)
+
+
+        public static (bool IsFound, int LicenseID)
+            DoesAPersonHasAcitveLicenseOnThisLicenseClass(
+                int PersonID,
+                int LicenseClassID)
         {
             int LicenseID = -1;
-            bool isFound = LicensesData.DoesAPersonHasAcitveLicenseOnThisClass(PersonID, LicenseClassID, ref LicenseID);
+
+            bool isFound =
+                LicensesData.DoesAPersonHasAcitveLicenseOnThisClass(
+                    PersonID,
+                    LicenseClassID,
+                    ref LicenseID);
 
             return (isFound, LicenseID);
         }
+
+        #endregion
+
+
+        #region Save
 
         public clsValidationResult Save()
         {
@@ -394,11 +538,13 @@ namespace BL
                     return new clsValidationResult
                     {
                         Errors = new List<string>
-                {
-                    "Invalid mode."
-                }
+                        {
+                            "Invalid mode."
+                        }
                     };
             }
         }
+
+        #endregion
     }
 }
