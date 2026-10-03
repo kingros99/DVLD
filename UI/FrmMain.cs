@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using UI.Applications;
 using UI.Applications.Local_Driving_License;
+using UI.Drivers;
 using UI.Tests;
 using UI.Users.Forms;
 
@@ -88,6 +89,11 @@ namespace UI
             frmAddUpdateLocalDrivingLicesnseApplication.Show();
         }
 
-      
+        private void driversToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListDrivers frmListDrivers = new frmListDrivers();
+            frmListDrivers.MdiParent = this;
+            frmListDrivers.Show();
+        }
     }
 }

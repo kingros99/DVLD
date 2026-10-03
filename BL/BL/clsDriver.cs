@@ -1,4 +1,6 @@
-﻿using System.Xml.Linq;
+﻿using DAL;
+using System.Data;
+using System.Xml.Linq;
 
 namespace BL
 {
@@ -91,6 +93,11 @@ namespace BL
             return DAL.DriversData.GetDriverIDByPersonID(personID);
         }
 
+        public static DataTable GetAllDrivers()
+        {
+            return DriversData.GetAllDrivers();
+        }
+
         public clsValidationResult Save()
         {
            switch(mode)
@@ -103,6 +110,7 @@ namespace BL
            }
            return new clsValidationResult();
         }
+
 
     }
 }

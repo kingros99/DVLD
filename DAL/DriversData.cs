@@ -120,8 +120,7 @@ namespace DAL
         public static DataTable GetAllDrivers()
         {
             var (connection, command) =
-                clsDataAcessSettings.CreateCommand(
-                    "SELECT * FROM Drivers");
+                clsDataAcessSettings.CreateCommand("SELECT * FROM vw_DriversList");
 
             DataTable dataTable = new DataTable();
 
