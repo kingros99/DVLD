@@ -1,5 +1,6 @@
 ﻿using DAL;
 using System.ComponentModel;
+using System.Data;
 
 namespace BL
 {
@@ -156,7 +157,7 @@ namespace BL
 
             // Get or create driver
             var driverCheck =
-                clsDriver.DoesPersonHasDriver(Application!.ApplicantPersonID);
+                clsDriver.IsPersonIsADriver(Application!.ApplicantPersonID);
 
             if (!driverCheck.isFound)
             {
@@ -522,6 +523,26 @@ namespace BL
         #endregion
 
 
+        #region Getter in Datatable 
+
+        public static DataTable GetAllLicensesByDriverID(int driverID)
+        {
+            return LicensesData.GetAllLicensesByDriverID(driverID);
+        }
+
+        public static DataTable GetLicensesByPersonID(int personID)
+        {
+            return LicensesData.GetLicensesByPersonID(personID);
+        }
+
+        public static DataTable GetLicensesByNationalNo(string nationalNo)
+        {
+            return LicensesData.GetLicensesByNationalNo(nationalNo);
+        }
+
+        #endregion
+  
+        
         #region Save
 
         public clsValidationResult Save()

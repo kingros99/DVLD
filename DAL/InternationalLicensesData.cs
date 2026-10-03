@@ -1,4 +1,5 @@
-﻿using System.Data;
+﻿using Microsoft.Data.SqlClient;
+using System.Data;
 
 namespace DAL
 {
@@ -225,7 +226,7 @@ namespace DAL
 
         #endregion
 
-        #region Get By Person ID
+        #region Get International License DataTable By Person ID and NationalNO
 
         public static DataTable GetInternationalLicensesByPersonID(int PersonID)
         {
@@ -269,6 +270,93 @@ namespace DAL
             return dt;
         }
 
+
+        public static DataTable GetInternationalLicensesByNationalNo(string nationalNo)
+        {
+            var dt = new DataTable();
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(@"
+SELECT
+    'Int.License ID' = InternationalLicenses.InternationalLicenseID,
+    'Application ID' = InternationalLicenses.ApplicationID,
+    'L.Lic ID' = InternationalLicenses.IssuedUsingLocalLicenseID,
+    'Issue Date' = InternationalLicenses.IssueDate,
+    'Expiration Date' = InternationalLicenses.ExpirationDate,
+    'Is Active' = InternationalLicenses.IsActive
+FROM InternationalLicenses
+INNER JOIN Applications
+    ON Applications.ApplicationID = InternationalLicenses.ApplicationID
+INNER JOIN People
+    ON People.PersonID = Applications.ApplicantPersonID
+WHERE People.NationalNo = @NationalNo");
+
+            try
+            {
+                command.Parameters.AddWithValue("@NationalNo", nationalNo);
+
+                connection.Open();
+
+                using var reader = command.ExecuteReader();
+
+                dt.Load(reader);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                connection.Close();
+                connection.Dispose();
+                command.Dispose();
+            }
+
+            return dt;
+        }
+
+        #endregion
+
+
+        #region Get Driver License ID
+
+        public static (bool IsFound, int InternationalLicenseID, int IssuedUsingLocalLicenseID) GetActiveInternationalLicenseByDriverID(int driverID)
+        {
+            int internationalLicenseID = -1;
+            int issuedUsingLocalLicenseID = -1;
+            bool isFound = false;
+
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(
+                    @"SELECT InternationalLicenseID, IssuedUsingLocalLicenseID
+              FROM InternationalLicenses
+              WHERE DriverID = @DriverID  and IsActive=1");
+
+            command.Parameters.AddWithValue("@DriverID", driverID);
+
+            try
+            {
+                connection.Open();
+
+                using SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    internationalLicenseID = (int)reader["InternationalLicenseID"];
+                    issuedUsingLocalLicenseID = (int)reader["IssuedUsingLocalLicenseID"];
+
+                    isFound = true;
+                }
+            }
+            catch
+            {
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return (isFound, internationalLicenseID, issuedUsingLocalLicenseID);
+        }
+
         #endregion
 
         #region Get All
@@ -310,6 +398,42 @@ namespace DAL
             }
 
             return dt;
+        }
+
+        #endregion
+
+        #region Change Active
+
+        public static bool ChangeActive(int internationalLicenseID, bool isActive)
+        {
+            bool isUpdated = false;
+
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(@"
+            UPDATE InternationalLicenses
+            SET IsActive = @IsActive
+            WHERE InternationalLicenseID = @InternationalLicenseID");
+
+            try
+            {
+                command.Parameters.AddWithValue("@InternationalLicenseID", internationalLicenseID);
+                command.Parameters.AddWithValue("@IsActive", isActive);
+
+                connection.Open();
+
+                isUpdated = command.ExecuteNonQuery() > 0;
+            }
+            catch
+            {
+            }
+            finally
+            {
+                connection.Close();
+                connection.Dispose();
+                command.Dispose();
+            }
+
+            return isUpdated;
         }
 
         #endregion

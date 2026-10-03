@@ -183,8 +183,7 @@ namespace BL
         }
 
 
-        public static (bool isFound, int driverID) DoesPersonHasDriver(
-            int personID)
+        public static (bool isFound, int driverID) IsPersonIsADriver(int personID)
         {
             return DriversData.GetDriverIDByPersonID(personID);
         }

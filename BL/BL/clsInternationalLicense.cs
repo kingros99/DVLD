@@ -88,21 +88,18 @@ namespace BL
         #region Constructors
 
         public clsInternationalLicense(
-            int ApplicationID,
             int DriverID,
             int IssuedUsingLocalLicenseID,
             DateTime IssueDate,
             DateTime ExpirationDate,
-            bool IsActive,
             int CreateedByUserID)
         {
             InternationalLicenseID = -1;
-            this.ApplicationID = ApplicationID;
             this.DriverID = DriverID;
             this.IssuedUsingLocalLicenseID = IssuedUsingLocalLicenseID;
             this.IssueDate = IssueDate;
             this.ExpirationDate = ExpirationDate;
-            this.IsActive = IsActive;
+            this.IsActive = true;
             this.CreateedByUserID = CreateedByUserID;
 
             mode = enMode.New;
@@ -189,6 +186,13 @@ namespace BL
                 return result;
 
             // we need to create application here
+            var Application = new clsApplication(Driver.Person.ID, DateTime.Now, enApplicationType.NewInternationalLicense, clsApplicationType.GetApplicationTypeFeesByApplicationType(enApplicationType.NewInternationalLicense), CreateedByUserID);
+            this.ApplicationID = Application.ApplicationID;
+            result = Application.Save();
+
+
+            if (!result.IsValid)
+                return result;
 
             InternationalLicenseID =
                 InternationalLicensesData.AddInternationalLicense(
@@ -220,10 +224,7 @@ namespace BL
         {
             var result = new clsValidationResult();
 
-            if (ApplicationID <= 0)
-            {
-                result.AddError("Application is required.");
-            }
+
 
             if (DriverID <= 0)
             {
@@ -265,19 +266,36 @@ namespace BL
         private clsValidationResult ValidateBusiness()
         {
             var result = new clsValidationResult();
-            
-      
 
-            if (IssuedWithLicense is not null &&
-                !IssuedWithLicense.IsActive)
+
+            var DriverCheck = InternationalLicensesData.GetActiveInternationalLicenseByDriverID(DriverID);
+
+            if (DriverCheck.IsFound)
+            {
+                result.AddError(@$"The driver already has an (active) international license with Id= {DriverCheck.InternationalLicenseID}
+issued with Local License of Id ={DriverCheck.IssuedUsingLocalLicenseID} ");
+                return result;
+            }
+
+
+            if (IssuedWithLicense is null)
+            {
+                result.AddError("Local License you are trying to issue with is not Found.");
+                return result;
+            }
+
+            if (IssuedWithLicense.LicenseClassID != enLicenseClass.OrdinaryDrivingLicense)
+            {
+                result.AddError("Local License you are trying to issue Needs to be of the Third Class..");
+                return result;
+            }
+            if (!IssuedWithLicense.IsActive)
             {
                 result.AddError("Local License you are trying to issue with is not active.");
             }
 
-            // ApplicationID, DriverID, IssuedUsingLocalLicenseID,
-            // and CreateedByUserID are foreign keys.
-            // Their existence is validated by the database.
-            // No separate database trip is needed before adding the license.
+            // Detain to come later...
+
 
             return result;
         }
@@ -313,6 +331,16 @@ namespace BL
                 return result;
             }
 
+            return result;
+        }
+
+        public static clsValidationResult ChangeLicenseActivnnes(int licenseId, bool IsActive)
+        {
+            var result = new clsValidationResult();
+            if (!InternationalLicensesData.ChangeActive(licenseId, IsActive))
+            {
+                result.AddError("Failed To Change Activness");
+            }
             return result;
         }
 
