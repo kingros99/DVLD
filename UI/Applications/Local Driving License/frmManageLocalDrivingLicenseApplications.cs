@@ -273,8 +273,8 @@ namespace UI.Applications.Local_Driving_License
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int id = Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value);
-            clsLocalDrivingLicenseApplications localpplication = clsLocalDrivingLicenseApplications.GetLocaldrivingLicenseApplicationByID(id);
-            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(localpplication.ApplicantPersonID);
+            int applicantPersonID = clsLocalDrivingLicenseApplications.GetApplicantPersonIDByLocalDrivingLicenseAppID(id);
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(applicantPersonID);
             frm.MdiParent = this.MdiParent;
             frm.Show();
         }

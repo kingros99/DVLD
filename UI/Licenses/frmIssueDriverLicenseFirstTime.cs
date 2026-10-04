@@ -34,8 +34,8 @@ namespace UI.Licenses
         {
  
             clsLicense license = new clsLicense(ctrlDrivingLicenseApplicationInfo1.localDrivingLicenseApplication.ApplicationID, ctrlDrivingLicenseApplicationInfo1.localDrivingLicenseApplication.LicenseClassID
-                , DateTime.Now, DateTime.Now.AddYears(ctrlDrivingLicenseApplicationInfo1.localDrivingLicenseApplication.LicenseClass.DefaultValidityLength)
-                ,txtNotes.Text==""? null:txtNotes.Text , ctrlDrivingLicenseApplicationInfo1.localDrivingLicenseApplication.LicenseClass.Fees, true,
+                , DateTime.Now, DateTime.Now.AddYears(clsLicenseClass.GetDefaultValidityLengthByID((int)ctrlDrivingLicenseApplicationInfo1.localDrivingLicenseApplication.LicenseClassID))
+                ,txtNotes.Text==""? null:txtNotes.Text , clsLicenseClass.GetPriceOfLicenseClassByID((int)ctrlDrivingLicenseApplicationInfo1.localDrivingLicenseApplication.LicenseClassID), true,
                 enIssueReason.FirstTime, clsGlobal.CurrentUser.UserID);
             var result = license.Save();
 

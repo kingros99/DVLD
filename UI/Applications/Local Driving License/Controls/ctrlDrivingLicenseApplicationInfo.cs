@@ -48,7 +48,7 @@ namespace UI.Applications.Local_Driving_License
             if (passedTests == 3)
             {
                 llShowLicenceInfo.Enabled = true;
-                lblAppliedFor.Text = localDrivingLicenseApplication.LicenseClass.Name;
+                lblAppliedFor.Text = clsGlobal.GetEnumDescription(localDrivingLicenseApplication.LicenseClassID);
             }
             else
             {

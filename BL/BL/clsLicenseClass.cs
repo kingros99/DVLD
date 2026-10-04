@@ -84,6 +84,13 @@ namespace BL
         }
 
 
+        public static byte GetDefaultValidityLengthByID(int LicenseClassID)
+        {
+            return LicenseClassesData.GetDefaultValidityLengthByID(
+                LicenseClassID);
+        }
+
+
         public static System.Data.DataTable GetAllLicenseClasses()
         {
             return LicenseClassesData.GetAllLicenseClasses();

@@ -365,6 +365,14 @@ Main Application ID: {existingApplication.MainApplicationID}");
             return LocalApplicationID;
         }
 
+        public static int GetApplicantPersonIDByLocalDrivingLicenseAppID(
+            int localDrivingLicenseAppID)
+        {
+            return LocalDrivingLicenseApplicationsData
+                .GetApplicantPersonIDByLocalDrivingLicenseAppID(
+                    localDrivingLicenseAppID);
+        }
+
         public static int
             GetPassedTestsPerLocalApplicationByLocalApplicationID(
                 int localDrivingApplicationID)

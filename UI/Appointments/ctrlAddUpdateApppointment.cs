@@ -9,7 +9,7 @@ namespace UI.Appointments
         private enMode SaveMode;
         private bool Retake = false;
 
-        private clsTestType TestType;
+        private decimal TestTypeFees;
         private enTestType TestTypeID;
 
         private clsLocalDrivingLicenseApplications localDrivingLicenseApplication;
@@ -52,9 +52,9 @@ namespace UI.Appointments
 
             Retake = failedTrials > 0;
 
-            TestType = clsTestType.GetTestTypeByID((int)TestTypeID);
+            TestTypeFees = clsTestType.GetTestTypeFees(TestTypeID);
 
-            lblFees.Text = TestType.Fees.ToString("C");
+            lblFees.Text = TestTypeFees.ToString("C");
 
             _HandlePhotoBasedOntype();
             _HandleRetakeTestInfo();
@@ -85,14 +85,14 @@ namespace UI.Appointments
                 gbRetakeTestInfo.Enabled = true;
                 decimal retakeFees =clsApplicationType.GetApplicationTypeFeesByApplicationType(enApplicationType.RetakeTest);
                 lblRetakeAppFees.Text = retakeFees.ToString("C");
-                lblTotalFees.Text = (TestType.Fees + retakeFees).ToString("C");
+                lblTotalFees.Text = (TestTypeFees + retakeFees).ToString("C");
                 lblRetakeTestAppID.Text=testAppointment?.RetakeTestApplicationID?.ToString() ?? "N/A";
             }
             else
             {
                 gbRetakeTestInfo.Enabled = false;
                 lblRetakeAppFees.Text = "0";
-                lblTotalFees.Text = TestType.Fees.ToString("C");
+                lblTotalFees.Text = TestTypeFees.ToString("C");
             }
         }
 
@@ -118,7 +118,7 @@ namespace UI.Appointments
                     localDrivingLicenseApplication
                         .LocaldrivingLicenseApplicationsID,
                     dtpTestDate.Value,
-                    TestType.Fees,
+                    TestTypeFees,
                     clsGlobal.CurrentUser.UserID);
 
             clsValidationResult result = testAppointment.Save();

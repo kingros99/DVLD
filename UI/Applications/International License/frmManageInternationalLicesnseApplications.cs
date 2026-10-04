@@ -54,8 +54,7 @@ namespace UI.Applications.International_License
         }
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(clsDriver.GetDriverByID(Convert.ToInt32(dgvInternationalLicenses.CurrentRow.Cells["Driver ID"].Value)).PersonID
-);
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(clsDriver.GetPersonIDByDriverID(Convert.ToInt32(dgvInternationalLicenses.CurrentRow.Cells["Driver ID"].Value)));
             frm.MdiParent = this.MdiParent;
             frm.Show();
         }
@@ -64,7 +63,7 @@ namespace UI.Applications.International_License
 
         {
            
-            FrmPersonInfo frm = new FrmPersonInfo(clsDriver.GetDriverByID(Convert.ToInt32(dgvInternationalLicenses.CurrentRow.Cells["Driver ID"].Value)).PersonID);
+            FrmPersonInfo frm = new FrmPersonInfo(clsDriver.GetPersonIDByDriverID(Convert.ToInt32(dgvInternationalLicenses.CurrentRow.Cells["Driver ID"].Value)));
             frm.MdiParent = this.MdiParent;
             frm.Show();
         }

@@ -189,6 +189,12 @@ namespace BL
         }
 
 
+        public static int GetPersonIDByDriverID(int driverID)
+        {
+            return DriversData.GetPersonIDByDriverID(driverID);
+        }
+
+
         public static DataTable GetAllDrivers()
         {
             return DriversData.GetAllDrivers();

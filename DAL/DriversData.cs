@@ -117,6 +117,34 @@ namespace DAL
             return (isFound, driverID);
         }
 
+        public static int GetPersonIDByDriverID(int driverID)
+        {
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(
+                    "SELECT PersonID FROM Drivers WHERE DriverID = @DriverID");
+
+            command.Parameters.AddWithValue("@DriverID", driverID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                    return Convert.ToInt32(result);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return -1;
+        }
+
         public static DataTable GetAllDrivers()
         {
             var (connection, command) =

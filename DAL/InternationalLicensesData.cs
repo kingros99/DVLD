@@ -224,6 +224,39 @@ namespace DAL
             return isFound;
         }
 
+        public static int GetApplicationIDByInternationalLicenseID(int internationalLicenseID)
+        {
+            int applicationID = -1;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(@"
+        SELECT ApplicationID
+        FROM InternationalLicenses
+        WHERE InternationalLicenseID = @InternationalLicenseID");
+
+            command.Parameters.AddWithValue("@InternationalLicenseID", internationalLicenseID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                    applicationID = Convert.ToInt32(result);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                connection.Close();
+                connection.Dispose();
+                command.Dispose();
+            }
+
+            return applicationID;
+        }
+
         #endregion
 
         #region Get International License DataTable By Person ID and NationalNO

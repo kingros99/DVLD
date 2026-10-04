@@ -30,8 +30,8 @@ namespace UI.Applications.International_License
             lblApplicationDate.Text = DateTime.Now.ToShortDateString();
             lblIssueDate.Text = DateTime.Now.ToShortDateString();
             lblExpirationDate.Text = DateTime.Now.AddYears(1).ToShortDateString();
-            lblFees.Text = clsApplicationType.GetApplicationTypeByID(
-                (int)enApplicationType.NewInternationalLicense).Fees.ToString();
+            lblFees.Text = clsApplicationType.GetApplicationTypeFeesByApplicationType(
+                enApplicationType.NewInternationalLicense).ToString();
             lblCreatedByUser.Text = clsGlobal.CurrentUser.UserName;
         }
 
@@ -73,8 +73,8 @@ namespace UI.Applications.International_License
             {
                 lblApplicationID.Text =
                     clsInternationalLicense
-                        .GetInternationalLicenseByID(result.InternationalLicenseID)
-                        .ApplicationID.ToString();
+                        .GetApplicationIDByInternationalLicenseID(result.InternationalLicenseID)
+                        .ToString();
 
                 lblInternationalLicenseID.Text =
                     result.InternationalLicenseID.ToString();
@@ -94,7 +94,7 @@ namespace UI.Applications.International_License
 
         private void llShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            int personID = LocalLicense.Driver.PersonID;
+            int personID = clsDriver.GetPersonIDByDriverID(LocalLicense.DriverID);
 
             frmShowPersonLicenseHistory frm =
                 new frmShowPersonLicenseHistory(personID);

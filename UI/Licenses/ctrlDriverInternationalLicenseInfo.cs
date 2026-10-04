@@ -132,7 +132,7 @@ namespace UI.Licenses
                 return;
 
             frmInternationalLicensePaidFees frm =
-                new frmInternationalLicensePaidFees(_InternationalLicense.Driver.PersonID);
+                new frmInternationalLicensePaidFees(clsDriver.GetPersonIDByDriverID(_InternationalLicense.DriverID));
 
             Form parentForm = FindForm();
             frm.MdiParent = parentForm?.MdiParent;

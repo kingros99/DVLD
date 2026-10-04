@@ -471,6 +471,39 @@ namespace DAL
             return false;
         }
 
+        public static int GetApplicantPersonIDByLocalDrivingLicenseAppID(int localDrivingLicenseAppID)
+        {
+            var (connection, command) = clsDataAcessSettings.CreateCommand(@"
+            SELECT Applications.ApplicantPersonID
+            FROM LocalDrivingLicenseApplications
+            INNER JOIN Applications
+                ON Applications.ApplicationID =
+                   LocalDrivingLicenseApplications.ApplicationID
+            WHERE LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationID = @LocalDrivingLicenseApplicationID");
+
+            command.Parameters.AddWithValue("@LocalDrivingLicenseApplicationID", localDrivingLicenseAppID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                    return Convert.ToInt32(result);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex}");
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return -1;
+        }
+
 
         public static DataTable GetAllLocalDrivingLicenseApplications()
         {

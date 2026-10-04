@@ -400,6 +400,11 @@ issued with Local License of Id ={DriverCheck.IssuedUsingLocalLicenseID} ");
         {
             return InternationalLicensesData.GetActiveInternationalLicenseByDriverID(driverID);
         }
+
+        public static int GetApplicationIDByInternationalLicenseID(int internationalLicenseID)
+        {
+            return InternationalLicensesData.GetApplicationIDByInternationalLicenseID(internationalLicenseID);
+        }
         #endregion
 
 

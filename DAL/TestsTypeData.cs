@@ -79,6 +79,35 @@ namespace DAL
 
             return found;
         }
+
+        public static decimal GetTestTypeFeesByID(int id)
+        {
+            var (connection, command) = clsDataAcessSettings.CreateCommand(
+                "SELECT TestTypeFees FROM TestTypes WHERE TestTypeID = @ID");
+
+            try
+            {
+                command.Parameters.AddWithValue("@ID", id);
+
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                    return Convert.ToDecimal(result);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return 0;
+        }
+
         public static bool DoesTitleExits(string title, int ID = -1) { bool found = false; var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT COUNT(*) FROM TestTypes WHERE TestTypeTitle = @Title AND ID = @ID "); try { command.Parameters.AddWithValue("@Title", title); command.Parameters.AddWithValue("@ID", ID); connection.Open(); found = Convert.ToInt32(command.ExecuteScalar()) > 0; } catch (Exception ex) { Console.WriteLine(ex.Message); } finally { connection.Close(); } return found; }
 
         public static DataTable GetAllTestTypes()

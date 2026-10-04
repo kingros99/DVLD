@@ -114,6 +114,36 @@ namespace DAL
         }
 
 
+        public static byte GetDefaultValidityLengthByID(int ID)
+        {
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(
+                    "SELECT DefaultValidityLength FROM LicenseClasses WHERE LicenseClassID = @ID");
+
+            command.Parameters.AddWithValue("@ID", ID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                    return Convert.ToByte(result);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error {ex}");
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return 0;
+        }
+
+
         public static DataTable GetAllLicenseClasses()
         {
             DataTable dtLicenseClasses = new DataTable();

@@ -83,6 +83,11 @@ namespace BL
             return TestsTypeData.DoesTitleExits(title, ID);
         }
 
+        public static decimal GetTestTypeFees(enTestType testTypeID)
+        {
+            return TestsTypeData.GetTestTypeFeesByID((int)testTypeID);
+        }
+
         public static DataTable GetAllTestTypes()
         {
             return TestsTypeData.GetAllTestTypes();
