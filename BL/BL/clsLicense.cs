@@ -204,6 +204,61 @@ namespace BL
             return result;
         }
 
+
+        public clsValidationResult RenewLicense(string notesOnRenew, int userToRenewID)
+        {
+            var result = new clsValidationResult();
+
+            if (!IsActive)
+            {
+                result.AddError("You can't renew an inactive license.");
+                return result;
+            }
+
+            if (ExpirationDate > DateTime.Now)
+            {
+                result.AddError("You can't renew a license that has not expired.");
+                return result;
+            }
+
+            var renewalApplication = new clsApplication(
+                Driver.PersonID,
+                DateTime.Now,
+                enApplicationType.RenewDrivingLicenseService,
+                clsApplicationType.GetApplicationTypeFeesByApplicationType(
+                    enApplicationType.RenewDrivingLicenseService),
+                userToRenewID);
+
+            var saveResult = renewalApplication.Save();
+
+            if (!saveResult.IsValid)
+            {
+                result.AddErrors(saveResult.Errors);
+                return result;
+            }
+
+            LicenseID = LicensesData.ReNewLicense(
+                LicenseID,
+                renewalApplication.ApplicationID,
+                DriverID,
+                (int)LicenseClassID,
+                DateTime.Now,
+                DateTime.Now.AddYears(
+                    clsLicenseClass.GetDefaultValidityLengthByID((int)LicenseClassID)),
+                notesOnRenew,
+                clsLicenseClass.GetPriceOfLicenseClassByID((int)LicenseClassID),
+                true,
+                (int)enIssueReason.Renew,
+                userToRenewID);
+
+            ApplicationID = renewalApplication.ApplicationID;
+
+            return result;
+        }
+
+
+
+
         #endregion
 
 
@@ -283,7 +338,7 @@ namespace BL
                 return result;
             }
 
-           
+
 
             if (Application.Person is null)
             {
@@ -535,8 +590,8 @@ namespace BL
         }
 
         #endregion
-  
-        
+
+
         #region Save
 
         public clsValidationResult Save()

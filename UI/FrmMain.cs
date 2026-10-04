@@ -1,7 +1,7 @@
-using System.Runtime.CompilerServices;
 using UI.Applications;
 using UI.Applications.International_License;
 using UI.Applications.Local_Driving_License;
+using UI.Applications.Renew_License;
 using UI.Drivers;
 using UI.Tests;
 using UI.Users.Forms;
@@ -107,6 +107,13 @@ namespace UI
         private void internationalLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmManageInternationalLicesnseApplications frm = new frmManageInternationalLicesnseApplications();
+            frm.MdiParent = this;
+            frm.Show();
+        }
+
+        private void renewDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRenewLocalDrivingLicenseApplication frm = new frmRenewLocalDrivingLicenseApplication();
             frm.MdiParent = this;
             frm.Show();
         }

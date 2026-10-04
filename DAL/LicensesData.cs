@@ -54,6 +54,56 @@ namespace DAL
         #endregion
 
 
+        #region ReNewLicense
+
+        public static int ReNewLicense(int oldLicenseID, int applicationID, int driverID, int licenseClassID, DateTime issueDate, DateTime expirationDate, string notes, decimal paidFees, bool isActive, byte issueReason, int createdByUserID)
+        {
+            var (connection, command) =
+                clsDataAcessSettings.CreateCommand(
+                    @" Update Licenses Set IsActive=0 where LicenseID=@oldLicenseID
+                    INSERT INTO Licenses
+                    (ApplicationID, DriverID, LicenseClassID, IssueDate, ExpirationDate,
+                     Notes, PaidFees, IsActive, IssueReason, CreatedByUserID)
+                    VALUES
+                    (@ApplicationID, @DriverID, @LicenseClassID, @IssueDate, @ExpirationDate,
+                     @Notes, @PaidFees, @IsActive, @IssueReason, @CreatedByUserID);
+                    SELECT SCOPE_IDENTITY();");
+            command.Parameters.AddWithValue("@oldLicenseID",oldLicenseID);
+            command.Parameters.AddWithValue("@ApplicationID", applicationID);
+            command.Parameters.AddWithValue("@DriverID", driverID);
+            command.Parameters.AddWithValue("@LicenseClassID", licenseClassID);
+            command.Parameters.AddWithValue("@IssueDate", issueDate);
+            command.Parameters.AddWithValue("@ExpirationDate", expirationDate);
+            command.Parameters.AddWithValue("@Notes", (object?)notes ?? DBNull.Value); //convert to object while allowing it to be null by object?
+            command.Parameters.AddWithValue("@PaidFees", paidFees);
+            command.Parameters.AddWithValue("@IsActive", isActive);
+            command.Parameters.AddWithValue("@IssueReason", issueReason);
+            command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
+
+            try
+            {
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result != null &&
+                    int.TryParse(result.ToString(), out int licenseID))
+                    return licenseID;
+            }
+            catch
+            {
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return -1;
+        }
+
+        #endregion
+
+
         #region Check
 
         public static bool DoesAPersonHasAcitveLicenseOnThisClass(int PersonID, int LicenseClassiD, ref int LicenseID)
@@ -99,7 +149,7 @@ namespace DAL
             return found;
         }
 
-       
+
 
         #endregion
 
@@ -178,7 +228,7 @@ namespace DAL
                     issueDate = (DateTime)reader["IssueDate"];
                     expirationDate = (DateTime)reader["ExpirationDate"];
 
-                    notes = reader["Notes"] == DBNull.Value? null : (string)reader["Notes"];
+                    notes = reader["Notes"] == DBNull.Value ? null : (string)reader["Notes"];
 
                     paidFees = (decimal)reader["PaidFees"];
                     isActive = (bool)reader["IsActive"];
@@ -201,7 +251,7 @@ namespace DAL
 
         public static bool GetLicenseByApplicationID(int applicationID, ref int licenseID, ref int driverID, ref int licenseClassID, ref DateTime issueDate, ref DateTime expirationDate, ref string notes, ref decimal paidFees, ref bool isActive, ref byte issueReason, ref int createdByUserID)
         {
-            var (connection, command) =clsDataAcessSettings.CreateCommand("SELECT * FROM Licenses WHERE applicationID = @applicationID");
+            var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT * FROM Licenses WHERE applicationID = @applicationID");
 
             command.Parameters.AddWithValue("@applicationID", applicationID);
 
@@ -322,7 +372,7 @@ namespace DAL
         }
 
 
-        public static bool GetLicenseIDByApplicationID(int applicationID,ref int licenseID)
+        public static bool GetLicenseIDByApplicationID(int applicationID, ref int licenseID)
         {
             var (connection, command) =
                 clsDataAcessSettings.CreateCommand(@"
@@ -396,7 +446,7 @@ namespace DAL
                 using SqlDataReader reader = command.ExecuteReader();
                 dataTable.Load(reader);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Console.WriteLine($"Error: {ex}");
             }

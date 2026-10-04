@@ -114,6 +114,7 @@
             renewDrivingLicenseToolStripMenuItem.Name = "renewDrivingLicenseToolStripMenuItem";
             renewDrivingLicenseToolStripMenuItem.Size = new Size(476, 70);
             renewDrivingLicenseToolStripMenuItem.Text = "Renew Driving License";
+            renewDrivingLicenseToolStripMenuItem.Click += renewDrivingLicenseToolStripMenuItem_Click;
             // 
             // replacementForLostOrDamagedLicenseToolStripMenuItem
             // 
