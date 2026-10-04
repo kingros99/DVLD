@@ -106,6 +106,7 @@
             internationalLicenseToolStripMenuItem.Name = "internationalLicenseToolStripMenuItem";
             internationalLicenseToolStripMenuItem.Size = new Size(303, 70);
             internationalLicenseToolStripMenuItem.Text = "International License";
+            internationalLicenseToolStripMenuItem.Click += internationalLicenseToolStripMenuItem_Click;
             // 
             // renewDrivingLicenseToolStripMenuItem
             // 

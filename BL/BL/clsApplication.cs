@@ -214,10 +214,7 @@ namespace BL
             if (!result.IsValid)
                 return result;
 
-            result = ValidateBusiness();
-
-            if (!result.IsValid)
-                return result;
+          
 
             bool updated = ApplicationsData.UpdateApplication(
                 ApplicationID,

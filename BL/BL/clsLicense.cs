@@ -283,13 +283,7 @@ namespace BL
                 return result;
             }
 
-            if (Application.ApplicationStatus != enApplicationStatus.Completed)
-            {
-                result.AddError(
-                    "Application must be completed before issuing a license.");
-
-                return result;
-            }
+           
 
             if (Application.Person is null)
             {

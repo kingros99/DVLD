@@ -1,15 +1,18 @@
 ﻿using BL;
 using UI.Applications.Local_Driving_License;
+using UI.Properties;
 
 namespace UI.Licenses
 {
     public partial class ctrlDriverLicenseInfo : UserControl
     {
 
+        public int LicenseID=-1;
         private clsLicense _License;
         public ctrlDriverLicenseInfo()
         {
             InitializeComponent();
+        
         }
 
         public void LoadData(int licenseID)
@@ -23,7 +26,7 @@ namespace UI.Licenses
                     "License Not Found",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-
+                ResetData();
                 return;
             }
 
@@ -39,6 +42,7 @@ namespace UI.Licenses
                     "Invalid License",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+                ResetData();
 
                 return;
             }
@@ -49,6 +53,9 @@ namespace UI.Licenses
 
         public void FillData()
         {
+            this.LicenseID = _License.LicenseID;
+            linkLabelFeesDetails.Enabled = true;
+            linkLabelViewProfile.Enabled = true;
             lblClass.Text = clsGlobal.GetEnumDescription(_License.LicenseClassID);
             lblFullName.Text = _License.Driver.Person.FullName;
             lblLicenseID.Text = _License.LicenseID.ToString();
@@ -66,7 +73,31 @@ namespace UI.Licenses
             {
                 pbPersonImage.Image = Image.FromFile(_License.Driver.Person.ImagePath);
             }
+
         }
+
+        public void ResetData()
+        {
+            this.LicenseID = -1;
+            linkLabelFeesDetails.Enabled = false;
+            linkLabelViewProfile.Enabled = false;
+            lblClass.Text = "???"; 
+            lblFullName.Text = "???"; 
+            lblLicenseID.Text = "???"; 
+            lblNationalNo.Text = "???"; 
+            lblGendor.Text = "???";
+            lblIssueDate.Text = "???";
+            lblIssueReason.Text = "???";
+            lblNotes.Text = "???";
+            lblIsActive.Text = "???";
+            lblDateOfBirth.Text = "???"; 
+            lblDriverID.Text = "???";
+            lblExpirationDate.Text = "???";
+            lblIsDetained.Text = "???";
+            pbPersonImage.Image = Resources.Male_512;
+
+        }
+
 
         private void linkLabelViewProfile_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
@@ -78,9 +109,9 @@ namespace UI.Licenses
 
         private void linkLabelFeesDetails_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmPaidFeesDetails frmPersonInfo = new frmPaidFeesDetails(clsLocalDrivingLicenseApplications.GetLocalApplicationIDByApplicationID( _License.ApplicationID));
+            frmPaidFeesDetails frmPersonInfo = new frmPaidFeesDetails(clsLocalDrivingLicenseApplications.GetLocalApplicationIDByApplicationID(_License.ApplicationID));
             frmPersonInfo.MdiParent = this.FindForm()?.MdiParent; //it can updated the cashed person so we are safe
-   
+
             frmPersonInfo.Show();
         }
     }

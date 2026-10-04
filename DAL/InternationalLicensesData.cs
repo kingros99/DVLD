@@ -313,6 +313,43 @@ WHERE People.NationalNo = @NationalNo");
             return dt;
         }
 
+        public static DataTable GetInternationalLicensesByDriverID(int driverID)
+        {
+            var dt = new DataTable();
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(@"
+        SELECT
+            'Int.License ID' = InternationalLicenseID,
+            'Application ID' = ApplicationID,
+            'L.Lic ID' = IssuedUsingLocalLicenseID,
+            'Issue Date' = IssueDate,
+            'Expiration Date' = ExpirationDate,
+            'Is Active' = IsActive
+        FROM InternationalLicenses
+        WHERE DriverID = @DriverID");
+
+            try
+            {
+                command.Parameters.AddWithValue("@DriverID", driverID);
+
+                connection.Open();
+
+                using var reader = command.ExecuteReader();
+
+                dt.Load(reader);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                connection.Close();
+                connection.Dispose();
+                command.Dispose();
+            }
+
+            return dt;
+        }
         #endregion
 
 

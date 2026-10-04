@@ -269,6 +269,15 @@ namespace UI.Applications.Local_Driving_License
 
 
         }
+
+        private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int id = Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value);
+            clsLocalDrivingLicenseApplications localpplication = clsLocalDrivingLicenseApplications.GetLocaldrivingLicenseApplicationByID(id);
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(localpplication.ApplicantPersonID);
+            frm.MdiParent = this.MdiParent;
+            frm.Show();
+        }
     }
 }
 

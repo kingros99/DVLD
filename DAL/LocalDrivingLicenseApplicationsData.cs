@@ -293,6 +293,9 @@ namespace DAL
                 connection.Close();
             }
         }
+       
+        
+        
         public static bool DoesPersonHaveNonClosedLocalApplicationOnSameLicenseClass(
             int personID,
             int licenseClassID,

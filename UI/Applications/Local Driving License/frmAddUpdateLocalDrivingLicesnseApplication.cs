@@ -62,33 +62,38 @@ namespace UI.Applications.Local_Driving_License
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            var LicenseClass =(enLicenseClass)cbLicenseClass.SelectedItem;
+            var LicenseClass = (enLicenseClass)(cbLicenseClass.SelectedIndex + 1);
 
-            var newLocalApplication =new clsLocalDrivingLicenseApplications(
-                    ctrlPersonCardWithFilter1.PersonID,
-                    DateTime.Now,
-                    enApplicationType.NewLocalDrivingLicenseService,
-                    decimal.Parse(lblFees.Text),
-                    clsGlobal.CurrentUser.UserID,
-                    LicenseClass);
+            var newLocalApplication = new clsLocalDrivingLicenseApplications(
+                ctrlPersonCardWithFilter1.PersonID,
+                DateTime.Now,
+                enApplicationType.NewLocalDrivingLicenseService,
+                decimal.Parse(lblFees.Text),
+                clsGlobal.CurrentUser.UserID,
+                LicenseClass);
 
             var result = newLocalApplication.Save();
 
             if (result.IsValid)
             {
-                MessageBox.Show($"Application created successfully.\nApplication ID: {newLocalApplication.ApplicationID}","Success",MessageBoxButtons.OK,MessageBoxIcon.Information);
-                lblLocalDrivingLicebseApplicationID.Text = newLocalApplication.ApplicationID.ToString();
-                OnUpdate(sender,e);
-            }
-            else
-            {
                 MessageBox.Show(
-                    string.Join(Environment.NewLine, result.Errors),
-                    "Validation Error",
+                    $"Application created successfully.\nApplication ID: {newLocalApplication.ApplicationID}",
+                    "Success",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                    MessageBoxIcon.Information);
+
+                lblLocalDrivingLicebseApplicationID.Text =
+                    newLocalApplication.ApplicationID.ToString();
+
+                OnUpdate(sender, e);
+                return;
             }
 
+            MessageBox.Show(
+                string.Join(Environment.NewLine, result.Errors),
+                "Validation Error",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
         }
 
         private void btnClose_Click(object sender, EventArgs e)

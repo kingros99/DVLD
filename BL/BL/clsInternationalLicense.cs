@@ -91,14 +91,13 @@ namespace BL
             int DriverID,
             int IssuedUsingLocalLicenseID,
             DateTime IssueDate,
-            DateTime ExpirationDate,
+
             int CreateedByUserID)
         {
             InternationalLicenseID = -1;
             this.DriverID = DriverID;
             this.IssuedUsingLocalLicenseID = IssuedUsingLocalLicenseID;
             this.IssueDate = IssueDate;
-            this.ExpirationDate = ExpirationDate;
             this.IsActive = true;
             this.CreateedByUserID = CreateedByUserID;
 
@@ -187,13 +186,14 @@ namespace BL
 
             // we need to create application here
             var Application = new clsApplication(Driver.Person.ID, DateTime.Now, enApplicationType.NewInternationalLicense, clsApplicationType.GetApplicationTypeFeesByApplicationType(enApplicationType.NewInternationalLicense), CreateedByUserID);
-            this.ApplicationID = Application.ApplicationID;
             result = Application.Save();
+
+            this.ApplicationID = Application.ApplicationID;
 
 
             if (!result.IsValid)
                 return result;
-
+            this.ExpirationDate = DateTime.Now.AddYears(1);
             InternationalLicenseID =
                 InternationalLicensesData.AddInternationalLicense(
                     ApplicationID,
@@ -250,14 +250,6 @@ namespace BL
                 result.AddError("Issue Date cannot be in the future.");
             }
 
-            if (ExpirationDate == DateTime.MinValue)
-            {
-                result.AddError("Expiration Date is required.");
-            }
-            else if (ExpirationDate <= IssueDate)
-            {
-                result.AddError("Expiration Date must be after Issue Date.");
-            }
 
             return result;
         }
@@ -385,7 +377,7 @@ issued with Local License of Id ={DriverCheck.IssuedUsingLocalLicenseID} ");
         #endregion
 
 
-        #region Get By Person ID
+        #region Get Internatinal License Grid By Person ID & NationalNO
 
         public static DataTable GetInternationalLicensesByPersonID(
             int PersonID)
@@ -393,7 +385,21 @@ issued with Local License of Id ={DriverCheck.IssuedUsingLocalLicenseID} ");
             return InternationalLicensesData
                 .GetInternationalLicensesByPersonID(PersonID);
         }
+        public static DataTable GetInternationalLicensesByNationalNo(string NationalNo)
+        {
+            return InternationalLicensesData.GetInternationalLicensesByNationalNo(NationalNo);
+        }
 
+        public static DataTable GetInternationalLicensesByDriverID(int DriverID)
+        {
+            return InternationalLicensesData.GetInternationalLicensesByDriverID(DriverID);
+        }
+
+        public static (bool IsFound, int InternationalLicenseID, int IssuedUsingLocalLicenseID)
+    GetActiveInternationalLicenseByDriverID(int driverID)
+        {
+            return InternationalLicensesData.GetActiveInternationalLicenseByDriverID(driverID);
+        }
         #endregion
 
 

@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using UI.Applications;
+using UI.Applications.International_License;
 using UI.Applications.Local_Driving_License;
 using UI.Drivers;
 using UI.Tests;
@@ -94,6 +95,13 @@ namespace UI
             frmListDrivers frmListDrivers = new frmListDrivers();
             frmListDrivers.MdiParent = this;
             frmListDrivers.Show();
+        }
+
+        private void internationalLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmNewInternationalLicenseApplication frm = new frmNewInternationalLicenseApplication();
+            frm.MdiParent = this;
+            frm.Show();
         }
     }
 }
