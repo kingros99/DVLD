@@ -403,6 +403,11 @@ issued with Local License of Id ={DriverCheck.IssuedUsingLocalLicenseID} ");
         #endregion
 
 
+        public static decimal GetInternationalLicensePaidFeesByPersonID(int personID)
+        {
+            return InternationalLicensesData.GetInternationalLicensePaidFeesByPersonID(personID);
+        }
+
         #region Get All
 
         public static DataTable GetAllInternationalLicenses()

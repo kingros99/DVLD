@@ -24,6 +24,13 @@
             SearchButton = btnFind;
         }
 
+        public void LoadData(int licenseID)
+        {
+            txtLicenseID.Text = licenseID.ToString();
+            ctrlDriverLicenseInfo1.LoadData(licenseID);
+            OnSearch(this, EventArgs.Empty);
+        }
+
         private void btnFind_Click(object sender, EventArgs e)
         {
             if (txtLicenseID.Text.Trim().Length <= 0)

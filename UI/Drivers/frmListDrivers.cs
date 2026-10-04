@@ -2,9 +2,9 @@
 using BL;
 using System;
 using System.Data;
-using System.Security.Policy;
 using System.Windows.Forms;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using UI.Applications.International_License;
+using UI.Licenses;
 
 namespace UI.Drivers
 {
@@ -149,6 +149,96 @@ namespace UI.Drivers
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private int? GetSelectedValue(string columnName)
+        {
+            if (dgvDrivers.CurrentRow == null)
+            {
+                MessageBox.Show(
+                    "Please select a driver first.",
+                    "No Driver Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return null;
+            }
+
+            return Convert.ToInt32(dgvDrivers.CurrentRow.Cells[columnName].Value);
+        }
+
+        private int? GetSelectedDriverID()
+        {
+            return GetSelectedValue("Driver ID");
+        }
+
+        private int? GetSelectedPersonID()
+        {
+            return GetSelectedValue("Person ID");
+        }
+
+        private int? GetActiveOrdinaryLicenseID(int driverID)
+        {
+            DataTable licenses = clsLicense.GetAllLicensesByDriverID(driverID);
+
+            foreach (DataRow row in licenses.Rows)
+            {
+                if (Convert.ToInt32(row["LicenseClassID"]) == (int)enLicenseClass.OrdinaryDrivingLicense &&
+                    Convert.ToBoolean(row["IsActive"]))
+                {
+                    return Convert.ToInt32(row["LicenseID"]);
+                }
+            }
+
+            return null;
+        }
+
+        private void showDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int? personID = GetSelectedPersonID();
+            if (!personID.HasValue)
+                return;
+
+            FrmPersonInfo frm = new FrmPersonInfo(personID.Value);
+            frm.MdiParent = this.MdiParent;
+            frm.Show();
+        }
+
+        private void issueInternationalLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int? driverID = GetSelectedDriverID();
+            if (!driverID.HasValue)
+                return;
+
+            int? localLicenseID = GetActiveOrdinaryLicenseID(driverID.Value);
+            if (!localLicenseID.HasValue)
+            {
+                MessageBox.Show(
+                    "The selected driver does not have an active ordinary local license.",
+                    "Cannot Issue International License",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                return;
+            }
+
+            frmNewInternationalLicenseApplication frm =
+                new frmNewInternationalLicenseApplication(localLicenseID.Value);
+
+            frm.MdiParent = this.MdiParent;
+            frm.Show();
+        }
+
+        private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int? personID = GetSelectedPersonID();
+            if (!personID.HasValue)
+                return;
+
+            frmShowPersonLicenseHistory frm =new frmShowPersonLicenseHistory(personID.Value);
+
+            frm.MdiParent = this.MdiParent;
+            frm.Show();
         }
     }
 }

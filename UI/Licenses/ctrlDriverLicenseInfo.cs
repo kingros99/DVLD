@@ -12,6 +12,7 @@ namespace UI.Licenses
         public ctrlDriverLicenseInfo()
         {
             InitializeComponent();
+            linkLabelFeesDetails.Enabled = linkLabelViewProfile.Enabled = false;
         
         }
 

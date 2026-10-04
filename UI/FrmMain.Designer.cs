@@ -158,6 +158,7 @@
             internationalLicenseApplicationsToolStripMenuItem.Name = "internationalLicenseApplicationsToolStripMenuItem";
             internationalLicenseApplicationsToolStripMenuItem.Size = new Size(411, 70);
             internationalLicenseApplicationsToolStripMenuItem.Text = "International License Applications";
+            internationalLicenseApplicationsToolStripMenuItem.Click += internationalLicenseApplicationsToolStripMenuItem_Click;
             // 
             // detainLicenseToolStripMenuItem
             // 

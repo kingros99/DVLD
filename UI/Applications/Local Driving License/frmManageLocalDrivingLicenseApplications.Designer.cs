@@ -52,6 +52,7 @@
             showLicenseToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator6 = new ToolStripSeparator();
             showPersonLicenseHistoryToolStripMenuItem = new ToolStripMenuItem();
+            showPaidFeesToolStripMenuItem = new ToolStripMenuItem();
             cbFilterBy = new ComboBox();
             txtFilterValue = new TextBox();
             label1 = new Label();
@@ -126,10 +127,11 @@
             // 
             // cmsApplications
             // 
-            cmsApplications.ImageScalingSize = new Size(64, 64);
-            cmsApplications.Items.AddRange(new ToolStripItem[] { showDetailsToolStripMenuItem, toolStripSeparator2, editToolStripMenuItem, DeleteApplicationToolStripMenuItem, toolStripSeparator5, CancelApplicaitonToolStripMenuItem, toolStripSeparator1, ScheduleTestsMenue, toolStripSeparator3, issueDrivingLicenseFirstTimeToolStripMenuItem, toolStripSeparator4, showLicenseToolStripMenuItem, toolStripSeparator6, showPersonLicenseHistoryToolStripMenuItem });
+            cmsApplications.ImageScalingSize = new Size(32, 32);
+            cmsApplications.Items.AddRange(new ToolStripItem[] { showDetailsToolStripMenuItem, toolStripSeparator2, editToolStripMenuItem, DeleteApplicationToolStripMenuItem, toolStripSeparator5, CancelApplicaitonToolStripMenuItem, toolStripSeparator1, ScheduleTestsMenue, toolStripSeparator3, issueDrivingLicenseFirstTimeToolStripMenuItem, toolStripSeparator4, showLicenseToolStripMenuItem, toolStripSeparator6, showPersonLicenseHistoryToolStripMenuItem, showPaidFeesToolStripMenuItem });
             cmsApplications.Name = "contextMenuStrip1";
-            cmsApplications.Size = new Size(309, 372);
+            cmsApplications.Size = new Size(309, 382);
+            cmsApplications.Opening += cmsApplications_Opening;
             // 
             // showDetailsToolStripMenuItem
             // 
@@ -258,6 +260,14 @@
             showPersonLicenseHistoryToolStripMenuItem.Size = new Size(308, 38);
             showPersonLicenseHistoryToolStripMenuItem.Text = "Show Person License History";
             showPersonLicenseHistoryToolStripMenuItem.Click += showPersonLicenseHistoryToolStripMenuItem_Click;
+            // 
+            // showPaidFeesToolStripMenuItem
+            // 
+            showPaidFeesToolStripMenuItem.Image = Properties.Resources.money_321;
+            showPaidFeesToolStripMenuItem.Name = "showPaidFeesToolStripMenuItem";
+            showPaidFeesToolStripMenuItem.Size = new Size(308, 38);
+            showPaidFeesToolStripMenuItem.Text = "Show Paid Fees";
+            showPaidFeesToolStripMenuItem.Click += showPaidFeesToolStripMenuItem_Click;
             // 
             // cbFilterBy
             // 
@@ -407,5 +417,6 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
         private System.Windows.Forms.ToolStripMenuItem showPersonLicenseHistoryToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
+        private ToolStripMenuItem showPaidFeesToolStripMenuItem;
     }
 }

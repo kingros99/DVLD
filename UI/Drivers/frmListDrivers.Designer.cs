@@ -115,7 +115,7 @@
             cmsDrivers.ImageScalingSize = new Size(20, 20);
             cmsDrivers.Items.AddRange(new ToolStripItem[] { showDetailsToolStripMenuItem, toolStripSeparator2, issueInternationalLicenseToolStripMenuItem, toolStripSeparator1, showPersonLicenseHistoryToolStripMenuItem });
             cmsDrivers.Name = "contextMenuStrip1";
-            cmsDrivers.Size = new Size(281, 130);
+            cmsDrivers.Size = new Size(281, 158);
             // 
             // showDetailsToolStripMenuItem
             // 
@@ -124,6 +124,7 @@
             showDetailsToolStripMenuItem.Name = "showDetailsToolStripMenuItem";
             showDetailsToolStripMenuItem.Size = new Size(280, 38);
             showDetailsToolStripMenuItem.Text = "&Show Person Info";
+            showDetailsToolStripMenuItem.Click += showDetailsToolStripMenuItem_Click;
             // 
             // toolStripSeparator2
             // 
@@ -137,6 +138,7 @@
             issueInternationalLicenseToolStripMenuItem.Name = "issueInternationalLicenseToolStripMenuItem";
             issueInternationalLicenseToolStripMenuItem.Size = new Size(280, 38);
             issueInternationalLicenseToolStripMenuItem.Text = "Issue International License";
+            issueInternationalLicenseToolStripMenuItem.Click += issueInternationalLicenseToolStripMenuItem_Click;
             // 
             // toolStripSeparator1
             // 
@@ -150,6 +152,7 @@
             showPersonLicenseHistoryToolStripMenuItem.Name = "showPersonLicenseHistoryToolStripMenuItem";
             showPersonLicenseHistoryToolStripMenuItem.Size = new Size(280, 38);
             showPersonLicenseHistoryToolStripMenuItem.Text = "Show Person License History";
+            showPersonLicenseHistoryToolStripMenuItem.Click += showPersonLicenseHistoryToolStripMenuItem_Click;
             // 
             // pbDriverImage
             // 

@@ -403,9 +403,10 @@ WHERE People.NationalNo = @NationalNo");
             var dt = new DataTable();
 
             var (connection, command) = clsDataAcessSettings.CreateCommand(@"
-        SELECT
+  SELECT
             'Int.License ID' = InternationalLicenses.InternationalLicenseID,
             'Application ID' = InternationalLicenses.ApplicationID,
+            'Driver ID' = InternationalLicenses.DriverID,
             'L.Lic ID' = InternationalLicenses.IssuedUsingLocalLicenseID,
             'Issue Date' = InternationalLicenses.IssueDate,
             'Expiration Date' = InternationalLicenses.ExpirationDate,
@@ -414,7 +415,9 @@ WHERE People.NationalNo = @NationalNo");
         INNER JOIN Applications
             ON Applications.ApplicationID = InternationalLicenses.ApplicationID
         INNER JOIN People
-            ON People.PersonID = Applications.ApplicantPersonID");
+            ON People.PersonID = Applications.ApplicantPersonID
+        Inner JOin Drivers
+            on Drivers.DriverID=InternationalLicenses.DriverID");
 
             try
             {
@@ -439,6 +442,45 @@ WHERE People.NationalNo = @NationalNo");
 
         #endregion
 
+
+        #region Get InternationalLicenseFees 
+
+        public static decimal GetInternationalLicensePaidFeesByPersonID(int personID)
+        {
+            decimal paidFees = 0;
+
+            var (connection, command) = clsDataAcessSettings.CreateCommand(@"
+        SELECT ISNULL(SUM(Applications.PaidFees), 0)
+        FROM Applications
+        INNER JOIN InternationalLicenses
+            ON InternationalLicenses.ApplicationID = Applications.ApplicationID
+        WHERE Applications.ApplicationTypeID = 6
+        AND Applications.ApplicantPersonID = @PersonID");
+
+            command.Parameters.AddWithValue("@PersonID", personID);
+               
+
+            try
+            {
+                connection.Open();
+
+                paidFees = Convert.ToDecimal(command.ExecuteScalar());
+            }
+            catch
+            {
+                // Handle/log according to your DAL pattern
+            }
+            finally
+            {
+                connection.Close();
+                command.Dispose();
+            }
+
+            return paidFees;
+        }
+
+
+        #endregion
         #region Change Active
 
         public static bool ChangeActive(int internationalLicenseID, bool isActive)

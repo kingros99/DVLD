@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using UI.Applications.International_License;
 using UI.Properties;
 
 namespace UI.Licenses
@@ -14,9 +15,12 @@ namespace UI.Licenses
     {
         private int _InternationalLicenseID;
         private clsInternationalLicense _InternationalLicense;
+        private LinkLabel linkLabelFeesDetails;
+
         public ctrlDriverInternationalLicenseInfo()
         {
             InitializeComponent();
+            AddFeesDetailsLink();
         }
 
         public int InternationalLicenseID
@@ -65,6 +69,7 @@ namespace UI.Licenses
             lblDriverID.Text = _InternationalLicense.DriverID.ToString();
             lblIssueDate.Text = _InternationalLicense.IssueDate.ToShortDateString();
             lblExpirationDate.Text =_InternationalLicense.ExpirationDate.ToShortDateString();
+            linkLabelFeesDetails.Enabled = true;
 
             _LoadPersonImage();
 
@@ -100,8 +105,43 @@ namespace UI.Licenses
             lblDriverID.Text = _InternationalLicense.DriverID.ToString();
             lblIssueDate.Text = _InternationalLicense.IssueDate.ToShortDateString();
             lblExpirationDate.Text = _InternationalLicense.ExpirationDate.ToShortDateString();
+            linkLabelFeesDetails.Enabled = true;
 
             _LoadPersonImage();
+        }
+
+        private void AddFeesDetailsLink()
+        {
+            linkLabelFeesDetails = new LinkLabel();
+            linkLabelFeesDetails.AutoSize = true;
+            linkLabelFeesDetails.Enabled = false;
+            linkLabelFeesDetails.Location = new Point(709, 225);
+            linkLabelFeesDetails.Name = "linkLabelFeesDetails";
+            linkLabelFeesDetails.Size = new Size(129, 25);
+            linkLabelFeesDetails.TabIndex = 196;
+            linkLabelFeesDetails.TabStop = true;
+            linkLabelFeesDetails.Text = "Fees Details";
+            linkLabelFeesDetails.LinkClicked += linkLabelFeesDetails_LinkClicked;
+
+            groupBox1.Controls.Add(linkLabelFeesDetails);
+        }
+
+        private void OpenFeesDetails()
+        {
+            if (_InternationalLicense == null)
+                return;
+
+            frmInternationalLicensePaidFees frm =
+                new frmInternationalLicensePaidFees(_InternationalLicense.Driver.PersonID);
+
+            Form parentForm = FindForm();
+            frm.MdiParent = parentForm?.MdiParent;
+            frm.Show();
+        }
+
+        private void linkLabelFeesDetails_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            OpenFeesDetails();
         }
 
     }

@@ -103,5 +103,12 @@ namespace UI
             frm.MdiParent = this;
             frm.Show();
         }
+
+        private void internationalLicenseApplicationsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageInternationalLicesnseApplications frm = new frmManageInternationalLicesnseApplications();
+            frm.MdiParent = this;
+            frm.Show();
+        }
     }
 }

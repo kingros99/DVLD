@@ -7,10 +7,22 @@ namespace UI.Applications.International_License
     {
         public clsLicense LocalLicense;
 
+        public event EventHandler Update;
+
+        public void OnUpdate(object sender,EventArgs e)
+        {
+            Update?.Invoke(sender,e);
+        }
+
         public frmNewInternationalLicenseApplication()
         {
             InitializeComponent();
             this.AcceptButton = ctrlDriverLicenseInfoWithFilter2.SearchButton;
+        }
+
+        public frmNewInternationalLicenseApplication(int localLicenseID) : this()
+        {
+            ctrlDriverLicenseInfoWithFilter2.LoadData(localLicenseID);
         }
 
         public void LoadBasicData()
@@ -105,16 +117,7 @@ namespace UI.Applications.International_License
 
         private void btnIssueLicense_Click(object sender, EventArgs e)
         {
-            if (llShowLicenseInfo.Enabled)
-            {
-                MessageBox.Show(
-                    "This driver already has an active international license.",
-                    "Already Exists",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
+          
 
             clsInternationalLicense newInternationalLicense =
                 new clsInternationalLicense(
@@ -148,6 +151,7 @@ namespace UI.Applications.International_License
                 MessageBoxIcon.Information);
 
             CheckLicense();
+            OnUpdate(this,e);
         }
 
         private void btnClose_Click(object sender, EventArgs e)

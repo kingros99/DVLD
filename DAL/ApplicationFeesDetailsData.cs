@@ -1,7 +1,4 @@
 ﻿using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace DAL
 {
@@ -37,9 +34,9 @@ namespace DAL
                 'Application Fees' = Applications.PaidFees,
                 'Appointments Fees' = SUM(TestAppointments.PaidFees),
 
-                'Retakes Fees' = SUM(RetakeApplications.PaidFees),
+                'Retakes Fees' = ISNULL(SUM(RetakeApplications.PaidFees),0),
 
-                'License Issue Fees' = Licenses.PaidFees,
+                'License Issue Fees' = ISNULL(Licenses.PaidFees,0),
 
                 'Total Paid Fees' = SUM(
                     TestAppointments.PaidFees
@@ -48,7 +45,7 @@ namespace DAL
                         THEN RetakeApplications.PaidFees
                         ELSE 0
                       END
-                ) + Applications.PaidFees + Licenses.PaidFees,
+                ) + Applications.PaidFees + ISNULL(Licenses.PaidFees,0),
 
                 'Total Retakes Count' = COUNT(RetakeTestApplicationID),
 

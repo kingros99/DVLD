@@ -162,6 +162,7 @@
             showLicenseInfoToolStripMenuItem.Name = "showLicenseInfoToolStripMenuItem";
             showLicenseInfoToolStripMenuItem.Size = new Size(212, 38);
             showLicenseInfoToolStripMenuItem.Text = "Show License Info";
+            showLicenseInfoToolStripMenuItem.Click += showLicenseInfoToolStripMenuItem_Click;
             // 
             // tbInternationalLicenses
             // 
@@ -169,10 +170,10 @@
             tbInternationalLicenses.Controls.Add(lblInternationalLicensesRecords);
             tbInternationalLicenses.Controls.Add(label5);
             tbInternationalLicenses.Controls.Add(dgvInternationalLicensesHistory);
-            tbInternationalLicenses.Location = new Point(4, 34);
+            tbInternationalLicenses.Location = new Point(4, 29);
             tbInternationalLicenses.Name = "tbInternationalLicenses";
             tbInternationalLicenses.Padding = new Padding(3);
-            tbInternationalLicenses.Size = new Size(1024, 250);
+            tbInternationalLicenses.Size = new Size(1024, 255);
             tbInternationalLicenses.TabIndex = 1;
             tbInternationalLicenses.Text = "International";
             tbInternationalLicenses.UseVisualStyleBackColor = true;
@@ -239,15 +240,16 @@
             cmsInterenationalLicenseHistory.ImageScalingSize = new Size(20, 20);
             cmsInterenationalLicenseHistory.Items.AddRange(new ToolStripItem[] { InternationalLicenseHistorytoolStripMenuItem });
             cmsInterenationalLicenseHistory.Name = "cmsLocalLicenseHistory";
-            cmsInterenationalLicenseHistory.Size = new Size(213, 42);
+            cmsInterenationalLicenseHistory.Size = new Size(227, 70);
             // 
             // InternationalLicenseHistorytoolStripMenuItem
             // 
             InternationalLicenseHistorytoolStripMenuItem.Image = Properties.Resources.License_View_32;
             InternationalLicenseHistorytoolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             InternationalLicenseHistorytoolStripMenuItem.Name = "InternationalLicenseHistorytoolStripMenuItem";
-            InternationalLicenseHistorytoolStripMenuItem.Size = new Size(212, 38);
+            InternationalLicenseHistorytoolStripMenuItem.Size = new Size(226, 38);
             InternationalLicenseHistorytoolStripMenuItem.Text = "Show License Info";
+            InternationalLicenseHistorytoolStripMenuItem.Click += InternationalLicenseHistorytoolStripMenuItem_Click;
             // 
             // ctrlDriverLicenses
             // 

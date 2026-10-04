@@ -181,27 +181,27 @@ namespace UI.Applications.Local_Driving_License
 
         private void dgvLocalDrivingLicenseApplications_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
         {
-            //if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
-            //{
-            //    dgvLocalDrivingLicenseApplications.Rows[e.RowIndex].Selected = true;
+            if (e.Button == MouseButtons.Right && e.RowIndex >= 0)
+            {
+                dgvLocalDrivingLicenseApplications.Rows[e.RowIndex].Selected = true;
 
-            //    // get data from the row
-            //    var row = dgvLocalDrivingLicenseApplications.Rows[e.RowIndex];
+                // get data from the row
+                var row = dgvLocalDrivingLicenseApplications.Rows[e.RowIndex];
 
-            //    int numPassedTests = Convert.ToInt32(row.Cells["Passed Tests"].Value);
+                int numPassedTests = Convert.ToInt32(row.Cells["Passed Tests"].Value);
 
-            //    string status = (string)row.Cells["Status"].Value;
+                string status = (string)row.Cells["Status"].Value;
 
-            //    DeleteApplicationToolStripMenuItem.Enabled = numPassedTests == 0;
-            //    CancelApplicaitonToolStripMenuItem.Enabled = status == "New";
-            //    showLicenseToolStripMenuItem.Enabled = status == "Completed";
-            //    issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = numPassedTests == 3 && status == "New";
-            //    ScheduleTestsMenue.Enabled = status == "New";
-            //    scheduleVisionTestToolStripMenuItem.Enabled = numPassedTests == 0;
-            //    scheduleWrittenTestToolStripMenuItem.Enabled = numPassedTests == 1;
-            //    scheduleStreetTestToolStripMenuItem.Enabled = numPassedTests == 2;
+                DeleteApplicationToolStripMenuItem.Enabled = numPassedTests == 0;
+                CancelApplicaitonToolStripMenuItem.Enabled = status == "New";
+                showLicenseToolStripMenuItem.Enabled = status == "Completed";
+                issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = numPassedTests == 3 && status == "New";
+                ScheduleTestsMenue.Enabled = status == "New";
+                scheduleVisionTestToolStripMenuItem.Enabled = numPassedTests == 0;
+                scheduleWrittenTestToolStripMenuItem.Enabled = numPassedTests == 1;
+                scheduleStreetTestToolStripMenuItem.Enabled = numPassedTests == 2;
 
-            //}
+            }
         }
 
 
@@ -275,6 +275,19 @@ namespace UI.Applications.Local_Driving_License
             int id = Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value);
             clsLocalDrivingLicenseApplications localpplication = clsLocalDrivingLicenseApplications.GetLocaldrivingLicenseApplicationByID(id);
             frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(localpplication.ApplicantPersonID);
+            frm.MdiParent = this.MdiParent;
+            frm.Show();
+        }
+
+        private void cmsApplications_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+
+        }
+
+        private void showPaidFeesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int id = Convert.ToInt32(dgvLocalDrivingLicenseApplications!.CurrentRow!.Cells[0].Value);
+            frmPaidFeesDetails frm = new frmPaidFeesDetails(id);
             frm.MdiParent = this.MdiParent;
             frm.Show();
         }
