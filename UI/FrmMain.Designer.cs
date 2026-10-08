@@ -122,6 +122,7 @@
             replacementForLostOrDamagedLicenseToolStripMenuItem.Name = "replacementForLostOrDamagedLicenseToolStripMenuItem";
             replacementForLostOrDamagedLicenseToolStripMenuItem.Size = new Size(476, 70);
             replacementForLostOrDamagedLicenseToolStripMenuItem.Text = "Replacement for Lost or Damaged License";
+            replacementForLostOrDamagedLicenseToolStripMenuItem.Click += replacementForLostOrDamagedLicenseToolStripMenuItem_Click;
             // 
             // releasDetainedDrivingLicenseToolStripMenuItem
             // 

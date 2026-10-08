@@ -237,7 +237,7 @@ namespace BL
                 return result;
             }
 
-            LicenseID = LicensesData.ReNewLicense(
+            LicenseID = LicensesData.DeactivateOldLicenseIssueNew(
                 LicenseID,
                 renewalApplication.ApplicationID,
                 DriverID,
@@ -257,7 +257,91 @@ namespace BL
         }
 
 
+        public clsValidationResult ReplaceLostLicense(string notesOnReplace, int userToReplaceID)
+        {
+            var result = new clsValidationResult();
 
+            if (!IsActive)
+            {
+                result.AddError("You can't Replace an inactive license.");
+                return result;
+            }
+
+            var replaceForLostApplication = new clsApplication(
+                Driver.PersonID,
+                DateTime.Now,
+                enApplicationType.ReplacementForLostDrivingLicense,
+                clsApplicationType.GetApplicationTypeFeesByApplicationType(enApplicationType.ReplacementForLostDrivingLicense), userToReplaceID);
+
+            var saveResult = replaceForLostApplication.Save();
+
+            if (!saveResult.IsValid)
+            {
+                result.AddErrors(saveResult.Errors);
+                return result;
+            }
+
+            LicenseID = LicensesData.DeactivateOldLicenseIssueNew(
+                LicenseID,
+                replaceForLostApplication.ApplicationID,
+                DriverID,
+                (int)LicenseClassID,
+                IssueDate,
+                ExpirationDate,
+                notesOnReplace,
+                clsLicenseClass.GetPriceOfLicenseClassByID((int)LicenseClassID),
+                true,
+                (int)enIssueReason.ReplacementForLost,
+                userToReplaceID);
+
+            ApplicationID = replaceForLostApplication.ApplicationID;
+
+            return result;
+        }
+
+        public clsValidationResult ReplaceDamagedLicense(string notesOnReplace,int userToReplaceID)
+        {
+            var result = new clsValidationResult();
+
+            if (!IsActive)
+            {
+                result.AddError("You can't replace an inactive license.");
+                return result;
+            }
+
+            var replaceForDamagedApplication = new clsApplication(
+                Driver.PersonID,
+                DateTime.Now,
+                enApplicationType.ReplacementForDamagedDrivingLicense,
+                clsApplicationType.GetApplicationTypeFeesByApplicationType(
+                    enApplicationType.ReplacementForDamagedDrivingLicense),
+                userToReplaceID);
+
+            var saveResult = replaceForDamagedApplication.Save();
+
+            if (!saveResult.IsValid)
+            {
+                result.AddErrors(saveResult.Errors);
+                return result;
+            }
+
+            LicenseID = LicensesData.DeactivateOldLicenseIssueNew(
+                LicenseID,
+                replaceForDamagedApplication.ApplicationID,
+                DriverID,
+                (int)LicenseClassID,
+                IssueDate,
+                ExpirationDate,
+                notesOnReplace,
+                clsLicenseClass.GetPriceOfLicenseClassByID((int)LicenseClassID),
+                true,
+                (int)enIssueReason.ReplacementForDamaged,
+                userToReplaceID);
+
+            ApplicationID = replaceForDamagedApplication.ApplicationID;
+
+            return result;
+        }
 
         #endregion
 

@@ -56,7 +56,7 @@ namespace DAL
 
         #region ReNewLicense
 
-        public static int ReNewLicense(int oldLicenseID, int applicationID, int driverID, int licenseClassID, DateTime issueDate, DateTime expirationDate, string notes, decimal paidFees, bool isActive, byte issueReason, int createdByUserID)
+        public static int DeactivateOldLicenseIssueNew(int oldLicenseID, int applicationID, int driverID, int licenseClassID, DateTime issueDate, DateTime expirationDate, string notes, decimal paidFees, bool isActive, byte issueReason, int createdByUserID)
         {
             var (connection, command) =
                 clsDataAcessSettings.CreateCommand(
@@ -100,6 +100,8 @@ namespace DAL
 
             return -1;
         }
+
+
 
         #endregion
 
