@@ -59,9 +59,14 @@
             }
         }
 
-        private void ctrlDriverLicenseInfoWithFilter_KeyDown(object sender, KeyEventArgs e)
+        public void Search(int licenseID)
         {
+            txtLicenseID.Text = licenseID.ToString();
+            ctrlDriverLicenseInfo1.LoadData(licenseID);
+            OnSearch(this, EventArgs.Empty);
 
+            ctrlDriverLicenseInfo1.Enabled = false;
         }
+
     }
 }

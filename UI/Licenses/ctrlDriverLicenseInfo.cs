@@ -69,7 +69,7 @@ namespace UI.Licenses
             lblDateOfBirth.Text = _License.Driver.Person.DateOfBirth.ToShortDateString() + " Age:" + _License.Driver.Person.Age;
             lblDriverID.Text = _License.DriverID.ToString();
             lblExpirationDate.Text = _License.ExpirationDate.ToShortDateString();
-            lblIsDetained.Text = _License.IsActive ? "No" : "Yes"; //temporary condtion
+            lblIsDetained.Text = clsDetainedLicense.IsLicenseDetainedByLicenseID(_License.LicenseID) ? "Yes" : "No"; 
             if (_License.Driver.Person.ImagePath is not null && _License.Driver.Person.ImagePath != "")
             {
                 pbPersonImage.Image = Image.FromFile(_License.Driver.Person.ImagePath);

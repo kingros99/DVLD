@@ -44,6 +44,9 @@
             localDrivingLicenseApplicationsToolStripMenuItem = new ToolStripMenuItem();
             internationalLicenseApplicationsToolStripMenuItem = new ToolStripMenuItem();
             detainLicenseToolStripMenuItem = new ToolStripMenuItem();
+            manageDetainedLicensesToolStripMenuItem = new ToolStripMenuItem();
+            detainLicenseToolStripMenuItem1 = new ToolStripMenuItem();
+            releaseDetainedLicenseToolStripMenuItem = new ToolStripMenuItem();
             manageApplicationTypesToolStripMenuItem = new ToolStripMenuItem();
             manageTestTypesToolStripMenuItem = new ToolStripMenuItem();
             peopleToolStripMenuItem = new ToolStripMenuItem();
@@ -164,10 +167,35 @@
             // 
             // detainLicenseToolStripMenuItem
             // 
+            detainLicenseToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { manageDetainedLicensesToolStripMenuItem, detainLicenseToolStripMenuItem1, releaseDetainedLicenseToolStripMenuItem });
             detainLicenseToolStripMenuItem.Image = Properties.Resources.Detain_64;
             detainLicenseToolStripMenuItem.Name = "detainLicenseToolStripMenuItem";
             detainLicenseToolStripMenuItem.Size = new Size(350, 70);
             detainLicenseToolStripMenuItem.Text = "Detain Licenses";
+            // 
+            // manageDetainedLicensesToolStripMenuItem
+            // 
+            manageDetainedLicensesToolStripMenuItem.Image = Properties.Resources.Detain_642;
+            manageDetainedLicensesToolStripMenuItem.Name = "manageDetainedLicensesToolStripMenuItem";
+            manageDetainedLicensesToolStripMenuItem.Size = new Size(349, 70);
+            manageDetainedLicensesToolStripMenuItem.Text = "Manage Detained Licenses";
+            manageDetainedLicensesToolStripMenuItem.Click += manageDetainedLicensesToolStripMenuItem_Click;
+            // 
+            // detainLicenseToolStripMenuItem1
+            // 
+            detainLicenseToolStripMenuItem1.Image = Properties.Resources.Detain_641;
+            detainLicenseToolStripMenuItem1.Name = "detainLicenseToolStripMenuItem1";
+            detainLicenseToolStripMenuItem1.Size = new Size(349, 70);
+            detainLicenseToolStripMenuItem1.Text = "Detain License";
+            detainLicenseToolStripMenuItem1.Click += detainLicenseToolStripMenuItem1_Click;
+            // 
+            // releaseDetainedLicenseToolStripMenuItem
+            // 
+            releaseDetainedLicenseToolStripMenuItem.Image = Properties.Resources.Release_Detained_License_64;
+            releaseDetainedLicenseToolStripMenuItem.Name = "releaseDetainedLicenseToolStripMenuItem";
+            releaseDetainedLicenseToolStripMenuItem.Size = new Size(349, 70);
+            releaseDetainedLicenseToolStripMenuItem.Text = "Release Detained License";
+            releaseDetainedLicenseToolStripMenuItem.Click += releaseDetainedLicenseToolStripMenuItem_Click;
             // 
             // manageApplicationTypesToolStripMenuItem
             // 
@@ -405,5 +433,8 @@
         private ToolStripMenuItem retakeTestToolStripMenuItem;
         private ToolStripMenuItem localDrivingLicenseApplicationsToolStripMenuItem;
         private ToolStripMenuItem internationalLicenseApplicationsToolStripMenuItem;
+        private ToolStripMenuItem manageDetainedLicensesToolStripMenuItem;
+        private ToolStripMenuItem detainLicenseToolStripMenuItem1;
+        private ToolStripMenuItem releaseDetainedLicenseToolStripMenuItem;
     }
 }

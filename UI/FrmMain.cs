@@ -1,9 +1,11 @@
 using UI.Applications;
 using UI.Applications.International_License;
 using UI.Applications.Local_Driving_License;
+using UI.Applications.Release_Detained_License;
 using UI.Applications.Renew_License;
 using UI.Applications.Replace_or_Renew_old_License;
 using UI.Drivers;
+using UI.Licenses;
 using UI.Tests;
 using UI.Users.Forms;
 
@@ -125,5 +127,28 @@ namespace UI
             frm.MdiParent = this;
             frm.Show();
         }
+
+        private void detainLicenseToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            frmDetainLicenseApplication frm = new frmDetainLicenseApplication();
+            frm.MdiParent = this;
+            frm.Show();
+        }
+
+        private void manageDetainedLicensesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmManageDetainedLicenses frm = new frmManageDetainedLicenses();
+            frm.MdiParent = this;
+            frm.Show();
+        }
+
+        private void releaseDetainedLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReleaseDetainedLicenseApplication frm = new frmReleaseDetainedLicenseApplication();
+            frm.MdiParent = this;
+            frm.Show();
+        }
+
+        
     }
 }

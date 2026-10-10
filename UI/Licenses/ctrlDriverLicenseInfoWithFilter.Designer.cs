@@ -109,7 +109,6 @@
             Margin = new Padding(5);
             Name = "ctrlDriverLicenseInfoWithFilter";
             Size = new Size(967, 527);
-            KeyDown += ctrlDriverLicenseInfoWithFilter_KeyDown;
             gbFilters.ResumeLayout(false);
             gbFilters.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
