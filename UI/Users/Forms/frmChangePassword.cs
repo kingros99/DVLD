@@ -81,7 +81,7 @@ namespace UI.Users.Forms
                 if (clsGlobal.CurrentUser.UserID == ctrlUserCard1._user.UserID)
                 {
                     clsGlobal.CurrentUser.Password = txtNewPassword.Text;
-                    clsGlobal.SaveUserNamePassword();
+                    clsGlobal.SaveUserNamePasswordRegistry();
                 }
             }
         }

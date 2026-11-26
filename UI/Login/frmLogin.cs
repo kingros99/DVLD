@@ -38,11 +38,11 @@ namespace UI.Login
         {
             if (chkRememberMe.Checked)
             {
-                clsGlobal.SaveUserNamePassword();
+                clsGlobal.SaveUserNamePasswordRegistry();
             }
             else
             {
-                clsGlobal.SaveUserNamePassword(false);
+                clsGlobal.SaveUserNamePasswordRegistry(false);
             }
         }
 
@@ -76,7 +76,7 @@ namespace UI.Login
 
         private async void LoadLoginData()
         {
-            var (username, password) = await clsGlobal.GetUserNamePassword();
+            var (username, password) = await clsGlobal.GetUserNamePasswordRegistry();
 
             txtUserName.Text = username;
             txtPassword.Text = password;
