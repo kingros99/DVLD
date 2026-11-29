@@ -28,7 +28,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error {ex}");
+                Logger.LogError($"Error updating test type ID ({id}).", ex);
+                throw;
             }
             finally
             {
@@ -70,7 +71,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Logger.LogError($"Error retrieving test type by ID ({id}).", ex);
+                throw;
             }
             finally
             {
@@ -98,7 +100,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Logger.LogError($"Error retrieving test type fees by ID ({id}).", ex);
+                throw;
             }
             finally
             {
@@ -108,7 +111,7 @@ namespace DAL
             return 0;
         }
 
-        public static bool DoesTitleExits(string title, int ID = -1) { bool found = false; var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT COUNT(*) FROM TestTypes WHERE TestTypeTitle = @Title AND ID = @ID "); try { command.Parameters.AddWithValue("@Title", title); command.Parameters.AddWithValue("@ID", ID); connection.Open(); found = Convert.ToInt32(command.ExecuteScalar()) > 0; } catch (Exception ex) { Console.WriteLine(ex.Message); } finally { connection.Close(); } return found; }
+        public static bool DoesTitleExits(string title, int ID = -1) { bool found = false; var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT COUNT(*) FROM TestTypes WHERE TestTypeTitle = @Title AND ID = @ID "); try { command.Parameters.AddWithValue("@Title", title); command.Parameters.AddWithValue("@ID", ID); connection.Open(); found = Convert.ToInt32(command.ExecuteScalar()) > 0; } catch (Exception ex) { Logger.LogError($"Error checking if test type title ({title}) exists.", ex); throw; } finally { connection.Close(); } return found; }
 
         public static DataTable GetAllTestTypes()
         {
@@ -118,9 +121,11 @@ namespace DAL
             {
                 connection.Open(); var tests = command.ExecuteReader(); if (tests.HasRows) { dt.Load(tests); }
             }
-            catch
-            (Exception ex)
-            { Console.WriteLine($"Error {ex}"); }
+            catch (Exception ex)
+            {
+                Logger.LogError("Error retrieving all test types.", ex);
+                throw;
+            }
             finally
             { connection.Close(); }
             return dt;

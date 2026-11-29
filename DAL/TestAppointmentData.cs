@@ -54,8 +54,9 @@ namespace DAL
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving test appointment by ID ({testAppointmentID}).", ex);
                 throw;
             }
             finally
@@ -96,8 +97,9 @@ namespace DAL
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving test appointments for local driving license application ID ({localDrivingLicenseApplicationID}) and test type ID ({testTypeID}).", ex);
                 throw;
             }
             finally
@@ -114,7 +116,7 @@ namespace DAL
 
         public static int AddTestAppointment(
             int testTypeID,
-            int localDrivingLicenseApplicationID,  
+            int localDrivingLicenseApplicationID,
             decimal paidFees,
             DateTime appointmentDate,
             int createdByUserID,
@@ -157,7 +159,7 @@ namespace DAL
             command.Parameters.AddWithValue("@PaidFees", paidFees);
             command.Parameters.AddWithValue("@CreatedByUserID", createdByUserID);
             command.Parameters.AddWithValue("@IsLocked", isLocked);
-            command.Parameters.AddWithValue("@RetakeTestApplicationID",retakeTestApplicationID != -1? retakeTestApplicationID:DBNull.Value);
+            command.Parameters.AddWithValue("@RetakeTestApplicationID", retakeTestApplicationID != -1 ? retakeTestApplicationID : DBNull.Value);
 
             try
             {
@@ -172,8 +174,9 @@ namespace DAL
                         testAppointmentID = Convert.ToInt32(result);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error adding test appointment for local driving license application ID ({localDrivingLicenseApplicationID}) and test type ID ({testTypeID}).", ex);
                 throw;
             }
             finally
@@ -235,8 +238,9 @@ namespace DAL
                     updated = command.ExecuteNonQuery() > 0;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error updating test appointment ID ({testAppointmentID}).", ex);
                 throw;
             }
             finally
@@ -269,8 +273,9 @@ namespace DAL
                     updated = command.ExecuteNonQuery() > 0;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error changing test date for test appointment ID ({testAppointmentID}).", ex);
                 throw;
             }
             finally
@@ -307,8 +312,9 @@ namespace DAL
                     deleted = command.ExecuteNonQuery() > 0;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error deleting test appointment ID ({testAppointmentID}).", ex);
                 throw;
             }
             finally
@@ -345,8 +351,9 @@ namespace DAL
                     locked = command.ExecuteNonQuery() > 0;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error locking test appointment ID ({testAppointmentID}).", ex);
                 throw;
             }
             finally
@@ -375,8 +382,9 @@ namespace DAL
                     return command.ExecuteNonQuery() > 0;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError("Error locking expired test appointments.", ex);
                 throw;
             }
         } //check the Appointemnts to refresh the db and lock the time passed ones 
@@ -384,7 +392,7 @@ namespace DAL
 
         #endregion
 
-        public static (bool found, int testAppointmentID) DoesHaveUnlockedAppointmentOnType(int localDrivingLicenseApplicationID,int testTypeID)
+        public static (bool found, int testAppointmentID) DoesHaveUnlockedAppointmentOnType(int localDrivingLicenseApplicationID, int testTypeID)
         {
             bool found = false;
             int testAppointmentID = -1;
@@ -415,8 +423,9 @@ namespace DAL
                     found = true;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error checking unlocked appointment for local driving license application ID ({localDrivingLicenseApplicationID}) and test type ID ({testTypeID}).", ex);
                 throw;
             }
             finally
@@ -426,7 +435,7 @@ namespace DAL
 
             return (found, testAppointmentID);
         }
-        public static (bool found, int testID) DoesTestTypeHavePassedTest(int localDrivingLicenseApplicationID,int testTypeID)
+        public static (bool found, int testID) DoesTestTypeHavePassedTest(int localDrivingLicenseApplicationID, int testTypeID)
         {
             bool found = false;
             int testID = -1;
@@ -459,8 +468,9 @@ namespace DAL
                     found = true;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error checking passed test for local driving license application ID ({localDrivingLicenseApplicationID}) and test type ID ({testTypeID}).", ex);
                 throw;
             }
             finally
@@ -498,8 +508,9 @@ namespace DAL
 
                 found = Convert.ToInt32(command.ExecuteScalar()) > 0;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error checking failed test for local driving license application ID ({localDrivingLicenseApplicationID}) and test type ID ({testTypeID}).", ex);
                 throw;
             }
             finally
@@ -510,7 +521,7 @@ namespace DAL
             return found;
         }
 
-       public static bool IsTestAppointmentLocked(int testAppointmentID)
+        public static bool IsTestAppointmentLocked(int testAppointmentID)
         {
             bool isLocked = false;
 
@@ -534,8 +545,9 @@ namespace DAL
                         isLocked = Convert.ToBoolean(result);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error checking if test appointment ID ({testAppointmentID}) is locked.", ex);
                 throw;
             }
             finally

@@ -40,8 +40,10 @@ namespace DAL
                     int.TryParse(result.ToString(), out int licenseID))
                     return licenseID;
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error adding new license for application ID ({applicationID}) and driver ID ({driverID}).", ex);
+                throw;
             }
             finally
             {
@@ -68,7 +70,7 @@ namespace DAL
                     (@ApplicationID, @DriverID, @LicenseClassID, @IssueDate, @ExpirationDate,
                      @Notes, @PaidFees, @IsActive, @IssueReason, @CreatedByUserID);
                     SELECT SCOPE_IDENTITY();");
-            command.Parameters.AddWithValue("@oldLicenseID",oldLicenseID);
+            command.Parameters.AddWithValue("@oldLicenseID", oldLicenseID);
             command.Parameters.AddWithValue("@ApplicationID", applicationID);
             command.Parameters.AddWithValue("@DriverID", driverID);
             command.Parameters.AddWithValue("@LicenseClassID", licenseClassID);
@@ -90,8 +92,10 @@ namespace DAL
                     int.TryParse(result.ToString(), out int licenseID))
                     return licenseID;
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error deactivating old license ID ({oldLicenseID}) and issuing new license for application ID ({applicationID}).", ex);
+                throw;
             }
             finally
             {
@@ -141,7 +145,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error:  {ex}");
+                Logger.LogError($"Error checking active license for person ID ({PersonID}) and license class ID ({LicenseClassiD}).", ex);
+                throw;
             }
             finally
             {
@@ -193,9 +198,10 @@ namespace DAL
 
                 return command.ExecuteNonQuery() > 0;
             }
-            catch
+            catch (Exception ex)
             {
-                return false;
+                Logger.LogError($"Error updating license ID ({licenseID}).", ex);
+                throw;
             }
             finally
             {
@@ -240,8 +246,10 @@ namespace DAL
                     return true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving license by license ID ({licenseID}).", ex);
+                throw;
             }
             finally
             {
@@ -281,8 +289,10 @@ namespace DAL
                     return true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving license by application ID ({applicationID}).", ex);
+                throw;
             }
             finally
             {
@@ -361,8 +371,9 @@ namespace DAL
                     return true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving license by local driving license application ID ({localDrivingLicenseApplicationID}).", ex);
                 throw;
             }
             finally
@@ -396,8 +407,9 @@ namespace DAL
                     return true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving license ID by application ID ({applicationID}).", ex);
                 throw;
             }
             finally
@@ -424,8 +436,10 @@ namespace DAL
 
                 dataTable.Load(reader);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError("Error retrieving all licenses.", ex);
+                throw;
             }
             finally
             {
@@ -450,7 +464,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex}");
+                Logger.LogError($"Error retrieving all licenses for driver ID ({driverID}).", ex);
+                throw;
             }
             finally
             {
@@ -492,8 +507,10 @@ namespace DAL
 
                 dt.Load(reader);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving licenses for person ID ({PersonID}).", ex);
+                throw;
             }
             finally
             {
@@ -537,8 +554,10 @@ namespace DAL
 
                 dt.Load(reader);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving licenses for national no ({nationalNo}).", ex);
+                throw;
             }
             finally
             {
@@ -568,9 +587,10 @@ namespace DAL
 
                 return command.ExecuteNonQuery() > 0;
             }
-            catch
+            catch (Exception ex)
             {
-                return false;
+                Logger.LogError($"Error deleting license ID ({licenseID}).", ex);
+                throw;
             }
             finally
             {

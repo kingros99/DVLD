@@ -60,8 +60,10 @@ namespace DAL
                 if (result != null)
                     InternationalLicenseID = Convert.ToInt32(result);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error adding international license for application ID ({ApplicationID}) and driver ID ({DriverID}).", ex);
+                throw;
             }
             finally
             {
@@ -116,8 +118,10 @@ namespace DAL
 
                 isUpdated = command.ExecuteNonQuery() > 0;
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error updating international license ID ({InternationalLicenseID}).", ex);
+                throw;
             }
             finally
             {
@@ -149,8 +153,10 @@ namespace DAL
 
                 isDeleted = command.ExecuteNonQuery() > 0;
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error deleting international license ID ({InternationalLicenseID}).", ex);
+                throw;
             }
             finally
             {
@@ -211,8 +217,10 @@ namespace DAL
                     CreatedByUserID = (int)reader["CreatedByUserID"];
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving international license by ID ({InternationalLicenseID}).", ex);
+                throw;
             }
             finally
             {
@@ -244,8 +252,10 @@ namespace DAL
                 if (result != null && result != DBNull.Value)
                     applicationID = Convert.ToInt32(result);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving application ID by international license ID ({internationalLicenseID}).", ex);
+                throw;
             }
             finally
             {
@@ -290,8 +300,10 @@ namespace DAL
 
                 dt.Load(reader);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving international licenses for person ID ({PersonID}).", ex);
+                throw;
             }
             finally
             {
@@ -333,8 +345,10 @@ WHERE People.NationalNo = @NationalNo");
 
                 dt.Load(reader);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving international licenses for national no ({nationalNo}).", ex);
+                throw;
             }
             finally
             {
@@ -371,8 +385,10 @@ WHERE People.NationalNo = @NationalNo");
 
                 dt.Load(reader);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving international licenses for driver ID ({driverID}).", ex);
+                throw;
             }
             finally
             {
@@ -416,8 +432,10 @@ WHERE People.NationalNo = @NationalNo");
                     isFound = true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving active international license for driver ID ({driverID}).", ex);
+                throw;
             }
             finally
             {
@@ -460,8 +478,10 @@ WHERE People.NationalNo = @NationalNo");
 
                 dt.Load(reader);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError("Error retrieving all international licenses.", ex);
+                throw;
             }
             finally
             {
@@ -491,7 +511,7 @@ WHERE People.NationalNo = @NationalNo");
         AND Applications.ApplicantPersonID = @PersonID");
 
             command.Parameters.AddWithValue("@PersonID", personID);
-               
+
 
             try
             {
@@ -499,9 +519,10 @@ WHERE People.NationalNo = @NationalNo");
 
                 paidFees = Convert.ToDecimal(command.ExecuteScalar());
             }
-            catch
+            catch (Exception ex)
             {
-                // Handle/log according to your DAL pattern
+                Logger.LogError($"Error retrieving international license paid fees for person ID ({personID}).", ex);
+                throw;
             }
             finally
             {
@@ -535,8 +556,10 @@ WHERE People.NationalNo = @NationalNo");
 
                 isUpdated = command.ExecuteNonQuery() > 0;
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error changing active status for international license ID ({internationalLicenseID}).", ex);
+                throw;
             }
             finally
             {

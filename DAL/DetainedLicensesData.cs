@@ -41,8 +41,9 @@ namespace DAL
                         dataTable.Load(reader);
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError("Error retrieving all detained licenses.", ex);
                 throw;
             }
 
@@ -99,8 +100,9 @@ namespace DAL
 
 
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving detained license by license ID ({licenseID}).", ex);
                 throw;
             }
         }
@@ -123,8 +125,9 @@ namespace DAL
                     return (int)command.ExecuteScalar() > 0;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error checking if license ID ({licenseID}) is detained.", ex);
                 throw;
             }
         }
@@ -184,8 +187,9 @@ namespace DAL
                         : -1;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error adding detained license for license ID ({licenseID}).", ex);
                 throw;
             }
         }
@@ -212,8 +216,9 @@ namespace DAL
                     return command.ExecuteNonQuery() > 0;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error deleting detained license with detain ID ({detainID}).", ex);
                 throw;
             }
         }
@@ -249,8 +254,9 @@ namespace DAL
                     return command.ExecuteNonQuery() > 0;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error releasing detained license for license ID ({licenseID}).", ex);
                 throw;
             }
         }

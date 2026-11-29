@@ -114,9 +114,10 @@ namespace DAL
                     return true;
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                throw;
+                Logger.LogError("Error retrieving fees details by local application ID.", ex);
+                throw new Exception("Error retrieving fees details by local application ID.", ex);
             }
             finally
             {

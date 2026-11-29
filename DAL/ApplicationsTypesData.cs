@@ -22,7 +22,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error updating application type with ID {applicationTypeID}", ex);
+                throw new Exception($"Error updating application type with ID {applicationTypeID}", ex);
             }
             finally
             {
@@ -56,7 +57,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving application type info with ID {ID}", ex);
+                throw new Exception($"Error retrieving application type info with ID {ID}", ex);
             }
             finally
             {
@@ -82,7 +84,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if application type name exists with ID {ID}", ex);
+                throw new Exception($"Error checking if application type name exists with ID {ID}", ex);
             }
             finally
             {
@@ -114,7 +117,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving application fees for application type ID {applicationTypeID}", ex);
+                throw new Exception($"Error retrieving application fees for application type ID {applicationTypeID}", ex);
             }
             finally
             {
@@ -138,7 +142,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error retrieving all application types.", ex);
+                throw new Exception("Error retrieving all application types.", ex);
             }
             finally
             {

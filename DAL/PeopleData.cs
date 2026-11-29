@@ -1,5 +1,4 @@
-﻿
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 using System.Data;
 
 namespace DAL
@@ -53,7 +52,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving person info by ID ({personID}).", ex);
+                throw;
             }
             finally
             {
@@ -103,7 +103,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving person info by national no ({nationalNo}).", ex);
+                throw;
             }
             finally
             {
@@ -113,7 +114,7 @@ namespace DAL
             return isFound;
         }
 
-        public static bool GetPersonAgeByID(int personID,ref int age)
+        public static bool GetPersonAgeByID(int personID, ref int age)
         {
             bool found = false;
 
@@ -138,9 +139,10 @@ namespace DAL
 
                 }
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
-                Console.WriteLine($"Error {ex}");
+                Logger.LogError($"Error retrieving person age by ID ({personID}).", ex);
+                throw;
             }
             finally
             {
@@ -191,7 +193,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.ToString());
+                Logger.LogError($"Error adding new person with national no ({NationalNo}).", ex);
+                throw;
             }
             finally
             {
@@ -238,7 +241,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.ToString());
+                Logger.LogError($"Error updating person ID ({PersonID}).", ex);
+                throw;
             }
             finally
             {
@@ -275,7 +279,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error deleting person ID ({personID}).", ex);
+                throw;
             }
             finally
             {
@@ -308,7 +313,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error retrieving people count.", ex);
+                throw;
             }
             finally
             {
@@ -331,8 +337,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error retrieving all people.", ex);
+                throw;
             }
             finally
             {
@@ -360,8 +366,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if person ID ({personID}) exists.", ex);
+                throw;
             }
             finally
             {
@@ -389,7 +395,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if person ID ({personID}) is a user.", ex);
+                throw;
             }
             finally
             {
@@ -419,7 +426,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if person ID ({personID}) is a driver.", ex);
+                throw;
             }
             finally
             {
@@ -448,7 +456,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if person ID ({personID}) has an application.", ex);
+                throw;
             }
             finally
             {
@@ -513,7 +522,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if national no ({nationalNo}) exists.", ex);
+                throw;
             }
             finally
             {
@@ -543,7 +553,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if phone ({phone}) exists.", ex);
+                throw;
             }
             finally
             {
@@ -573,7 +584,8 @@ SELECT SCOPE_IDENTITY();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if email ({email}) exists.", ex);
+                throw;
             }
             finally
             {
@@ -586,4 +598,3 @@ SELECT SCOPE_IDENTITY();
         #endregion
     }
 }
-

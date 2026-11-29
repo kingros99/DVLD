@@ -57,8 +57,9 @@ namespace DAL
                     testID = Convert.ToInt32(command.ExecuteScalar());
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error adding test for appointment ID ({testAppointmentID}).", ex);
                 throw;
             }
 
@@ -89,8 +90,9 @@ namespace DAL
                     deleted = command.ExecuteNonQuery() > 0;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error deleting test ID ({testID}).", ex);
                 throw;
             }
 
@@ -142,8 +144,9 @@ namespace DAL
                     updated = command.ExecuteNonQuery() > 0;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error updating test ID ({testID}).", ex);
                 throw;
             }
 
@@ -204,8 +207,9 @@ namespace DAL
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving test by test ID ({testID}).", ex);
                 throw;
             }
 
@@ -253,8 +257,9 @@ namespace DAL
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving test by appointment ID ({testAppointmentID}).", ex);
                 throw;
             }
             finally
@@ -295,8 +300,9 @@ namespace DAL
                     reader.Close();
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving test ID by appointment ID ({testAppointmentID}).", ex);
                 throw;
             }
 
@@ -330,8 +336,9 @@ namespace DAL
                 trials = Convert.ToInt32(command.ExecuteScalar());
 
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving failed trials for local driving ID ({localDrivingID}) and test type ID ({testTypeID}).", ex);
                 throw;
             }
             finally
@@ -370,8 +377,9 @@ namespace DAL
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError("Error retrieving all tests.", ex);
                 throw;
             }
 

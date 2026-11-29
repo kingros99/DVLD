@@ -32,7 +32,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving country info by ID ({ID}).", ex);
+                throw new Exception("Error retrieving country info by ID.", ex);
             }
             finally
             {
@@ -66,7 +67,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving country info by name ({CountryName}).", ex);
+                throw new Exception("Error retrieving country info by name.", ex);
             }
             finally
             {
@@ -101,7 +103,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error adding country ({CountryName}).", ex);
+                throw new Exception("Error adding country.", ex);
             }
             finally
             {
@@ -131,7 +134,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error updating country ID ({ID}) to ({CountryName}).", ex);
+                throw new Exception("Error updating country.", ex);
             }
             finally
             {
@@ -160,7 +164,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error deleting country ID ({ID}).", ex);
+                throw new Exception("Error deleting country.", ex);
             }
             finally
             {
@@ -187,7 +192,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error retrieving all countries.", ex);
+                throw new Exception("Error retrieving all countries.", ex);
             }
             finally
             {
@@ -216,7 +222,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if country exists by name ({CountryName}).", ex);
+                throw new Exception("Error checking if country exists by name.", ex);
             }
             finally
             {

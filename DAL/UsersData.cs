@@ -39,7 +39,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving user info by ID ({UserID}).", ex);
+                throw;
             }
             finally
             {
@@ -81,7 +82,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving user info by username ({UserName}) and password.", ex);
+                throw;
             }
             finally
             {
@@ -123,7 +125,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving user info by username ({UserName}).", ex);
+                throw;
             }
             finally
             {
@@ -133,8 +136,8 @@ namespace DAL
             return isFound;
         }
 
-        
-        public static bool GetUserNameByUserId(int userID,ref string UserName)
+
+        public static bool GetUserNameByUserId(int userID, ref string UserName)
         {
             bool found = false;
             var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT UserName FROM Users WHERE UserID = @UserID");
@@ -144,13 +147,16 @@ namespace DAL
                 connection.Open();
                 var excute = command.ExecuteScalar();
 
-                if (excute != null) {
+                if (excute != null)
+                {
                     found = true;
                     UserName = (string)excute;
                 }
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
-                Console.WriteLine($"Error {ex}");
+                Logger.LogError($"Error retrieving username by user ID ({userID}).", ex);
+                throw;
             }
             finally
             {
@@ -158,7 +164,7 @@ namespace DAL
             }
             return found;
         }
-        
+
         #endregion
 
 
@@ -194,7 +200,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error adding new user ({UserName}) for person ID ({PersonID}).", ex);
+                throw;
             }
             finally
             {
@@ -239,7 +246,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error updating user ID ({UserID}).", ex);
+                throw;
             }
             finally
             {
@@ -271,7 +279,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error deleting user ID ({UserID}).", ex);
+                throw;
             }
             finally
             {
@@ -303,7 +312,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user exists by ID ({UserID}).", ex);
+                throw;
             }
             finally
             {
@@ -314,7 +324,7 @@ namespace DAL
         }
 
 
-        public static bool DoUserExistsByUserName(string UserName,int userID=-1)
+        public static bool DoUserExistsByUserName(string UserName, int userID = -1)
         {
             bool DoesExist = false;
 
@@ -333,7 +343,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user exists by username ({UserName}).", ex);
+                throw;
             }
             finally
             {
@@ -361,7 +372,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user ID ({UserID}) created applications.", ex);
+                throw;
             }
             finally
             {
@@ -389,7 +401,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user ID ({UserID}) created detained license records.", ex);
+                throw;
             }
             finally
             {
@@ -417,7 +430,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user ID ({UserID}) created a driver.", ex);
+                throw;
             }
             finally
             {
@@ -445,7 +459,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user ID ({UserID}) released a detained license.", ex);
+                throw;
             }
             finally
             {
@@ -473,7 +488,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user ID ({UserID}) created an international license.", ex);
+                throw;
             }
             finally
             {
@@ -501,7 +517,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user ID ({UserID}) created a license.", ex);
+                throw;
             }
             finally
             {
@@ -529,7 +546,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user ID ({UserID}) created a test appointment.", ex);
+                throw;
             }
             finally
             {
@@ -557,7 +575,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error checking if user ID ({UserID}) created a test.", ex);
+                throw;
             }
             finally
             {
@@ -589,7 +608,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error retrieving all users.", ex);
+                throw;
             }
             finally
             {

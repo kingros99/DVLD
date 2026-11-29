@@ -332,6 +332,7 @@ namespace BL
                 {
                     result.AddError("Problem With Removing Image.");
                     result.AddError(ex.Message);
+                    DAL.Logger.LogError("Problem With Removing Image.",ex);
                     return result;
                 }
 
@@ -353,6 +354,8 @@ namespace BL
             {
                 result.AddError("Problem With Copying Selected Image.");
                 result.AddError(ex.Message);
+                DAL.Logger.LogError("Problem With Copying Selected Image.", ex);
+
                 return result;
             }
 
@@ -369,6 +372,7 @@ namespace BL
                         "Problem With Deleting Old Image. Couldn't Change Correctly.");
 
                     result.AddError(ex.Message);
+                    DAL.Logger.LogError("Problem With Deleting Old Image. Couldn't Change Correctly.", ex);
                     return result;
                 }
             }
@@ -406,6 +410,7 @@ namespace BL
                         "Couldn't set image for newly added person.");
 
                     result.AddError(ex.Message);
+                    DAL.Logger.LogError("Couldn't set image for newly added person.", ex); 
                     return result;
                 }
             }

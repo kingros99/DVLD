@@ -15,9 +15,9 @@ namespace DAL
             Initialize();
         }
 
-        public static void LogError(Exception ex)
+        public static void LogError(string message,Exception ex)
         {
-            WriteLog(GetExceptionDetails(ex), EventLogEntryType.Error);
+            WriteLog(message + "\n" + GetExceptionDetails(ex), EventLogEntryType.Error);
         }
 
         public static void LogInfo(

@@ -43,7 +43,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error {ex}");
+                Logger.LogError($"Error retrieving license class by ID ({ID}).", ex);
+                throw;
             }
             finally
             {
@@ -73,7 +74,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error {ex}");
+                Logger.LogError($"Error retrieving minimum age for license class ID ({ID}).", ex);
+                throw;
             }
             finally
             {
@@ -103,7 +105,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error {ex}");
+                Logger.LogError($"Error retrieving fees for license class ID ({ID}).", ex);
+                throw;
             }
             finally
             {
@@ -133,7 +136,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error {ex}");
+                Logger.LogError($"Error retrieving default validity length for license class ID ({ID}).", ex);
+                throw;
             }
             finally
             {
@@ -163,7 +167,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error retrieving all license classes.", ex);
+                throw;
             }
             finally
             {

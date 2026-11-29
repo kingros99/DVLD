@@ -33,8 +33,10 @@ namespace DAL
                     LocalDrivingLicenseApplicationID =
                         Convert.ToInt32(result);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error adding local driving license application for application ID ({ApplicationID}) and license class ID ({LicenseClassID}).", ex);
+                throw;
             }
             finally
             {
@@ -82,8 +84,10 @@ namespace DAL
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving local driving license application info by ID ({LocalDrivingLicenseApplicationID}).", ex);
+                throw;
             }
             finally
             {
@@ -174,7 +178,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex}");
+                Logger.LogError($"Error retrieving full local driving license application info by ID ({localDrivingLicenseApplicationID}).", ex);
+                throw;
             }
             finally
             {
@@ -214,8 +219,10 @@ namespace DAL
 
                 rowsAffected = command.ExecuteNonQuery();
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error updating local driving license application ID ({LocalDrivingLicenseApplicationID}).", ex);
+                throw;
             }
             finally
             {
@@ -247,8 +254,10 @@ namespace DAL
 
                 rowsAffected = command.ExecuteNonQuery();
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error deleting local driving license application ID ({LocalDrivingLicenseApplicationID}).", ex);
+                throw;
             }
             finally
             {
@@ -284,8 +293,9 @@ namespace DAL
                     return reader.HasRows;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error checking if local driving license application ID ({localDrivingLicenseApplicationID}) has a test appointment.", ex);
                 throw;
             }
             finally
@@ -293,9 +303,9 @@ namespace DAL
                 connection.Close();
             }
         }
-       
-        
-        
+
+
+
         public static bool DoesPersonHaveNonClosedLocalApplicationOnSameLicenseClass(
             int personID,
             int licenseClassID,
@@ -344,7 +354,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error {ex}");
+                Logger.LogError($"Error checking non-closed local application for person ID ({personID}) and license class ID ({licenseClassID}).", ex);
+                throw;
             }
             finally
             {
@@ -394,7 +405,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex}");
+                Logger.LogError($"Error retrieving passed tests count for local driving license application ID ({LocalDrivingLicenseApplicationID}).", ex);
+                throw;
             }
             finally
             {
@@ -424,8 +436,9 @@ namespace DAL
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving application ID by local application ID ({localDrivingLicenseApplicationID}).", ex);
                 throw;
             }
             finally
@@ -435,9 +448,9 @@ namespace DAL
 
             return false;
         }
-        public static bool GetLocalApplicationIDByApplicationID(int ApplicationID,ref int LocalapplicationID)
+        public static bool GetLocalApplicationIDByApplicationID(int ApplicationID, ref int LocalapplicationID)
         {
-            var (connection, command) =clsDataAcessSettings.CreateCommand(@"
+            var (connection, command) = clsDataAcessSettings.CreateCommand(@"
             SELECT LocalDrivingLicenseApplicationID
             FROM Applications
             INNER JOIN LocalDrivingLicenseApplications
@@ -459,8 +472,9 @@ namespace DAL
                     return true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving local application ID by application ID ({ApplicationID}).", ex);
                 throw;
             }
             finally
@@ -494,7 +508,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex}");
+                Logger.LogError($"Error retrieving applicant person ID by local driving license application ID ({localDrivingLicenseAppID}).", ex);
+                throw;
             }
             finally
             {
@@ -522,8 +537,10 @@ namespace DAL
                     dt.Load(reader);
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError("Error retrieving all local driving license applications.", ex);
+                throw;
             }
             finally
             {

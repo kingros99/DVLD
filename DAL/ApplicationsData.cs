@@ -59,7 +59,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error retrieving application info by ID.", ex);
+                throw new Exception("Error retrieving application info by ID.", ex);
             }
             finally
             {
@@ -141,7 +142,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error adding new application.", ex);
+                throw new Exception("Error adding new application.", ex);
             }
             finally
             {
@@ -215,7 +217,9 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                
+                Logger.LogError("Error updating application.", ex);
+                throw new Exception("Error updating application.", ex);
             }
             finally
             {
@@ -246,7 +250,9 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                
+                Logger.LogError("Error updating application status.", ex);
+                throw new Exception("Error updating application status.", ex);
             }
             finally
             {
@@ -280,7 +286,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error deleting application.", ex);
+                throw new Exception("Error deleting application.", ex);
             }
             finally
             {
@@ -315,7 +322,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error retrieving application status.", ex);
+                throw new Exception("Error retrieving application status.", ex);
             }
             finally
             {
@@ -346,7 +354,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError("Error retrieving all applications.", ex);
+                throw new Exception("Error retrieving all applications.", ex);
             }
             finally
             {

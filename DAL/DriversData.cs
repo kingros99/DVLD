@@ -31,8 +31,10 @@ namespace DAL
                     int.TryParse(result.ToString(), out int driverID))
                     return driverID;
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error adding new driver for person ID ({personID}).", ex);
+                throw;
             }
             finally
             {
@@ -70,8 +72,10 @@ namespace DAL
                     return true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving driver by ID ({driverID}).", ex);
+                throw;
             }
             finally
             {
@@ -107,7 +111,8 @@ namespace DAL
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error: {ex.Message}");
+                Logger.LogError($"Error retrieving driver ID by person ID ({personID}).", ex);
+                throw;
             }
             finally
             {
@@ -134,8 +139,10 @@ namespace DAL
                 if (result != null && result != DBNull.Value)
                     return Convert.ToInt32(result);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError($"Error retrieving person ID by driver ID ({driverID}).", ex);
+                throw;
             }
             finally
             {
@@ -160,8 +167,10 @@ namespace DAL
 
                 dataTable.Load(reader);
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.LogError("Error retrieving all drivers.", ex);
+                throw;
             }
             finally
             {
@@ -190,9 +199,10 @@ namespace DAL
 
                 return command.ExecuteNonQuery() > 0;
             }
-            catch
+            catch (Exception ex)
             {
-                return false;
+                Logger.LogError($"Error deleting driver ID ({driverID}).", ex);
+                throw;
             }
             finally
             {
