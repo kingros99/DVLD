@@ -14,6 +14,7 @@ public class clsCountry
         this.ID = -1;
         this.CountryName = countryName;
         this.enMode = enMode.New;
+        
     }
 
     private clsCountry(int ID, string countryName)

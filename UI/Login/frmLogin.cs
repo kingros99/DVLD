@@ -30,7 +30,8 @@ namespace UI.Login
 
 
             HandleRememberMe();
-
+            string RememberMe = chkRememberMe.Checked ? "Yes" : "No";
+            DAL.Logger.LogInfo($"User '{clsGlobal.CurrentUser.UserName}' logged in successfully, Remember Me: {RememberMe}");
             OpenMainForm();
         }
 
