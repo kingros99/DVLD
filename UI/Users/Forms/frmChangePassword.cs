@@ -73,6 +73,7 @@ namespace UI.Users.Forms
                 return;
             }
 
+
             ctrlUserCard1._user.Password = txtNewPassword.Text;
             var result = ctrlUserCard1._user.Save();
 
@@ -80,6 +81,7 @@ namespace UI.Users.Forms
             {
                 if (clsGlobal.CurrentUser.UserID == ctrlUserCard1._user.UserID)
                 {
+                    // Update the current user's password in memory and save it to the registry.
                     clsGlobal.CurrentUser.Password = txtNewPassword.Text;
                     clsGlobal.SaveUserNamePasswordRegistry();
                 }
@@ -101,7 +103,7 @@ namespace UI.Users.Forms
                 return;
             }
 
-            if (txtCurrentPassword.Text != ctrlUserCard1._user.Password)
+            if (clsGlobal.ComputeSha256Hash(txtCurrentPassword.Text) != ctrlUserCard1._user.Password)
             {
                 errorProvider1.SetError(txtCurrentPassword, "Current password is incorrect.");
                 e.Cancel = true;

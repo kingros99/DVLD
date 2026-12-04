@@ -17,6 +17,7 @@ namespace UI
 
         private const string RegistryPath = @"HKEY_CURRENT_USER\Software\DVLD";
 
+        public static string PasswordNonHashed { get; set; }
 
 
         public static bool SaveUserNamePasswordRegistry(bool fillData = true)
@@ -24,7 +25,7 @@ namespace UI
             try
             {
                string username = fillData ? CurrentUser?.UserName ?? string.Empty : string.Empty;
-               string password = fillData ? CurrentUser?.Password ?? string.Empty : string.Empty;
+               string password = fillData ? PasswordNonHashed ?? string.Empty : string.Empty;
 
                 Registry.SetValue(RegistryPath, "UserName", username);
                 Registry.SetValue(RegistryPath, "Password", password);

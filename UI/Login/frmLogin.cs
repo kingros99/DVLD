@@ -16,6 +16,8 @@ namespace UI.Login
             return txtPassword.Text != "" && txtUserName.Text != "";
         }
 
+       
+           
 
         private async void btnLogin_Click(object sender, EventArgs e)
         {
@@ -24,10 +26,18 @@ namespace UI.Login
 
             clsGlobal.CurrentUser = clsUser.GetUserByUsernameAndPassword(txtUserName.Text, txtPassword.Text);
 
+
+            // for this to be used we need to hash the password before comparing it with the stored hash 
+            // and we need to hash the unhashed in database.
+
+            clsGlobal.CurrentUser = clsUser.GetUserByUsernameAndPassword(txtUserName.Text, clsGlobal.ComputeSha256Hash(txtPassword.Text));
+
             if (clsGlobal.CurrentUser is null) { MessageBox.Show("Please Check Username/Password", "Failed To Login", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
 
             if (!clsGlobal.CurrentUser.IsActive) { MessageBox.Show("User Is not Active Please Contact Your Admin", "Failed To Login", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
 
+
+            clsGlobal.PasswordNonHashed = txtPassword.Text;
 
             HandleRememberMe();
             string RememberMe = chkRememberMe.Checked ? "Yes" : "No";
@@ -81,6 +91,11 @@ namespace UI.Login
 
             txtUserName.Text = username;
             txtPassword.Text = password;
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

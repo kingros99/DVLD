@@ -1,5 +1,6 @@
 ﻿using DAL;
 using System.Data;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace BL
@@ -204,7 +205,7 @@ namespace BL
             UserID = UsersData.AddNewUser(
                 PersonID,
                 UserName,
-                Password,
+                ComputeSha256Hash(Password),
                 IsActive);
 
             if (UserID == -1)
@@ -393,7 +394,15 @@ namespace BL
 
         #endregion
 
-
+        public  String ComputeSha256Hash(string input)
+        {
+            using (var sha256 = System.Security.Cryptography.SHA256.Create())
+            {
+                byte[] bytes = Encoding.UTF8.GetBytes(input);
+                byte[] hash = sha256.ComputeHash(bytes);
+                return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+            }
+        }
         public clsValidationResult Save()
         {
             switch (enMode)

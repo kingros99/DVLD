@@ -84,7 +84,6 @@
             splitContainer1.Panel2.Controls.Add(pictureBox8);
             splitContainer1.Panel2.Controls.Add(pictureBox3);
             splitContainer1.Panel2.RightToLeft = RightToLeft.No;
-     
             splitContainer1.Size = new Size(901, 523);
             splitContainer1.SplitterDistance = 417;
             splitContainer1.SplitterWidth = 6;
@@ -171,6 +170,7 @@
             label7.Size = new Size(294, 31);
             label7.TabIndex = 135;
             label7.Text = "Login to your account";
+            label7.Click += label7_Click;
             // 
             // chkRememberMe
             // 
@@ -197,7 +197,6 @@
             btnLogin.Text = "Login";
             btnLogin.UseVisualStyleBackColor = true;
             btnLogin.Click += btnLogin_Click;
-
             // 
             // txtUserName
             // 
@@ -275,6 +274,7 @@
             Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "frmLogin";
+            Load += frmLogin_Load;
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel1.PerformLayout();
             splitContainer1.Panel2.ResumeLayout(false);
@@ -285,7 +285,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ResumeLayout(false);
-            this.Load += frmLogin_Load;
         }
 
         #endregion

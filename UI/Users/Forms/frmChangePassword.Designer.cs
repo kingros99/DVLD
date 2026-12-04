@@ -195,7 +195,7 @@
             AutoValidate = AutoValidate.EnableAllowFocusChange;
             BackColor = Color.White;
             CancelButton = btnClose;
-            ClientSize = new Size(868, 673);
+            ClientSize = new Size(864, 671);
             Controls.Add(label1);
             Controls.Add(txtCurrentPassword);
             Controls.Add(pictureBox2);
