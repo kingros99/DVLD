@@ -82,7 +82,6 @@ namespace UI.Users.Forms
         private void FillUpdatedUserData()
         {
             _User.UserName = txtUserName.Text;
-            _User.Password = txtPassword.Text;
             _User.IsActive = chkIsActive.Checked;
         }
 
@@ -199,6 +198,10 @@ namespace UI.Users.Forms
                 return;
 
             tcUserInfo.SelectedTab = tpLoginInfo;
+            ConfigurePasswordFields();
+
+
+
             btnSave.Enabled = true;
         }
 
@@ -208,10 +211,26 @@ namespace UI.Users.Forms
             {
                 e.Cancel = true;
             }
+
+            ConfigurePasswordFields();
+
+
+
+
+
         }
 
 
+        private bool CanInputPassword()
+        {
+            return mode != enMode.Update;
+        }
 
+        private void ConfigurePasswordFields()
+        {
+            txtPassword.Enabled = CanInputPassword();
+            txtConfirmPassword.Enabled = CanInputPassword();
+        }
 
         #endregion
 
@@ -264,6 +283,10 @@ namespace UI.Users.Forms
 
         private void txtPassword_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            if (!CanInputPassword())
+                return;
+
+
             if (string.IsNullOrWhiteSpace(txtPassword.Text))
             {
                 errorProvider1.SetError(txtPassword, "Password is required.");
@@ -283,6 +306,9 @@ namespace UI.Users.Forms
 
         private void txtConfirmPassword_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            if (!CanInputPassword())
+                return;
+
             if (string.IsNullOrWhiteSpace(txtConfirmPassword.Text))
             {
                 errorProvider1.SetError(txtConfirmPassword, "Confirm password is required.");
@@ -321,5 +347,15 @@ namespace UI.Users.Forms
         }
 
         #endregion
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void errorProvider1_RightToLeftChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

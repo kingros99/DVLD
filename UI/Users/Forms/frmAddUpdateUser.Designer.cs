@@ -241,6 +241,7 @@ namespace UI.Users.Forms
             txtPassword.PasswordChar = '*';
             txtPassword.Size = new Size(167, 30);
             txtPassword.TabIndex = 119;
+            txtPassword.TextChanged += txtPassword_TextChanged;
             txtPassword.Validating += txtPassword_Validating;
             // 
             // pictureBox1
@@ -286,6 +287,7 @@ namespace UI.Users.Forms
             // errorProvider1
             // 
             errorProvider1.ContainerControl = this;
+            errorProvider1.RightToLeftChanged += errorProvider1_RightToLeftChanged;
             // 
             // btnClose
             // 

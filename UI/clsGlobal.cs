@@ -52,7 +52,6 @@ namespace UI
                 return (string.Empty, string.Empty);
             }
         }
-
    
         public static string GetEnumDescription(Enum value) //works for all enums not a specfic type
         {
@@ -71,7 +70,16 @@ namespace UI
                 .ToList();
         }
 
-   
+        public static String ComputeSha256Hash(string input)
+        {
+            using (var sha256 = System.Security.Cryptography.SHA256.Create())
+            {
+                byte[] bytes = Encoding.UTF8.GetBytes(input);
+                byte[] hash = sha256.ComputeHash(bytes);
+                return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+            }
+        }
+
     }
 
 }

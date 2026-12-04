@@ -114,42 +114,7 @@ namespace DAL
             return isFound;
         }
 
-        public static bool GetPersonAgeByID(int personID, ref int age)
-        {
-            bool found = false;
-
-            var (connection, command) = clsDataAcessSettings.CreateCommand("SELECT DateOfBirth FROM People Where personID = @PersonId");
-            command.Parameters.AddWithValue("@PersonId", personID);
-
-
-            try
-            {
-                connection.Open();
-                var reader = command.ExecuteReader();
-                if (reader.Read())
-                {
-                    found = true;
-
-                    DateTime dateOfBirth = (DateTime)reader["DateOfBirth"];
-
-                    age = DateTime.Now.Year - dateOfBirth.Year;
-
-                    if (dateOfBirth.Date > DateTime.Now.AddYears(-age))
-                    { age--; }
-
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError($"Error retrieving person age by ID ({personID}).", ex);
-                throw;
-            }
-            finally
-            {
-                connection.Close();
-            }
-            return found;
-        }
+       
 
         #endregion
 
@@ -466,41 +431,6 @@ SELECT SCOPE_IDENTITY();
 
             return isFound;
         }
-
-        //public static bool DoesPersonExist(string columnName, string value, int ID = -1)
-        //{
-        //    bool isFound = false;
-
-        //    string query = $@"
-        //SELECT COUNT(*)
-        //FROM People
-        //WHERE {columnName} = @Value
-        //AND (@ID = -1 OR PersonID != @ID)";
-
-        //    var (connection, command) = clsDataAcessSettings.CreateCommand(query);
-
-        //    command.Parameters.AddWithValue("@Value", value);
-        //    command.Parameters.AddWithValue("@ID", ID);
-
-        //    try
-        //    {
-        //        connection.Open();
-
-        //        int count = (int)command.ExecuteScalar();
-
-        //        isFound = count > 0;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"Error: {ex.Message}");
-        //    }
-        //    finally
-        //    {
-        //        connection.Close();
-        //    }
-
-        //    return isFound;
-        //}
 
         public static bool DoesPersonExistNationalNo(string nationalNo, int ID = -1)
         {
